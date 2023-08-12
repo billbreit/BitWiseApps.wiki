@@ -1,0 +1,13 @@
+Welcome to the BitWise wiki!
+
+Existing Component(s)
+
+* bitlogic.py - see 
+
+Future Components
+
+* liststore - a column-oriented data store with:
+** a generalized structure for csv style lists
+**an indexing store for tuples
+** a cross-plaform version of namedtuple.py 
+* Applications and examples of binary, logic-driven applications. 
