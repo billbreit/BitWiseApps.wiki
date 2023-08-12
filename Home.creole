@@ -1,13 +1,14 @@
-Welcome to the BitWise wiki!
+**Welcome to the BitWise wiki.**
 
 Existing Component(s)
 
-* bitlogic.py - see 
+* bitlogic.py - development/debugging tool to for binary logic applications. 
 
 Future Components
 
 * liststore - a column-oriented data store with:
 ** a generalized structure for csv style lists
 **an indexing store for tuples
-** a cross-plaform version of namedtuple.py 
+** a cross-plaform version of namedtuple.py
+ 
 * Applications and examples of binary, logic-driven applications. 
