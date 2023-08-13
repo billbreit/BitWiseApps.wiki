@@ -1,0 +1,40 @@
+=== Binary Logic Applications ===
+
+Still defining.  Maybe be useful to give examples involving interactions between systems on a chip and micro-controllers.
+
+==== Basics Requirements of "Water For Wildlife" Project ====
+
+Providing water to wildlife in remote ares during extreme drought conditions.  Potentially, a site might receive one visit per year and be able to act autonomously for a full year at a time.
+
+Components:
+
+* A well of a depth roughly 100 feet below the current water table, 200 ft. max.
+
+* A solar-power water pump, 24 volt, 6 amps.
+
+* Two 200 watt at 12 volt solar panels, in series.
+
+* A power control unit and batteries, two 12 volt in series or single 24 volt.
+
+* One Raspberry Pi Zero ( < 200 ma, 5V ) and at least one Raspberry Pi Pico ( < 100ma, 3.3V ) 
+
+* A Large Collection of Sensors
+** //Control Parameters// , such as voltage from solar panel, battery level, pump pressure/flow meter ... etc.
+** //Environment Sensors// , such as temp, humidity, barimetric pressure, soil moisture ... etc.
+** //Vision System// , differentiate between species in order to enforce watering policies ( for example, 'deer and coyotes can go find water elsewhere' ), and provide a reality check on site status.
+** //Acoustic System// , detect amphibians and other species, loud noises, remarkable events.
+
+* And, last but not least, extremely quick, compact and stable software to run it all, ideally with on a common core of libraries for both Python and MicroPython.  That's where I hope to help smooth the way a bit.
+
+    
+
+
+
+
+
+----
+
+
+* Wikipedia on:
+** [[Bit-Wise Operations | https://en.wikipedia.org/wiki/Bitwise_operation]]
+** [[Bit Manipulation | https://en.wikipedia.org/wiki/Bit_manipulation]]
