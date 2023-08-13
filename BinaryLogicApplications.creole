@@ -20,20 +20,17 @@ Components:
 
 * A Large Collection of Sensors
 ** //Control Parameters// , such as voltage from solar panel, battery level, pump pressure/flow meter ... etc.
-** //Environment Sensors// , such as temp, humidity, barimetric pressure, soil moisture ... etc.
+** //Environment Sensors// , such as temp, humidity, barometric pressure, soil moisture ... etc.
 ** //Vision System// , differentiate between species in order to enforce watering policies ( for example, 'deer and coyotes can go find water elsewhere' ), and provide a reality check on site status.
 ** //Acoustic System// , detect amphibians and other species, loud noises, remarkable events.
 
-* And, last but not least, extremely quick, compact and stable software to run it all, ideally with a common core of libraries for both Python and MicroPython.  That's where I hope to help smooth the way a bit.
+* And, last but not least, extremely quick, compact and stable software to run it all, ideally with a common core of libraries for both Python and MicroPython.  That's where I hope to help smooth the way.
 
-    
+And ... I saved the best bit for last, a total cost of under $20,000, including drilling the well.
 
-
-
-
+Impossible ?  It may be.
 
 ----
-
 
 * Wikipedia on:
 ** [[Bit-Wise Operations | https://en.wikipedia.org/wiki/Bitwise_operation]]
