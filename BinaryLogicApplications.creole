@@ -24,7 +24,7 @@ Components:
 ** //Vision System// , differentiate between species in order to enforce watering policies ( for example, 'deer and coyotes can go find water elsewhere' ), and provide a reality check on site status.
 ** //Acoustic System// , detect amphibians and other species, loud noises, remarkable events.
 
-* And, last but not least, extremely quick, compact and stable software to run it all, ideally with on a common core of libraries for both Python and MicroPython.  That's where I hope to help smooth the way a bit.
+* And, last but not least, extremely quick, compact and stable software to run it all, ideally with a common core of libraries for both Python and MicroPython.  That's where I hope to help smooth the way a bit.
 
     
 
