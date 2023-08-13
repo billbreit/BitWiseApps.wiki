@@ -33,7 +33,7 @@ For instance, int 0b1100 (12) would return the list [ 0, 0, 1, 1 ], reversed fro
 
 ===== The Future =====
 
-Not much.  Maybe get it running on CircuitPython, a few more functions.  Find and add my implementation of randint for micropython, which blows up with values beyond randint(2^31).  I'll find it eventually.  
+Certainly, debugging and finishing.  Maybe get it running on CircuitPython.  Add a few more functions.  Find and add my implementation of randint for micropython, which blows up with values beyond randint(2^31).  I'll find it eventually.  
 
 
   
