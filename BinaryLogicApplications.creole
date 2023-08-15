@@ -4,7 +4,7 @@ Still defining.  Maybe be useful to give examples involving interactions between
 
 ==== Basics Requirements of "Water For Wildlife" Project ====
 
-Providing water to wildlife in remote ares during extreme drought conditions.  Potentially, a site might receive one visit per year and be able to act autonomously for a full year at a time.
+Providing water to wildlife ( mainly small, sedentary animals ) in remote ares during extreme drought conditions or after destructive wildfires.  Potentially, a site might receive one visit per year and be able to act autonomously for a full year at a time.
 
 Components:
 
