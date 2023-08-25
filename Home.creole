@@ -9,6 +9,6 @@ Future Components
 * liststore - a column-oriented data store with:
 ** a generalized structure for csv style lists
 **an indexing store for tuples
-** a cross-plaform version of namedtuple.py
+** a cross-platform version of namedlist.py, where full Python dataclass is not available. 
  
 * Applications and examples of binary, logic-driven applications. 
