@@ -2,13 +2,16 @@
 
 Existing Component(s)
 
-* bitlogic.py - development/debugging tool to for binary logic applications. 
+* bitlogic.py - development/debugging tool to for binary logic applications.
+
+* liststore.py - a column-oriented data store with:
+** a generalized structure for csv style lists
+**an indexing store for lists and tuples
+
 
 Future Components
-
-* liststore - a column-oriented data store with:
-** a generalized structure for csv style lists
-**an indexing store for tuples
-** a cross-platform version of namedlist.py, where full Python dataclass is not available. 
+* major improvement to ListStore, including improved queries and indexing and a more advanced, JSON-ible TableStore class.
+* a cross-platform version of namedlist.py, where full Python dataclass is not available.
+ 
  
 * Applications and examples of binary, logic-driven applications. 
