@@ -6,4 +6,4 @@ A column-oriented data structure that uses bitwise operations for various types 
 
 The diagram shows the basic structures and a few features such as tracking changes to columns and rows using bitint type of mappings into the list columns.
 
-The indexing is functional but primitive.  Many changes to come ... 
+The indexing is functional but primitive.  Many changes to come ... maybe even a demo of a ChangeManager or ChangeAgent wrapper around ListStore for notification of changes ( for the Raspberry Pi Zero Owners Club ! ) 
