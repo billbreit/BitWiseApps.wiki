@@ -1,0 +1,9 @@
+** ListStore Classes **
+
+A column-oriented data structure that uses bitwise operations for various types of feature extraction and indexing.  It should provide a solid basis for subclassing and extensions.  
+
+{{https://github.com/billbreit/BitWise/blob/main/docs/ListStore032.png|ListStore Diagram}}
+
+The diagram shows the basic structures and a few features such as tracking changes to columns and rows using bitint type of mappings into the list columns.
+
+The indexing is functional but primitive.  Many changes to come ... 
