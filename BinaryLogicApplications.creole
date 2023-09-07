@@ -30,7 +30,7 @@ One of the major features of the software would be to limit the number of pump o
 
 The technology and geology parts of the project are challenging, but the biology is staggeringly complex, probably requiring a massive AI-scale modeling project in itself.  Bioethics is also a major consideration, although managed relocation of species seems to be emerging as a pragmatic alternative to extinction. 
 
-As if all that were not enough ... I saved the best bit for last, it should all cost a total of under $20,000, including preparing the site and drilling the well.
+As if all that were not enough ... I saved the best bit for last, a total cost of an installed site should be under $20,000, including preparing the site and drilling the well.
 
 Impossible ?  It may be.
 
