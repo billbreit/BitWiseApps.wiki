@@ -8,7 +8,7 @@ As I labored for three decades in the salt mines of American corporate IT ( when
 
 The new generation of micro-controllers like the Raspberry Pi Pico take us back to the days of blazing 133 MHz CPUs and  fabulous 256 Megabytes of memory ( except it's 256 Kilobytes this time, not Megabytes, an important difference ).  So, by my reasoning, some of the central design issues of the 1980s may be even more relevant today.
 
-However, micro-controller technology is unlikely to follow the same trajectory as the machines of the 1980, for the simple reason that 100 watt CPUs are not an option this time.  Most systems run well under 1 watt and will remain so unless there is a fundamental breakthrough in low-power chip technology: possible but not happening any time soon.
+However, micro-controller technology is unlikely to follow the same trajectory as the machines of the 1980, for the simple reason that 100 watt CPUs are not an option this time.  Most micro-controller systems run well under 1 watt and will remain more or less in the same 'groove' unless there is a fundamental breakthrough in low-power chip technology: possible but not happening any time soon.
 
 Note that using binary logic is not new.  In my early days, I encountered grizzled old assembler programmers who thought us youngsters very spoiled with our 64K partitions and 'disc' drives.  They were accustomed to working with 4K of memory and punch cards and achieved amazing things considering the tools of the time.  They had to use binary logic techniques in order to accomplish anything.
 
