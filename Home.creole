@@ -10,7 +10,7 @@ The new generation of micro-controllers like the Raspberry Pi Pico take us back 
 
 Furthermore, micro-controller technology is unlikely to follow the same trajectory as the machines of the 1980, for the simple reason that 100 watt CPUs are not an option this time.  Most micro-controller systems run well under 1 watt and will remain more or less in the same 'groove' unless there is a fundamental breakthrough in low-power chip technology: possible but not happening any time soon.
 
-Note that using binary logic is not new.  In my early days, I encountered grizzled old assembler programmers ( probably in their 40s ) who thought us youngsters very spoiled with our 64K partitions and 'disc' drives.  They were accustomed to working with 4K of memory and punch cards and achieved amazing things considering the tools of the time.  They had to use binary logic techniques in order to accomplish anything.
+Note that using binary logic is not new.  In my early days, I encountered grizzled old assembler programmers ( probably in their 40s ) who thought us youngsters very spoiled with our 64K partitions and 'disc' drives.  They were accustomed to working with 4K of memory and punch cards and achieved amazing results considering the tools of the time.  They had to use binary logic techniques in order to accomplish anything.
 
 That's my current thinking on the subject.  We'll see how it goes.       
 
