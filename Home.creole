@@ -2,7 +2,9 @@
 
 What This Site Is About
 
-This site is something like a personal quest to implement and perhaps popularize a set of techniques I'm calling Binary Logic Applications.  These techniques can seem very strange at first, maybe working around ones elbow to get to ones thumb, but they can produce very small, quick and, after some fairly tortuous debugging, very stable applications. 
+This site is something like a personal quest to implement and perhaps popularize a set of techniques I'm calling Binary Logic Applications.
+
+These techniques can seem very strange at first, maybe working around ones elbow to get to ones thumb, but they can produce very small, quick and, after some fairly tortuous debugging, very stable applications. 
 
 Existing Component(s)
 
