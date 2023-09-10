@@ -2,7 +2,7 @@
 
 As I labored for three decades in the salt mines of American corporate IT ( when there was an American corporate IT ), I was mostly ignored on the subject of using binary logic to improve efficiency and run in a smaller memory footprint. Why bother improving efficiency when the next generation of computers will have blazing 133 MHz CPUs and and fabulous 256 Megabytes of memory ?  Why invest in expensive software when cheap hardware could do the same job, processing customer invoices or whatever it was.  And I have to admit they had a point ... to a point.
 
-The new generation of micro-controllers like the Raspberry Pi Pico take us back to the days of blazing 133 MHz CPUs and  fabulous 256 Megabytes of memory ( except it's 256 Kilobytes this time, not Megabytes, an important difference ).  So, by my reasoning, some of the central design issues of the 1980s may be even more relevant today.
+The new generation of micro-controllers like the Raspberry Pi Pico take us back to the days of blazing 133 MHz CPUs and  fabulous 256 Megabytes of memory ( except it's 264 Kilobytes this time, not Megabytes, an important difference ).  So, by my reasoning, some of the central design issues of the 1980s may be even more relevant today.
 
 Furthermore, micro-controller technology is unlikely to follow the same trajectory as the machines of the 1980, for the simple reason that 100 watt CPUs are not an option this time.  Most micro-controller systems run well under 1 watt and will remain more or less in the same 'groove' unless there is a fundamental breakthrough in low-power chip technology - possible but not happening any time soon.
 
