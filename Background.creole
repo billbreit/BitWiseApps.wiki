@@ -10,6 +10,6 @@ Note that using binary logic is not new.  In my early days, I encountered grizzl
 
 A very attractive feature of new wave of micro-controllers is they can studied, understood and, on some level, even **liked**.  I remember spirited debates about the merits of 8080 chips versus the 6502, why Motorola was the future of computing versus Intel, and on and on.
 
-We felt much closer to our primitive 33 MHz chips than any modern developer to their multi-GHz marvels.  That feeling seems to be reviving a bit, at least for me.  You say you prefer a glitzy ESP32 to the 'Model T' RP Pico ... I can smell an argument coming !  Actually, the glitzy ESP32 is on my list of future purchases.  We'll see if that bloated 512K of memory really makes a difference !  ;-)         
+We felt much closer to our primitive 33 MHz chips than any modern developer to their multi-GHz marvels.  That feeling seems to be reviving a bit, at least for me.  You say you prefer a glitzy ESP32 to the 'Model T' RP Pico ... I can smell an argument coming !  Actually, the glitzy ESP32 is on my list of future purchases.  We'll see if that bloated 400K of memory really makes a difference !  ;-)         
 
 Anyway, that's my current thinking on the subject.  We'll see how it goes.       
