@@ -34,6 +34,8 @@ As if all that were not enough ... I saved the best bit for last, the total cost
 
 Impossible ?  It may be.
 
+As an interum objective, something like [[FarmBot | https://farm.bot/]] or garden automation based on [[Home Assistant | https://community.home-assistant.io/t/my-garden-irrigation/ ]] might be more achievable within a few years. 
+
 ----
 
 * Wikipedia on:
