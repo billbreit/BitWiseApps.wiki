@@ -12,7 +12,9 @@ A very attractive feature of new wave of micro-controllers is they can studied, 
 
 We felt much closer to our primitive 33 MHz chips than any modern developer to their multi-GHz marvels.  That feeling seems to be reviving a bit, at least for me.  You say you prefer a glitzy ESP32 to the 'Model T' RP Pico ... I can smell an argument coming !  Actually, the glitzy ESP32 is on my list of future purchases.  We'll see if that bloated 400K of memory really makes a difference !  ;-)
 
-Anyway, that's my current thinking on the subject.  We'll see how it goes.  
+Anyway, that's my current thinking on the subject.  We'll see how it goes.
+
+----
 
 Update Jan 2024: The full-featured Arduino Nano ESP32 boasts a generous 512K of memory, making the it the ideal platform for state-of-the-art IOT projects ... note the shift from 'glitzy and bloated' to 'full-featured and generous'.  Maybe I should have been in marketing.
 
