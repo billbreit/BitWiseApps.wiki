@@ -8,15 +8,24 @@ These techniques can seem very strange at first, maybe working around ones elbow
 
 Existing Component(s)
 
-* bitlogic.py - development/debugging tool to for binary logic applications.
+* bitlogic.py - development/debugging tools and bit logic idioms.
+
+* bitslice.py - manipulation of binary integers, performing 'bit surgery'.
 
 * liststore.py - a column-oriented data store with:
 ** a generalized structure for csv style lists
-**an indexing store for lists and tuples
+** an indexing store for lists and tuples
 
+* tablestore.py - TableStore is a column-oriented relational data store based on ListStore with:
+** validation of Python types.
+** unique key constraints allowing access by name key rather than list-like slot access.
+** when used as part of a DataStore, maintain parent/child key relations between tables.
+** persistent storage using JSON, restoring lost tuple and namedtuple types.
 
 Future Components
-* major improvement to ListStore, including improved queries and indexing and a more advanced, JSON-ible TableStore class.
+
+* major improvements to ListStore and TableStore, including better APIs, queries and indexing ... and debugging, they are in there, I can smell them.
+
 * a cross-platform version of namedlist.py, where full Python dataclass is not available.
  
-* Applications and examples of binary, logic-driven applications. 
+* Applications and examples of small, quick logic-driven applications, primarily on limited resource micro-controllers such as the Raspberry Pi Pico and the ESP32. 
