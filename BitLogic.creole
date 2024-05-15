@@ -31,7 +31,7 @@ For instance, int 0b1100 (12) would return the list [ 0, 0, 1, 1 ], reversed fro
 
 * Special logical functions such as match and diff.  Ex., "match(11, 7)" would return 3, that is "0b1011 & 0b0111" = "0b0011".
 
-See Wikipedia's section in Boolean Logic [[https://en.wikipedia.org/wiki/Boolean_algebra#Subsets_as_bit_vectors|subsets as bit vectors]].
+See Wikipedia's the section in Boolean Logic discussing [[subsets as bit vectors|https://en.wikipedia.org/wiki/Boolean_algebra#Subsets_as_bit_vectors|]].
 
 
 ===== The Future =====
