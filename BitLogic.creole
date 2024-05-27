@@ -33,7 +33,9 @@ For instance, int 0b1100 (12) would return the list [ 0, 0, 1, 1 ], reversed fro
 
 See Wikipedia's the section in Boolean Logic discussing [[subsets as bit vectors|https://en.wikipedia.org/wiki/Boolean_algebra#Subsets_as_bit_vectors|]].
 
-A massive repository of bit wisdom and algorithmic audacity -> [[The Algorithms|https://github.com/TheAlgorithms/Python]]  
+Wikipedia on [[bit manipulation|https://en.wikipedia.org/wiki/Bit_manipulation#Bit_manipulation_operations]].
+
+A massive trove of bit wisdom and algorithmic audacity -> [[The Algorithms|https://github.com/TheAlgorithms/Python]]  
 
 
 ===== The Future =====
