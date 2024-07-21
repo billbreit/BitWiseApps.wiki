@@ -28,4 +28,4 @@ Future Components
 
 * a cross-platform version of namedlist.py, where full Python dataclass is not available.
  
-* Applications and examples of small, quick logic-driven applications, primarily on limited resource micro-controllers such as the Raspberry Pi Pico and the ESP32. 
+* Applications and examples of small, quick applications, primarily for limited resource micro-controllers such as the Raspberry Pi Pico and the ESP32 but runnable on full Python (3.9+).  A good example of of another "One Python" project is [[microdot|https://github.com/miguelgrinberg/microdot]].  They have some good solutions for Python/MicroPython compatibility issues, 'print_exception" for instance.
