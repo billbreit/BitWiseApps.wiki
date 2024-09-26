@@ -1,0 +1,13 @@
+New page ... under construction.
+
+
+=== A Mystery === 
+
+
+THe RPZeroClub demo consumes about 50K ( after forced collection ) on RP Pico and about 54K on the ESP32.
+
+In a db test script importing the RPZeroClub DB class, creating an instance and doing a db.load_all, the memory runs at 60K on the Pico and 132K on the ESP32 ????
+
+Needs some attention here.
+
+  
