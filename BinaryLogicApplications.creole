@@ -4,7 +4,7 @@ Still defining the details.  Maybe be useful to give examples involving interact
 
 ==== Basics Requirements of "Water For Wildlife" Project ====
 
-Providing water to wildlife ( mainly small, sedentary animals ) in remote areas during extreme drought conditions or after destructive wildfires.  Ideally, a site might receive one visit per year and be able to act autonomously for a full year at a time.
+Providing water to wildlife ( mainly small, sedentary animals ) in remote areas during extreme drought conditions or after destructive wildfires.  Ideally, a site might receive one maintenance visit per year and be able to act autonomously for a full year at a time.
 
 Components:
 
@@ -14,9 +14,9 @@ Components:
 
 * Two 200 watt at 12 volt solar panels, in series.
 
-* A fairly sophisticated/smart power control unit and batteries, two 12 volt in series or single 24 volt.
+* A fairly sophisticated smart power control unit and batteries, two 12 volt in series or single 24 volt.
 
-* One Raspberry Pi Zero ( < 200 ma, 5V ) and at least one Raspberry Pi Pico ( < 100ma, 3.3V ) 
+* One Raspberry Pi Zero W ( < 200 ma, 5V ) and at least one Raspberry Pi Pico ( < 100ma, 3.3V ) 
 
 * A Large Collection of Sensors
 ** //Control Parameters// , such as voltage from solar panel, battery level, pump pressure/flow meter ... etc.
