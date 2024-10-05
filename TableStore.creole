@@ -1,7 +1,7 @@
 New page ... under construction.
 
 
-=== A Mystery === 
+=== A GC Mystery === 
 
 
 THe RPZeroClub demo consumes about 50K ( after many rounds of forced gc collection ) on RP Pico and about 54K on the ESP32.
