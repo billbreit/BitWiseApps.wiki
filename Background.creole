@@ -21,7 +21,7 @@ Update Jan 2024: The full-featured Arduino Nano ESP32 boasts a generous 512K of 
 Actually, it's a challenge to compare the ESP32 to the Pico, they are very different micro-controllers. 
 The ESP32 is not even limited to a boasted 512K: it memory maps SRAM into PSRAM 'virtual' memory and micropython mem_free reports 8 Megabytes !  I've tested it with megabyte data structures and, as far as I can tell, the 8 Meg of PSRAM is real and usable ( apparently with no lifetime write limit !). The ESP32 is even capable of running RTOS, a small footprint Linux variant, getting into cloud apps that I'm still struggling to understand.  A very different animal.
 
-On the other, the Pico PIO mechanism stands out 'leveling feature', particularly at one third the price.  On the third hand, the rated pin source current on the ESP32 is 28ma versus 12ma on the Pico, a definite plus. 
+On the other hand, the Pico PIO mechanism stands out 'leveling feature', particularly at one third the price.  On the third hand, the rated pin source current on the ESP32 is 28ma versus 12ma on the Pico, a definite plus. 
 
 Comparisons between the two are complicated - my advice is to use both.                      
 
