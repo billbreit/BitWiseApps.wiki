@@ -37,6 +37,7 @@ Wikipedia on [[bit manipulation|https://en.wikipedia.org/wiki/Bit_manipulation#B
 
 A massive trove of bit wisdom and algorithmic audacity -> [[The Algorithms|https://github.com/TheAlgorithms/Python]]  
 
+Peter Hinch has an interesting implementation of [[bitmap.py | https://github.com/peterhinch/micropython-samples/blob/master/bitmap/bitmap.py ]]
 
 ===== The Future =====
 
