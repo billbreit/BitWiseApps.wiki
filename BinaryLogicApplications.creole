@@ -46,6 +46,4 @@ Probably a mix of pumping, catchment and containment would produce the best resu
 
 ----
 
-* Wikipedia on:
-** [[Bit-Wise Operations | https://en.wikipedia.org/wiki/Bitwise_operation]]
-** [[Bit Manipulation | https://en.wikipedia.org/wiki/Bit_manipulation]]
+
