@@ -4,7 +4,7 @@ Still defining the details.  Maybe be useful to give examples involving interact
 
 ==== Basics Requirements of "Water For Wildlife" Project ====
 
-Providing water to wildlife ( mainly small, sedentary animals ) in remote areas during extreme drought conditions or after destructive wildfires.  Ideally, a site might receive one maintenance visit per year and be able to act autonomously for a full year at a time.  The site of the installation would provide data collection about animal populations with some level of automated decision-making about watering policies ( i.e. if you hear frogs, it's probably a good idea to start pumping ).  
+Providing water to wildlife ( mainly small, sedentary animals ) in remote areas during extreme drought conditions or after destructive wildfires.  Ideally, a site might receive one maintenance visit per year and be able to act autonomously for a full year at a time.  The site of the installation would provide data collection about animal populations along with some level of automated decision-making about watering policies ( i.e. if you hear frogs, it's probably a good idea to start pumping ).  
 
 Short List of Components:
 
@@ -40,7 +40,9 @@ As a more achievable interim objective:
 * Something like [[FarmBot | https://farm.bot/]].  Also note their open-source [[Farmduino | https://genesis.farm.bot/v1.6/bom/electronics-and-wiring/farmduino.html]] micro-controller.
 * Home garden automation based on [[Home Assistant | https://community.home-assistant.io/t/my-garden-irrigation/ ]] might be more achievable within a few years.
 
-There are also entirely different alternatives to support wildlife in extreme drought, such as rain-water catchment and ground-water containment.  In fact, improved methods for ground water containment ( blue water, mostly clean ) might be the most effective way to support wildlife, if only because there is already an existing network of organizations devoted to preserving wetlands.  One idea is the design of very slow but persistent solar-powered robots to build and maintain wetland structures, small dams, percolation wells, etc.     
+With the understanding that an inexpensive solar-power pump might produce 200-400 gallons a day ( not much ), there are also entirely different alternatives to support wildlife in extreme drought, such as rain-water catchment and ground-water containment.  In fact, improved methods for ground water containment ( blue water, mostly clean ) might be the most effective way to support wildlife, if only because there is already an existing network of organizations devoted to preserving wetlands.  One idea is the design of very slow but persistent solar-powered robots to build and maintain wetland structures, small dams, percolation wells, etc.
+
+Probably a mix of pumping, catchment and containment would produce the best results.        
 
 ----
 
