@@ -4,7 +4,11 @@ Still defining the details.  Maybe be useful to give examples involving interact
 
 ==== Basics Requirements of "Water For Wildlife" Project ====
 
-Providing water to wildlife ( mainly small, sedentary animals ) in remote areas during extreme drought conditions or after destructive wildfires.  Ideally, a site might receive one maintenance visit per year and be able to act autonomously for a full year at a time.  The site of the installation would provide data collection about animal populations along with some level of automated decision-making about watering policies ( i.e. if you hear frogs, it's probably a good idea to start pumping ).  
+Providing water to wildlife ( mainly small, sedentary animals ) in remote areas during extreme drought conditions or after destructive wildfires.  Ideally, a site might receive one maintenance visit per year and be able to act autonomously for a full year at a time.  The site of the installation would provide data collection about animal populations along with some level of automated decision-making about watering policies ( i.e. if you hear frogs, it's probably a good idea to start pumping ).
+
+There are many usage scenarios.  A lower capacity installation might provide for a deep-drought emergency, say 200 gallons per day,  A higher capacity installation might help maintain a threatened wetland, with maybe 800 gallons per day.  Small towns, environmental organizations and even individuals might provide financing and support.
+
+An attractive approach is tapping into the existing home/garden automation infrastructure.  It's surprising how many species ( even threatened species ) appear in suburban or semi-rural habitats, hellbender salamanders for instance.  I think once people begin to understand the impact of climate 'crisis' on wildlife, they will want to do something to help.  How to deliver effective help is the challenge.                       
 
 Short List of Components:
 
@@ -12,9 +16,9 @@ Short List of Components:
 
 * A solar-power water pump, 24 volt, 6 amps.
 
-* Two 200 watt at 12 volt solar panels, in series.
+* An absolute minimum of two 600 watt @ 12 volts solar panels for a trickle of water ( 200-400 gallons per day ), under realistic conditions.  One or two 1200 watt @ 24 volts might be more cost ( and wildlife ) effective and would probably be required in northerly locations.       
 
-* A fairly sophisticated smart power control unit and batteries, two 12 volt in series or single 24 volt.
+* A fairly sophisticated smart power control unit and batteries, 24 volt.
 
 * One Raspberry Pi Zero W ( < 200 ma, 5V ) and at least one Raspberry Pi Pico ( < 100ma, 3.3V ) 
 
@@ -32,7 +36,7 @@ The technology and geology parts of the project are challenging, but the biology
 
 There are also numerous pragmatic factors such how to keep the site clean of debris, carcasses and other hazards.  Theft and vandalism is not least among considerations.  
 
-As if all that were not enough ... I saved the best bit for last, the total cost of an installed site should be under $20,000, including preparing the site and drilling the well.
+As if all that were not enough ... I saved the best bit for last, the total cost of an installed site should be under $20-25,000, including preparing the site and drilling the well.
 
 Impossible ?  It may be.
 
