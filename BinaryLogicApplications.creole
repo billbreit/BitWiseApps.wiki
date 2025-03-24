@@ -44,7 +44,9 @@ As a more achievable interim objective:
 * Something like [[FarmBot | https://farm.bot/]].  Also note their open-source [[Farmduino | https://genesis.farm.bot/v1.6/bom/electronics-and-wiring/farmduino.html]] micro-controller.
 * Home garden automation based on [[Home Assistant | https://community.home-assistant.io/t/my-garden-irrigation/ ]] might be more achievable within a few years.
 
-With the understanding that an inexpensive solar-power pump might produce 200-400 gallons a day ( not much ), there are also entirely different alternatives to support wildlife in extreme drought, such as rain-water catchment and ground-water containment.  In fact, improved methods for ground water containment ( blue water, mostly clean ) might be the most effective way to support wildlife, if only because there is already an existing network of organizations devoted to preserving wetlands.  One idea is the design of very slow but persistent solar-powered robots to build and maintain wetland structures, small dams, percolation wells, etc.
+With the understanding that an inexpensive solar-power pump might produce 200-400 gallons a day ( not much ), there are also entirely different alternatives to support wildlife in extreme drought, such as rain-water catchment and ground-water containment.  In fact, improved methods for ground water containment ( blue water, mostly clean ) might be the most effective way to support wildlife, if only because there is already an existing network of organizations devoted to preserving wetlands.
+
+One idea is the design of very slow but persistent solar-powered robots to build and maintain wetland structures, small dams, percolation wells, etc.  The Artificial Beaver ?  It's a keystone species in much of North America - might be a small hedge against an uncertain future. 
 
 Probably a mix of pumping, catchment and containment would produce the best results.
 
