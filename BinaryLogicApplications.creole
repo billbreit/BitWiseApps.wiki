@@ -46,7 +46,9 @@ As a more achievable interim objective:
 
 With the understanding that an inexpensive solar-power pump might produce 200-400 gallons a day ( not much ), there are also entirely different alternatives to support wildlife in extreme drought, such as rain-water catchment and ground-water containment.  In fact, improved methods for ground water containment ( blue water, mostly clean ) might be the most effective way to support wildlife, if only because there is already an existing network of organizations devoted to preserving wetlands.  One idea is the design of very slow but persistent solar-powered robots to build and maintain wetland structures, small dams, percolation wells, etc.
 
-Probably a mix of pumping, catchment and containment would produce the best results.        
+Probably a mix of pumping, catchment and containment would produce the best results.
+
+There is also the nagging problem of the 'null hypothesis'.  Would the species attracted to an artificial habitat be better off moving to a more hospitable area ?  The question can never be answered entirely - trying to outguess nature is tricky at best.  Useful metrics about species health may be the top priority for any 'eco-engineering' effort to mitigate massive disruption of habitat.  The metrics might even start with bacterial health, and on up.           
 
 ----
 
