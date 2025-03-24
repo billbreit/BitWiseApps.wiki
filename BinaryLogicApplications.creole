@@ -23,12 +23,12 @@ Short List of Components:
 * One Raspberry Pi Zero W ( < 200 ma, 5V ) and at least one Raspberry Pi Pico ( < 100ma, 3.3V ).  Or equivalent, a current-hardened Arduino, ESP32, etc.
 
 * A Large Collection of Sensors
-** //Control Parameters// , such as voltage from solar panel, battery level, pump pressure/flow meter ... etc.
+** //Control Parameters// , such as voltage from solar panel, battery level, pump pressure/flow meter, well head depth ... etc.
 ** //Environment Sensors// , such as temp, humidity, barometric pressure, soil moisture, motion detectors ... etc.
 ** //Vision System// , differentiate between species in order to enforce watering policies ( for example, 'deer and coyotes can go find water elsewhere' ), and provide a reality check on site status.
 ** //Acoustic System// , detect amphibians and other species, loud noises, remarkable events.
 
-* And, not least, extremely quick, compact and stable software to run it all, ideally with a common core of libraries for both Python and MicroPython.  That's where I hope to help smooth the way.
+* And, not least, extremely quick, compact and stable software to run it all, ideally with a common core of libraries for both Python and MicroPython.  That's where I hope to help smooth the way ( probably in conjunction with HomeAssistant or some other 'standard' ).
 
 One of the major features of the software would be to limit the number of pump on-off cycles from variable cloud cover, something like power-assisted pedaling on an e-bike.  This can double or triple the life span of a water pump, and probably other solar powered components as well.
 
