@@ -16,7 +16,7 @@ Short List of Components:
 
 * A solar-power water pump, 24 volt, 6 amps.
 
-* An absolute minimum of two 600 watt @ 12 volts solar panels for a trickle of water ( 200-400 gallons per day ), under realistic conditions.  One or two 1200 watt @ 24 volts might be more cost ( and wildlife ) effective and would probably be required in northerly locations.       
+* An absolute minimum of two 600 watt @ 12 volts solar panels for a trickle of water ( 200-400 gallons per day ), under realistic conditions.  One or two 1200 watt @ 24 volts might be more cost effective and would probably be required in northerly locations.       
 
 * A fairly sophisticated smart power control unit and batteries, 24 volt.
 
@@ -46,7 +46,7 @@ As a more achievable interim objective:
 
 **Other Approaches**
 
-With the understanding that an inexpensive solar-power pump might produce 200-400 gallons a day ( not much ), there are also entirely different alternatives to support wildlife in extreme drought, such as rain-water catchment and ground-water containment.  In fact, improved methods for ground water containment might be the most effective way to support wildlife  ( blue water or 'light grey', mostly clean ).  There is already an existing network of organizations devoted to preserving wetlands, which might extend to establishing new wetlands as well.
+With the understanding that an inexpensive solar-power pump might produce 200-400 gallons a day ( not much ), there are also entirely different alternatives to support wildlife in extreme drought, such as rain-water catchment and ground-water containment.  In fact, improved methods for ground water containment might be more cost ( and wildlife ) effective in supporting populations of animals in drying wetlands ( using blue water or 'light grey', mostly clean ).  There is already an existing network of organizations devoted to preserving wetlands, which might extend to establishing new wetlands as well.
 
 One idea is the design of very slow but persistent solar-powered robots to build and maintain wetland structures, small dams, percolation wells, etc.  The Artificial Beaver ?  It's a keystone species in much of North America - might be a small hedge against an uncertain future. 
 
