@@ -82,6 +82,8 @@ Probably a mix of pumping, catchment and containment would produce the best resu
 
 === Or Not ===
 
-There is also the nagging problem of the 'null hypothesis'.  Would the species attracted to an artificial habitat be better off moving to a more hospitable area ?  The question can never be answered entirely - trying to outguess nature is tricky at best.  Useful metrics about species health may be the top priority for any 'eco-engineering' effort to mitigate massive disruption of habitat.  The metrics might even start with bacterial health, and on up.           
+There is also the nagging problem of the 'null hypothesis'.  Would the species attracted to an artificial habitat be better off moving to a more hospitable area ?  The question can never be answered entirely - trying to outguess nature is tricky at best.  Useful metrics about species health may be the top priority for any 'eco-engineering' effort to mitigate massive disruption of habitat.  The metrics might even start with bacterial health, and on up.
+
+The overall metric is to prevent extinction of known species, but the day-to-day working metric will probably be maintaining populations of less known or unknown prey species and leave the extinction metrics to posterity.              
 
 ----
