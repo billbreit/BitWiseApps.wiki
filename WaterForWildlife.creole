@@ -12,7 +12,7 @@ The basic strategy is to pick winning habitats rather than winning species ... a
 
 ==== Site Selection ====
 
-Selecting the right place to set up the watering site is critical.  Geology and detailed climate forecasts would help guide the process.  New technology such as TDEM ( Time Domain Electromagnetic Pulse ) can help to see existing aquifer structures to a sufficient depth, in this case about 200 feet ( 67 meters ).  Then comes drilling the well, installing the solar panels and all the sensing, actuating and control equipment, maybe with drip irrigation lines to sunny spots supporting vegetation, and hundreds of other details ... but that's just the geology and technology side of the project, that's the easy bit.
+Selecting the right place to set up the watering site is critical.  Geology and detailed climate forecasts would help guide the process.  New technology such as TDEM ( [[Time Domain Electromagnetic Pulse| https://en.wikipedia.org/wiki/Transient_electromagnetics]] ) can help to see existing aquifer structures to a sufficient depth, in this case about 200 feet ( 67 meters ).  Then comes drilling the well, installing the solar panels and all the sensing, actuating and control equipment, maybe with drip irrigation lines to sunny spots supporting vegetation, and hundreds of other details ... but that's just the geology and technology side of the project, that's the easy bit.
 
 ==== The Challenge ====              
 
