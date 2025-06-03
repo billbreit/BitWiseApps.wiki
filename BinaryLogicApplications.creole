@@ -2,7 +2,7 @@
 
 Still defining the details.  Maybe be useful to give examples involving interactions between systems on a chip and micro-controllers.
 
-See new [[Water for Wildlife]] page.
+See new [[WaterForWildlife]] page.
 
 ----
 
