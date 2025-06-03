@@ -88,3 +88,59 @@ There is also the nagging problem of the 'null hypothesis'.  Would the species a
 The overall metric is to prevent extinction of known species, but the day-to-day working metric will probably be maintaining populations of less known or unknown prey species and leaving the final extinction metrics to Nature and posterity.              
 
 ----
+
+Accoding to Google AI for query "design a watering station for animals during extreme drought"
+including both livestock and wildlife. 
+
+AI Overview
+
+To design a watering station for animals during extreme drought, prioritize water conservation, accessibility, and safety. Consider solar-powered pumps, smaller troughs, and fencing to minimize water loss and competition. For wildlife, provide shallow dishes with easy access and exit, and ensure water is regularly refreshed. 
+
+Here's a more detailed breakdown:
+
+For Livestock:
+
+*  Water Source:
+    Utilize solar-powered pumps for remote locations, especially if drawing from surface water or shallow wells. 
+*  Water Storage:
+    Consider smaller, deeper ponds with rounded edges to minimize evaporation and seepage. 
+*  Waterer Type:
+    Individual drinkers can help keep water cooler and cleaner, and are generally freeze-proof in colder climates. 
+*  Accessibility:
+    Place watering points within 800 feet of grazing areas to minimize travel and overgrazing. 
+*  Multiple Waterers:
+    Install multiple smaller troughs rather than few large ones to ensure all animals have access and reduce competition. 
+*  Rotational Grazing:
+    If using rotational grazing, consider portable waterers that can be moved with the animals. 
+*  Water Quality:
+    Ensure waterers are cleaned regularly to prevent algae and bacteria growth. 
+*  Prevent Mud:
+    Use heavy-use areas around waterers to minimize mud issues. 
+*  Safety:
+    Ensure waterers have anti-siphoning devices to prevent water contamination. 
+*  Sizing:
+    Size pumps and piping to deliver the maximum needed flow of water without excessive friction loss. 
+
+For Wildlife:
+
+*  Location:
+    Place water sources near natural shelters like shrubs or trees, where wildlife feel safe. 
+*  Shallow Dishes:
+    Use shallow, wide dishes with low edges to allow smaller species to access water without the risk of falling in. 
+*  Easy Exit:
+    Add rocks or other materials that animals can easily climb out of to prevent drowning. 
+*  Water Refreshment:
+    Regularly refresh water to prevent mosquito breeding and maintain water quality. 
+*  Variety:
+    Offer a variety of water sources, including bird baths, shallow dishes, and even small, shallow puddles. 
+*  Avoid Predators:
+    Be mindful of predators and try to place water sources in areas that are less likely to be accessed by cats or other predators.
+ 
+General Tips for Drought Resilience:
+
+*  Plant drought-tolerant vegetation: Consider drought-tolerant grasses and legumes to improve pasture resilience. 
+*  Conserve water: Implement water-conserving practices in your garden and landscape. 
+*  Monitor water levels: Regularly check water sources and adjust water allocation as needed.
+*  Be prepared for water scarcity: Have backup water sources or plans in place if drought conditions worsen. 
+
+----
