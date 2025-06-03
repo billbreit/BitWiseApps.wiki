@@ -89,7 +89,9 @@ The overall metric is to prevent extinction of known species, but the day-to-day
 
 ----
 
-Accoding to Google AI for query "design a watering station for animals during extreme drought"
+=== Google AI ===
+
+According to Google AI for query "design a watering station for animals during extreme drought"
 including both livestock and wildlife. 
 
 AI Overview
