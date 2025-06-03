@@ -51,6 +51,7 @@ An attractive preliminary approach is tapping into the existing home/garden auto
 ** //Environment Sensors// , such as temp, humidity, barometric pressure, soil moisture, motion detectors ... etc.
 ** //Vision System// , differentiate between species in order to enforce watering policies ( for example, 'deer and coyotes can go find water elsewhere' ), and provide a reality check on site status.
 ** //Acoustic System// , detect amphibians and other species, loud noises, remarkable events.
+** //BioMetric System//, capturing data about habitat health: bacterial, microbial, species usage, preliminary analysis, etc.  Much of this technology is in development, yet to be deployable.    
 
 * Optionally, a thousand gallon water tank capable of flooding the watering area to purge out potential contaminates. 
 
@@ -82,8 +83,8 @@ Probably a mix of pumping, catchment and containment would produce the best resu
 
 === Or Not ===
 
-There is also the nagging problem of the 'null hypothesis'.  Would the species attracted to an artificial habitat be better off moving to a more hospitable area ?  The question can never be answered entirely - trying to outguess nature is tricky at best.  Useful metrics about species and habitat health should be the top priority for any 'eco-engineering' effort to mitigate the massive impact of impending climate catastrophe on animal populations.  The metrics might even start with bacterial and microbial health, and on up the food chain.
+There is also the nagging problem of the 'null hypothesis'.  Would the species attracted to an artificial habitat be better off moving to a more hospitable area ?  The question can never be answered entirely - trying to outguess Nature is tricky at best.  Useful metrics about species and habitat health should be the top priority for any 'eco-engineering' effort to mitigate the massive impact of impending climate catastrophe on animal populations.  The metrics might even start with bacterial and microbial health, and on up the food chain.
 
-The overall metric is to prevent extinction of known species, but the day-to-day working metric will probably be maintaining populations of less known or unknown prey species and leaving the final extinction metrics to to Nature and posterity.              
+The overall metric is to prevent extinction of known species, but the day-to-day working metric will probably be maintaining populations of less known or unknown prey species and leaving the final extinction metrics to Nature and posterity.              
 
 ----
