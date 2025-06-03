@@ -2,59 +2,7 @@
 
 Still defining the details.  Maybe be useful to give examples involving interactions between systems on a chip and micro-controllers.
 
-==== Basics Requirements of "Water For Wildlife" Project ====
-
-Providing water to wildlife ( mainly small, sedentary animals ) in remote areas during extreme drought conditions or after destructive wildfires.  Ideally, a site might receive one maintenance visit per year and be able to act autonomously for a full year at a time.  The site of the installation would provide data collection about animal populations along with some level of automated decision-making about watering policies ( i.e. if you hear frogs, it's probably a good idea to start pumping ).
-
-There are many usage scenarios.  A lower capacity installation might provide for a deep-drought emergency, say 200 gallons per day, more like a mud lick than a watering hole.  A higher capacity installation might help maintain a threatened wetland, with maybe 800 gallons per day.  Small towns, environmental organizations and even individuals might provide financing and support.
-
-An attractive approach is tapping into the existing home/garden automation infrastructure.  It's surprising how many species ( even threatened species ) appear in suburban or semi-rural habitats, hellbender salamanders for instance.  I think once people begin to understand the impact of climate 'crisis' on wildlife, they will want to do something to help.  How to deliver effective help is the challenge.                       
-
-Short List of Components:
-
-* A well of a depth roughly 100 feet below the current water table, 200 ft. max.
-
-* A solar-power water pump, 24 volt, 6 amps.
-
-* An absolute minimum of two 600 watt @ 12 volts solar panels for a trickle of water ( 200-400 gallons per day ), under realistic conditions.  One or two 1200 watt @ 24 volts might be more cost effective and would probably be required in northerly locations.       
-
-* A fairly sophisticated smart power control unit and batteries, 24 volt.
-
-* One Raspberry Pi Zero W ( < 200 ma, 5V ) and at least one Raspberry Pi Pico ( < 100ma, 3.3V ).  Or equivalent, a current-hardened Arduino, ESP32, etc.
-
-* A Large Collection of Sensors
-** //Control Parameters// , such as voltage from solar panel, battery level, pump pressure/flow meter, well head depth ... etc.
-** //Environment Sensors// , such as temp, humidity, barometric pressure, soil moisture, motion detectors ... etc.
-** //Vision System// , differentiate between species in order to enforce watering policies ( for example, 'deer and coyotes can go find water elsewhere' ), and provide a reality check on site status.
-** //Acoustic System// , detect amphibians and other species, loud noises, remarkable events.
-
-* And, not least, extremely quick, compact and stable software to run it all, ideally with a common core of libraries for both Python and MicroPython.  That's where I hope to help smooth the way ( probably in conjunction with HomeAssistant or some other 'standard' ).
-
-One of the major features of the software would be to limit the number of pump on-off cycles from variable cloud cover, something like power-assisted pedaling on an e-bike.  This can double or triple the life span of a water pump, and probably other solar powered components as well.
-
-The technology and geology parts of the project are challenging, but the biology is staggeringly complex, probably requiring a massive AI-scale modeling project in itself.  Bioethics is also a major consideration, although managed relocation of species seems to be emerging as a pragmatic alternative to extinction.
-
-There are also numerous pragmatic factors such how to keep the site clean of debris, carcasses and other hazards.  Theft and vandalism is not least among considerations.  
-
-As if all that were not enough ... I saved the best bit for last, the total cost of an installed site should be under $20-25,000, including preparing the site and drilling the well.
-
-Impossible ?  It may be.
-
-As a more achievable interim objective:
-* Something like [[FarmBot | https://farm.bot/]].  Also note their open-source [[Farmduino | https://genesis.farm.bot/v1.6/bom/electronics-and-wiring/farmduino.html]] micro-controller.
-* Home garden automation based on [[Home Assistant | https://community.home-assistant.io/t/my-garden-irrigation/ ]] might be more achievable within a few years.
-
-**Other Approaches**
-
-With the understanding that an inexpensive solar-power pump might produce 200-400 gallons a day ( not much ), there are also entirely different alternatives to support wildlife in extreme drought, such as rain-water catchment and ground-water containment.  In fact, improved methods for ground water containment might be more cost ( and wildlife ) effective in supporting populations of animals in drying wetlands ( using blue water or 'light grey', mostly clean ).  There is already an existing network of organizations devoted to preserving wetlands, which might extend to establishing new wetlands as well.
-
-One idea is the design of very slow but persistent solar-powered robots to build and maintain wetland structures, small dams, percolation wells, etc.  The Artificial Beaver ?  It's a keystone species in much of North America - might be a small hedge against an uncertain future. 
-
-Probably a mix of pumping, catchment and containment would produce the best results.  Selecting sites 'where two worlds meet' might be a good overall strategy. 
-
-**Or Not**
-
-There is also the nagging problem of the 'null hypothesis'.  Would the species attracted to an artificial habitat be better off moving to a more hospitable area ?  The question can never be answered entirely - trying to outguess nature is tricky at best.  Useful metrics about species health may be the top priority for any 'eco-engineering' effort to mitigate massive disruption of habitat.  The metrics might even start with bacterial health, and on up.           
+See new [[Water for Wildlife]] page.
 
 ----
 
