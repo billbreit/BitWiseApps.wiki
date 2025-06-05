@@ -1,4 +1,4 @@
-=== Binary Logic Applications ===
+=== Uses of Bitwise Operations
 
 There is a standard set of usages for bitwise operations such as cryptography, network masks, image processing and other machine level operations of various data structures.
 
