@@ -1,8 +1,8 @@
 === Binary Logic Applications ===
 
-There are a standard set of usages for bitwise operations such as cryptography, network masks, image processing and other machine level operations.
+There is a standard set of usages for bitwise operations such as cryptography, network masks, image processing and other machine level operations of various data structures.
 
-There also seems to be a more general category called 'binary indexing', which is often used to refer to Fenwick Trees.  Another use of the term is indexing of binary ( one-in, two-out ) node trees for improved performance, similar to some high performance implementations of the Rete algorithm in rule-base systems.
+There also seems to be a less recognized category called 'binary indexing', which is often used to refer to Fenwick Trees.  Another use of the term is indexing of binary ( one-in, two-out ) node trees for improved performance, similar to some high performance implementations of the Rete algorithm in rule-base systems.
 
 An almost forgotten use is in seismology for feature extraction and analysis in the late-70s.  The science of seismic analysis is far beyond me, but as a very primitive example, one might have a set of three classifications, say high/medium/low density ( or whatever ), with features based on ranges of values for intensity and duration of the received signals.  
 
