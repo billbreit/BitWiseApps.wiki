@@ -1,0 +1,30 @@
+=== Under Construction
+
+IOMapper is a generalization of external bind requests, hiding details that the main 'controller' application doesn't need to know, the gritty 'how to' mechanism of determining call structure and marshalling parameters.
+
+Basic structures:
+
+|| values || VolatileDict || source of all values, very dynamic. Can be defined and owned externally to iomapper.
+|| iomap || dict || key/value 'action key' / Map Definition ||
+|| read_keys || list[str] || action keys for read_cycle, to sync the values dict with state of external objects, can trigger a chain of actions ||
+|| local_values || dict || key names / references to objects local to IOMapper ||
+|| transforms || dict || transform values returned into values in the values dict ||
+
+The Map Definition is a namedtuple structure for mapping requests to calls.
+
+|| wrap || item/attr getter or item/attr setter ||
+|| target || function name or parameter for item/attr setter ||
+|| params || list of key names for the values dict ||
+|| vreturn || key name of value to update in the values dict ||
+|| chain || list of action keys for function(s) in the iom dict, post-processing, mostly for sync of values in values dict. ||
+
+IOMapper being driven by a controller.
+
+
+
+
+{{https://github.com/billbreit/BitWise/blob/main/docs/iomapper222.jpg|IOMapper Overview}}
+
+A more detailed view:
+
+{{https://github.com/billbreit/BitWise/blob/main/docs/iomapper111.jpg|IOMapper Detail}}
