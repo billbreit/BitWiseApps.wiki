@@ -1,4 +1,4 @@
-** ListStore Classes **
+** ListStore Base Class **
 
 A column-oriented data structure that uses bitwise operations for various types of feature extraction and indexing.  It should provide a solid basis for subclassing and extensions.  
 
@@ -7,3 +7,7 @@ A column-oriented data structure that uses bitwise operations for various types 
 The diagram shows the basic structures and a few features such as tracking changes to columns and rows using bitint type of mappings into the list columns.
 
 The indexing is functional but primitive.  Many changes to come ... maybe even a demo of a ChangeManager or ChangeAgent wrapper around ListStore for notification of changes ( for the Raspberry Pi Zero Owners Club ! ) 
+
+** TupleStore Class **
+
+Subclass of ListStore but has tuple_factory and emits a namedtuple or list of namedtuples.  Base class for TableStore.
