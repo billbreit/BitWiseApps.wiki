@@ -50,12 +50,12 @@ An attractive preliminary approach is tapping into the existing home/garden auto
 
 * A Large Collection of Sensors
 ** //Control Parameters// , such as voltage from solar panel, battery level, pump pressure/flow meter, well head depth ... etc.
-** //Environment Sensors// , such as temp, humidity, barometric pressure, soil moisture, motion detectors ... etc.
+** //Environment Sensors// , such as temp, humidity, barometric pressure, soil moisture ( both shallow and deep ), motion detectors ... etc.
 ** //Vision System// , differentiate between species in order to enforce watering policies ( for example, 'deer and coyotes can go find water elsewhere' ), and provide a reality check on site status.
 ** //Acoustic System// , detect amphibians and other species, loud noises, remarkable events.
-** //BioMetric System//, capturing data about habitat health: bacterial, microbial, species usage, preliminary analysis, etc.  Much of this technology is in development, yet to be deployable.    
+** //BioMetric System//, capturing data about habitat health: bacterial, microbial, species usage, preliminary analysis, etc.  Much of this technology is in development, not yet deployable.    
 
-* A thousand gallon water ( or so ) tank capable of flash flooding the watering area to purge out potential contaminates. 
+* A thousand gallon ( or so ) water tank capable of flash flooding the watering area to purge out potential contaminates, or to augment 200 gallon/day pumping capacity.  Might also use rainwater catchment. ( $? ) 
 
 * And, not least, extremely quick, compact and stable software to run it all, ideally with a common core of libraries for both Python and MicroPython.  That's where I hope to help smooth the way ( probably in conjunction with [[HomeAssistant|https://www.home-assistant.io/]] or some other 'standard' ).
 
