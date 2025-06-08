@@ -27,4 +27,6 @@ IOMapper being driven by a controller.
 
 A more detailed view:
 
+Note that there is an 'undefined' transitional state in the values dict, which can be in a mixed state reflecting both old and new values.  In an async world, there may need to be a locked state for the VolatileDict, or a locking 'bitint' for sets of individual value keys.
+
 {{https://github.com/billbreit/BitWise/blob/main/docs/iomapper111.jpg|IOMapper Detail}}
