@@ -28,7 +28,7 @@ Note that a useful planning horizon for this project is something like 100 years
 
 === Basic Requirements for a Watering Site ===
 
-Providing water to wildlife ( mainly small, sedentary animals ) in remote areas during extreme drought conditions or after destructive wildfires.  A watering site would consist of a solar-powered water pump supporting a small micro-habitat, mainly bugs, frogs, reptiles and rodents, but with visits from more mobile and even migrating species.
+The payload of this project is providing water to wildlife ( mainly small, sedentary animals ) in remote areas during extreme drought conditions or after destructive wildfires.  A watering site would consist of a solar-powered water pump supporting a small, self-contained [[micro-habitat|https://en.wikipedia.org/wiki/Habitat#Microhabitat_types]], mainly bugs, frogs, reptiles and rodents, but with visits from more mobile and even migrating species.
 
 Ideally, a site would be hardened and reliable, receiving perhaps one maintenance visit per year and be able to act autonomously for a full year at a time.  The site of the installation would provide data collection about animal populations along with some level of automated decision-making about watering policies ( i.e. if you hear frogs, it's probably a good idea to start pumping ).
 
@@ -40,7 +40,7 @@ An attractive preliminary approach is tapping into the existing home/garden auto
 
 * A well of a depth roughly 100 feet below the current water table, 200 ft. max.
 
-* A solar-power water pump, 24 volt, 6 amps.
+* A solar-power water pump, 24 volt, 6 amps, and maybe auxiliary pumps.
 
 * An absolute minimum of two 600 watt @ 12 volts solar panels for a trickle of water ( 200-400 gallons per day ), under realistic conditions.  One or two 1200 watt @ 24 volts might be more cost effective and would probably be required in northerly locations.       
 
@@ -55,9 +55,9 @@ An attractive preliminary approach is tapping into the existing home/garden auto
 ** //Acoustic System// , detect amphibians and other species, loud noises, remarkable events.
 ** //BioMetric System//, capturing data about habitat health: bacterial, microbial, species usage, preliminary analysis, etc.  Much of this technology is in development, yet to be deployable.    
 
-* Optionally, a thousand gallon water tank capable of flooding the watering area to purge out potential contaminates. 
+* A thousand gallon water ( or so ) tank capable of flash flooding the watering area to purge out potential contaminates. 
 
-* And, not least, extremely quick, compact and stable software to run it all, ideally with a common core of libraries for both Python and MicroPython.  That's where I hope to help smooth the way ( probably in conjunction with HomeAssistant or some other 'standard' ).
+* And, not least, extremely quick, compact and stable software to run it all, ideally with a common core of libraries for both Python and MicroPython.  That's where I hope to help smooth the way ( probably in conjunction with [[HomeAssistant|https://www.home-assistant.io/]] or some other 'standard' ).
 
 One of the major features of the software would be to limit the number of pump on-off cycles from variable cloud cover, something like power-assisted pedaling on an e-bike.  This can double or triple the life span of a water pump, and probably other solar powered components as well.
 
@@ -65,7 +65,7 @@ One of the major features of the software would be to limit the number of pump o
 
 The technology and geology parts of the project are challenging, but the biology is staggeringly complex, probably requiring a massive AI-scale modeling project in itself.  Bioethics is also a major consideration, although managed relocation of species seems to be emerging as a pragmatic alternative to extinction.
 
-There are also numerous pragmatic factors such how to keep the site clean of debris, carcasses and other hazards.  Theft and vandalism is not least among considerations.  
+There are also numerous pragmatic factors such how to keep the site clean of debris, carcasses and other hazards, such as carrying fungal spores to the site.  Theft and vandalism is not least among considerations.  
 
 As if all that were not enough ... I saved the best bit for last, the total cost of an installed site should be under $20-25,000, including preparing the site and drilling the well.
 
