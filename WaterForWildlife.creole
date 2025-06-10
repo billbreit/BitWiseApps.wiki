@@ -1,5 +1,5 @@
 
-//For every action, there is a opposite and greater reaction.//
+//For every action, there is an opposite and greater reaction.//
 
 // - The Third Law of Political Physics//
 
@@ -37,9 +37,13 @@ The payload of this project is providing water to wildlife ( mainly small, seden
 
 Ideally, a site would be hardened and reliable, receiving perhaps one maintenance visit per year and be able to act autonomously for a full year at a time.  The site of the installation would provide data collection about animal populations along with some level of automated decision-making about watering policies ( i.e. if you hear frogs, it's probably a good idea to start pumping ).
 
-There are many usage scenarios.  A lower capacity installation might provide for a deep-drought emergency, say 200 gallons per day, more like a mud lick than a watering hole.  A higher capacity installation might help maintain a threatened wetland, with maybe 800 gallons per day.  Small towns, environmental organizations and even individuals might provide financing and support.
+There are many usage scenarios.
 
-An attractive preliminary approach is tapping into the existing home/garden automation infrastructure.  It's surprising how many species ( even threatened species ) appear in suburban or semi-rural habitats, hellbender salamanders for instance.  I think once people begin to understand the impact of climate 'crisis' on wildlife, they will want to do something to help.  How to deliver effective help is the challenge.                       
+* A lower capacity installation with a well head of 100 feet might provide for a deep-drought emergency, say 200 gallons per day, more like a mud lick than a watering hole.
+
+* A higher capacity installation with a shallow well might help maintain a threatened wetland, with maybe 800 gallons per day.  Small towns, environmental organizations and even individuals might provide financing and support.
+
+An attractive preliminary approach is tapping into the existing home/garden automation infrastructure.  It's surprising how many species ( even threatened species ) appear in suburban or semi-rural habitats, hellbender salamanders for instance.  I think once people begin to understand the impact of climate 'crisis' on wildlife, they will want to do something to help.  How to deliver effective help is the purpose of this project.                       
 
 ==== Short List of Components ====
 
@@ -66,7 +70,7 @@ An attractive preliminary approach is tapping into the existing home/garden auto
 
 One of the major features of the software would be to limit the number of pump on-off cycles from variable cloud cover, something like power-assisted pedaling on an e-bike.  This can double or triple the life span of a water pump, and probably other solar powered components as well.
 
-==== The Challenge Revisted ====
+==== The Challenge Revisited ====
 
 The technology and geology parts of the project are challenging, but the biology is staggeringly complex, probably requiring a massive AI-scale modeling project in itself.  Bioethics is also a major consideration, although managed relocation of species seems to be emerging as a pragmatic alternative to extinction.
 
