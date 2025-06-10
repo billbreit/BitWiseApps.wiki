@@ -1,4 +1,5 @@
-//For every action, there is a greater and opposite reaction.//
+
+//For every action, there is a opposite and greater reaction.//
 
 // - The Third Law of Political Physics//
 
