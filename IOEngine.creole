@@ -4,17 +4,54 @@ This is a page for a new piece of functionality to drive the actions of the IOMa
 
 Limiting the scope of questions allows for optimizations using bitwise operations for pattern match rather than navigating a complex structure of interlocking nodes.  In fact, bitwise 'binary indexing' is often used to optimize the general-purpose reasoners - the difference in this and node implementations is that bitwise operations are used as the fundamental driver of pattern matching and logical deduction, albeit within limited domains.
 
-And, not least, runs reasonably well on a Raspberry Pi Pico with 256K of memory ... no expensive nodes to maintain, only interlocking structures of bit integers. IOEngine is a node-free zone ! 
+And, not least, runs reasonably well on a Raspberry Pi Pico with 256K of memory ... no expensive nodes to maintain, only interlocking structures of bit integers. IOEngine is a node-free zone !
 
-What is Rete ?
+=== First the Worst: Rule Base Normalization
+
+At this point one might say, "wow, small, fast, what else could I ask for ?" ... ease of use ?
+
+The encoding requires what I call 'rule base normalization' although various search engines don't seem to have heard of it ... seems pretty clear to me ...
+
+Normalization of a rule set consist of:
+
+* NOT Elimination
+* OR Elimination
+* Parenthesis Elimination ( get for free by NOT and OR elimination )
+
+For example:
+
+Dog Feeding Rules:
+
+Dogs:
+{{{
+{ 'fido': { type: 'terrier',
+            age: 12,
+            weight: 31 }
+  'spot': { type: 'setter',
+            age: 3,
+            weight: 22 }
+}}}
+Types:
+{{{
+{ 'terrier': { goodweight: 20 }
+  'setter': { goodweight: 25 }
+}}}
+
+Do Feeding Rules
+
+
+   
+
+
+ 
+
+=== What is Rete ?
 
 Many rule-based system are general-purpose reasoners, such as what can I deduce from a set of animal classification rules and the fact that X has 4 legs, a long tail and a coat of fur.  This process is called 'forward chaining' and is central to all rule-based systems.
 
 The Rete Algorithm is a design framework for efficient forward chaining through a network of logical expressions and dependencies on a set of data values ( 'facts' ).  It simulates deductive reason such as "Socrates is a man, all men are mortal therefore ...". 
 
 The main goal of Rete is //efficiency// and all that implies.  Never do anything until it is required, i.e. 'bind on demand'. In most implementations, successful tests on nodes are encoded by 'tokens' with propagate through the network of nodes and eventually result in 'activations' of actions or assertions, such as 'ship_customer_order' or X == 'mammal' is True.  This represents the state of the system carried forward from one iteration to the next.
-
- 
     
 
 {{https://github.com/billbreit/BitWise/blob/main/docs/rete111.jpg|Rete Overview}}
@@ -25,10 +62,10 @@ Not shown in the diagram are embedded queries and computations in beta nodes, su
 
 Note that the query might return Socrates.species = 'human', which would fail the "Socrates is a man" test.  What if Socrates were a woman, how would that work ? For example, if X.species == 'human' => X.man = True, for both man or woman although X.gender might equal 'man' or 'woman'.  In practice, this kind of semantic difficulty is beyond common: it's usual.
 
-Using Semantic Frameworks
+=== Using Semantic Frameworks
 
  
-* Structure/Function/Behavior
+* Structure/Function/Behavior (SFB ) Models
 * Ontology ( W6 )
 
 ----
