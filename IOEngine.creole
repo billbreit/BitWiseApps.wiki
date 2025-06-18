@@ -1,6 +1,7 @@
 == Under Construction
 
-This is a page for a new piece of functionality to drive the actions of the IOMapper.  It is something like a Event-Condition-Action ( ECA ) engine, which is a small implementation of a rule-based system.  An ECA engine answers the question 'what do I need to do next' ? Actions and not knowledge assertions are the primary goal of ECA.   
+This is a page for a new piece of functionality to drive the actions of the IOMapper.  It is something like a Event-Condition-Action ( ECA ) engine, which is a small implementation of a [[rule-based system| https://en.wikipedia.org/wiki/Rule-based_system]].  An ECA engine answers the question 'what do I need to do next' ? Actions and not knowledge assertions are the primary goal of ECA.  
+ 
 
 Limiting the scope of questions allows for optimizations using bitwise operations for pattern match rather than navigating a complex structure of interlocking nodes.  In fact, bitwise 'binary indexing' is often used to optimize the general-purpose reasoners - the difference in this and node implementations is that bitwise operations are used as the fundamental driver of pattern matching and logical deduction, albeit within limited domains.         
 
@@ -17,6 +18,9 @@ Not shown in the diagram are embedded queries and computations in beta nodes, su
 Note that the query might return Socrates.species = 'human', which would fail the "Socrates is a man" test.  What if Socrates were a woman, how would that work ? For example, if X.species == 'human' => X.man = True, for both man or woman although X.gender might equal 'man' or 'woman'.  In practice, this kind of semantic difficulty is beyond common: it's usual.
 
 Semantic Frameworks
+
+* Structure/Function/Behavior
+* Ontology ( W6 )
 
 ...
          
