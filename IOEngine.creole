@@ -18,26 +18,45 @@ Normalization of a rule set consist of:
 * OR Elimination
 * Parenthesis Elimination ( get for free by NOT and OR elimination )
 
-For example:
+One winds up with a list of conditions. Each item in the list is a test of a conjunctive AND.  
 
-Dog Feeding Rules:
+For example:  A rule set for feeding Fido and his canine friends 
 
-Dogs:
+For a set of values:
 {{{
-{ 'fido': { type: 'terrier',
-            age: 12,
-            weight: 31 }
-  'spot': { type: 'setter',
-            age: 3,
-            weight: 22 }
-}}}
-Types:
-{{{
-{ 'terrier': { goodweight: 20 }
-  'setter': { goodweight: 25 }
+name: 'fido'
+number_legs: 4
+number_wings: 0
+number_tails: 1
+tail_state: 'wagging'
+covered_with: 'fur'
+sound: 'bark'
+last_feeding: 8AM
+hours_since_last_feeding: ( current_time - last_feeding )  # derived value
 }}}
 
-Do Feeding Rules
+IF
+  dog.name == 'fido' AND
+  ( tail_state == 'wagging' OR
+    tail_state == 'floor_thumping' ) AND
+  hours_since_last_feeding > 6      
+THEN
+  put_out_food('fido')
+
+IF
+  dog.name == 'fido' AND
+  NOT ( tail_state == 'wagging' OR
+        tail_state == 'floor_thumping' ) AND
+  hours_since_last_feeding > 8      
+THEN
+  put_out_food('fido')
+
+
+ 
+
+ 
+
+   
 
 
    
