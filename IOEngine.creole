@@ -2,17 +2,17 @@
 
 This is a page for a new piece of functionality to drive the actions of the IOMapper ( in mid-alpha phase ).  It is something like a Event-Condition-Action ( ECA ) engine, which is a small implementation of a [[rule-based system| https://en.wikipedia.org/wiki/Rule-based_system]].  An ECA engine answers the question 'what do I need to do next' ? Actions and not knowledge assertions are the primary goal of ECA.  It's more like a process engine than a 'rule engine', which is a way overused term and, after four decades of 'rule-engines', virtually undefinable.   
 
-Limiting the scope of questions allows for optimizations using bitwise operations for pattern match rather than navigating a complex structure of interlocking nodes.  In fact, bitwise 'binary indexing' is often used to optimize the general-purpose reasoners - the difference in this and node implementations is that bitwise operations are used as the fundamental driver of pattern matching and logical deduction, albeit within limited domains.
+Limiting the scope of questions allows for optimizations using bitwise operations for pattern match rather than navigating a complex structure of interlocking nodes.  In fact, bitwise 'binary indexing' is often used to optimize the general-purpose reasoners - the difference in this approach and node-based implementations is that bitwise operations are used as the fundamental driver of pattern matching and logical deduction, albeit within limited domains.
 
-And, not least, runs reasonably well on a Raspberry Pi Pico with 256K of memory ... no expensive nodes to maintain, only interlocking structures of bit integers. IOEngine is a node-free zone !
+And, not least, it runs reasonably well on a Raspberry Pi Pico with 256K of memory ... no expensive nodes to maintain, only interlocking structures of bit integers. IOEngine is a node-free zone !
 
 === First the Worst: Rule Base Normalization
 
-At this point one might say, "wow, small, fast, what else could I ask for ?" ... ease of use ?
+At this point one might say, "wow, small, fast, what else could I ask for ?" ... maybe ease of use ?
 
-The encoding requires what I call 'rule base normalization' although various search engines don't seem to have heard of it ... seems pretty clear to me ...
+IOEngine rule encoding requires what I call 'rule base normalization' although various search engines don't seem to have heard of it ... seems pretty clear to me ...
 
-Normalization of a rule set consist of:
+The steps for normalization of a rule set consists of:
 
 * NOT Elimination: Invert to negative relationship 
 {{{
@@ -79,13 +79,13 @@ THEN
 
 If the form of rule had been {{{ B != C OR B != D }}} ( common B value ), it could have been expressed within a single lookup with a rule, that is {{{B not_in [ C, D ]}}}. 
 
-The normalized rule form is simply as a list of conditions expressing relations between things that must be true in order to assert that another relationship between things must also be true.
+The normalized rule form is simply a list of conditions expressing relations between things that must be true in order to assert that another relationship between things must also be true.
 
 But what if X == Y is false in the outside world ?  What happens then ?
 
 In rule based systems, this is called "conflict detection and resolution" and it is a major feature of RBS that distinguishes it from other implementations of logic engines.  In fact, generating conflicts can be the trigger that causes an action to be performed: setting the value of X to Y is popular, but there may be others, such as generating a nasty message to accounting or whatever.
 
-Many pithy issues of rule base design have addressed and solved over the course of decades.  Much of this rule engine wisdom of the ages is preserved in the history of the 'Rete Algorithm', the mother of all rule engines.           
+Many pithy issues of rule base design have been addressed and solved over the course of decades.  Much of this rule engine wisdom of the ages is preserved in the history of the 'Rete Algorithm', the mother of all rule engines.           
 
 === What is Rete ?
 
@@ -99,11 +99,11 @@ The main goal of Rete is //efficiency// and all that implies.  Never do anything
 
 Many of the challenges addressed by Rete are the same problems facing the IOEngine or any other logic engine - how to keep the computational burden of syncing data values and their evaluations to a minimum.  Rete is particularly efficient where few data values change between one cycle and the next, more like monitoring scenarios than transaction scenarios, such as order entry where where every transaction is a different customer and the node network has to be updated or recreated from scratch.  
 
-Not shown in the diagram are embedded queries and computations in beta nodes, such as Socrates.species = ?, need to evaluate and bind values in logical expressions.  Some Rete engines will embed database-like SELECT and JOIN queries into the network.
+Not shown in the diagram are embedded queries and computations in beta nodes, such as Socrates.species = ?, and other functions needed to evaluate and bind values in logical expressions.  Some Rete engines embed database-like SELECT and JOIN queries directly into the network.
 
-Note that the query might return Socrates.species = 'human', which would fail the "Socrates is a man" test.  What if Socrates were a woman, how would that work ? For example, if X.species == 'human' => X.man = True, it would work for both a man or a woman, although X.gender might be 'man' or 'woman'.  In practice, this kind of semantic jostling is beyond common: it's usual. 
+Note that the query might return Socrates.species = 'human', which would fail the "Socrates is a man" test.  What if Socrates were a woman, how would that work ? For example, a rule such as {{{IF X.species == 'human' => X.man = True}}} would work for both a man or a woman, although X.gender might be 'man' or 'woman'.  In practice, this kind of semantic jostling is beyond common: it's usual. 
 
-A good 'Pythonic' reference model is [[PyRete|https://github.com/eshandas/pyrete]] ( last update 7 years ago ), much more concrete and informative than pages of Rete Design Principles, although the [[IBM RetePlus Overview|https://www.ibm.com/docs/en/odmoc?topic=mode-reteplus-algorithm.]] is also a good start.   
+A good 'Pythonic' reference model is [[PyRete|https://github.com/eshandas/pyrete]] ( last update 7 years ago ), much more concrete and informative than pages of Rete Design Principles, although the [[IBM RetePlus Overview|https://www.ibm.com/docs/en/odmoc?topic=mode-reteplus-algorithm.]] is also a good place to start.   
 
 === Using Semantic Frameworks
 
