@@ -14,59 +14,82 @@ The encoding requires what I call 'rule base normalization' although various sea
 
 Normalization of a rule set consist of:
 
-* NOT Elimination
-* OR Elimination
-* Parenthesis Elimination ( get for free by NOT and OR elimination )
-
-One winds up with a list of conditions. Each item in the list is a test of a conjunctive AND.  
-
-For example:  A rule set for feeding Fido and his canine friends 
-
-For a set of values:
+* NOT Elimination: Invert to negative relationship 
 {{{
-name: 'fido'
-number_legs: 4
-number_wings: 0
-number_tails: 1
-tail_state: 'wagging'
-covered_with: 'fur'
-sound: 'bark'
-last_feeding: 8AM
-hours_since_last_feeding: ( current_time - last_feeding )  # derived value
+NOT A == B                ==> A != B  THEN assert D  
+NOT ( A == B OR A == C )  ==> A != B AND A != C  THEN assert D   # Demorgan  
+NOT ( A == B AND A == C ) ==> A != B OR A != C THEN assert D     # Demorgan  
 }}}
 
-IF
-  dog.name == 'fido' AND
-  ( tail_state == 'wagging' OR
-    tail_state == 'floor_thumping' ) AND
-  hours_since_last_feeding > 6      
+* OR Elimination: Split Rule or Lookup
+{{{
+A == B OR B == C         ==> split rule, two ways to solve:
+                             IF A == B THEN assert D
+                             IF B == C THEN assert D
+
+A == B OR A == C         ==> lookup in value list
+                             IF A in [ B, C ] THEN assert D
+}}}
+
+* Parenthesis Elimination ( get for free by NOT and OR elimination )
+
+The ELSE construct is not supported by rule-based systems in general.  Use explicit rule with ELSE conditions.
+
+One winds up with a list of AND conditions. Each item in the list is a test of a conjunctive AND.  
+
+For example:
+
+'Human Readable' Rule 1:
+{{{
+IF A == B AND
+   NOT ( B == C OR C == D )
 THEN
-  put_out_food('fido')
-
-IF
-  dog.name == 'fido' AND
-  NOT ( tail_state == 'wagging' OR
-        tail_state == 'floor_thumping' ) AND
-  hours_since_last_feeding > 8      
+   X == Y
+}}}
+Normalized:
+{{{
+IF A == B AND
+   B != C AND
+   C != D
 THEN
-  put_out_food('fido')
+   X == Y
+}}}
+'Human Readable' Rule 2:
+{{{
+IF A == B AND
+   NOT ( B == C AND C == D )
+THEN
+   X == Y
+}}}
+Normalized:
+Slightly tricky.  The Demorgan form generates B != C OR C != D, so must
+split rule into two normalized rules. 
 
+{{{
+IF A == B AND
+   B != C 
+THEN
+   X == Y
 
- 
+IF A == B AND
+   C != D
+THEN
+   X == Y
+}}}
 
- 
+If the form of rule had been {{{ B != C OR B != D }}} ( common B value ), it could have been expressed within a single lookup with a rule, that is {{{B not_in [ C, D ]}}}. 
 
-   
+The normalized rule form is simply as a list of conditions expressing relations between things that must be true in order to assert that another relationship between things must also be true.
 
+But what if X == Y is false in the outside world ?  What happens then ?
 
-   
+In rule based systems, this is called "conflict detection and resolution" and it is a major feature of RBS that distinguishes it from other implementations of logic engines.  In fact, generating conflicts can be the trigger that causes an action to be performed: setting the value of X to Y is popular, but there may be others, such as generating a nasty message to accounting or whatever.
 
-
- 
+Many pithy issues of rule base design have addressed and solved over the course of decades.  Much of this rule engine wisdom of the ages is preserved in the history of the 'Rete Algorithm', the mother of all rule engines.           
 
 === What is Rete ?
 
-Many rule-based system are general-purpose reasoners, such as what can I deduce from a set of animal classification rules and the fact that X has 4 legs, a long tail and a coat of fur.  This process is called 'forward chaining' and is central to all rule-based systems.
+Many rule-based system are general-purpose reasoners, such as making deductions from a set of animal classification rules and the fact that X has 4 legs, a long tail, a coat of fur and likes to eat mice.  This process is called 'forward chaining' and is central to all rule-based systems.
 
 The Rete Algorithm is a design framework for efficient forward chaining through a network of logical expressions and dependencies on a set of data values ( 'facts' ).  It simulates deductive reason such as "Socrates is a man, all men are mortal therefore ...". 
 
