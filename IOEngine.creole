@@ -33,9 +33,9 @@ A == B OR A == C         ==> lookup in value list
 
 * Parenthesis Elimination ( get for free by NOT and OR elimination )
 
-The ELSE construct is not supported by rule-based systems in general.  Use explicit rule with ELSE conditions.
+The ELSE construct is not supported by rule-based systems in general.  Create an explicit ELSE rule with negated conditions.
 
-One winds up with a list of AND conditions. Each item in the list is a test of a conjunctive AND.  
+One winds up with a simplified list containing AND conditions. Each item in the list is a test of a conjunctive AND.  
 
 For example:
 
@@ -94,15 +94,16 @@ Many rule-based system are general-purpose reasoners, such as making deductions 
 The Rete Algorithm is a design framework for efficient forward chaining through a network of logical expressions and dependencies on a set of data values ( 'facts' ).  It simulates deductive reason such as "Socrates is a man, all men are mortal therefore ...". 
 
 The main goal of Rete is //efficiency// and all that implies.  Never do anything until it is required, i.e. 'bind on demand'. In most implementations, successful tests on nodes are encoded by 'tokens' with propagate through the network of nodes and eventually result in 'activations' of actions or assertions, such as 'ship_customer_order' or X == 'mammal' is True.  This represents the state of the system carried forward from one iteration to the next.
-    
 
 {{https://github.com/billbreit/BitWise/blob/main/docs/rete111.jpg|Rete Overview}}
 
-Many of the challenges addressed by Rete are the same problems facing the IOEngine, how to keep the computational burden of syncing data values and their evaluations to a minimum.  Rete is particular efficient where few data values change between one cycle and the next, more like monitoring scenarios than transaction scenarios, such as order entry where where every transaction is a different customer and the node network has to be updated or recreated from scratch.  
+Many of the challenges addressed by Rete are the same problems facing the IOEngine or any other logic engine - how to keep the computational burden of syncing data values and their evaluations to a minimum.  Rete is particularly efficient where few data values change between one cycle and the next, more like monitoring scenarios than transaction scenarios, such as order entry where where every transaction is a different customer and the node network has to be updated or recreated from scratch.  
 
 Not shown in the diagram are embedded queries and computations in beta nodes, such as Socrates.species = ?, need to evaluate and bind values in logical expressions.  Some Rete engines will embed database-like SELECT and JOIN queries into the network.
 
-Note that the query might return Socrates.species = 'human', which would fail the "Socrates is a man" test.  What if Socrates were a woman, how would that work ? For example, if X.species == 'human' => X.man = True, for both man or woman although X.gender might equal 'man' or 'woman'.  In practice, this kind of semantic difficulty is beyond common: it's usual.
+Note that the query might return Socrates.species = 'human', which would fail the "Socrates is a man" test.  What if Socrates were a woman, how would that work ? For example, if X.species == 'human' => X.man = True, it would work for both a man or a woman, although X.gender might be 'man' or 'woman'.  In practice, this kind of semantic jostling is beyond common: it's usual. 
+
+A good 'Pythonic' reference model is [[PyRete|https://github.com/eshandas/pyrete]] ( last update 7 years ago ), much more concrete and informative than pages of Rete Design Principles, although the [[IBM RetePlus Overview|https://www.ibm.com/docs/en/odmoc?topic=mode-reteplus-algorithm.]] is also a good start.   
 
 === Using Semantic Frameworks
 
