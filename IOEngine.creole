@@ -1,8 +1,10 @@
 == Under Construction
 
-This is a page for a new piece of functionality to drive the actions of the IOMapper.  It is something like a Event-Condition-Action ( ECA ) engine, which is a small implementation of a [[rule-based system| https://en.wikipedia.org/wiki/Rule-based_system]].  An ECA engine answers the question 'what do I need to do next' ? Actions and not knowledge assertions are the primary goal of ECA.  It's more like a process engine than a 'rule engine', which is a way overused term and, after four decades of 'rule-engines', virtually undefinable.   
+This is a page for a new piece of functionality to drive the actions of the IOMapper ( in mid-alpha phase ).  It is something like a Event-Condition-Action ( ECA ) engine, which is a small implementation of a [[rule-based system| https://en.wikipedia.org/wiki/Rule-based_system]].  An ECA engine answers the question 'what do I need to do next' ? Actions and not knowledge assertions are the primary goal of ECA.  It's more like a process engine than a 'rule engine', which is a way overused term and, after four decades of 'rule-engines', virtually undefinable.   
 
 Limiting the scope of questions allows for optimizations using bitwise operations for pattern match rather than navigating a complex structure of interlocking nodes.  In fact, bitwise 'binary indexing' is often used to optimize the general-purpose reasoners - the difference in this and node implementations is that bitwise operations are used as the fundamental driver of pattern matching and logical deduction, albeit within limited domains.
+
+And, not least, runs reasonably well on a Raspberry Pi Pico with 256K of memory ... no expensive nodes to maintain, only interlocking structures of bit integers. IOEngine is a node-free zone ! 
 
 What is Rete ?
 
@@ -17,13 +19,13 @@ The main goal of Rete is //efficiency// and all that implies.  Never do anything
 
 {{https://github.com/billbreit/BitWise/blob/main/docs/rete111.jpg|Rete Overview}}
 
-Not shown in the diagram are embedded queries and computations in beta nodes, such as Socrates.species = ?, need to evaluate and bind values in logical expressions.  Some Rete engines will embed database-like SELECT and JOIN queries into the network.
+Many of the challenges addressed by Rete are the same problems facing the IOEngine, how to keep the computational burden of syncing data values and their evaluations to a minimum.  Rete is particular efficient where few data values change between one cycle and the next, more like monitoring scenarios than transaction scenarios, such as order entry where where every transaction is a different customer and the node network has to be updated or recreated from scratch.  
 
-  
+Not shown in the diagram are embedded queries and computations in beta nodes, such as Socrates.species = ?, need to evaluate and bind values in logical expressions.  Some Rete engines will embed database-like SELECT and JOIN queries into the network.
 
 Note that the query might return Socrates.species = 'human', which would fail the "Socrates is a man" test.  What if Socrates were a woman, how would that work ? For example, if X.species == 'human' => X.man = True, for both man or woman although X.gender might equal 'man' or 'woman'.  In practice, this kind of semantic difficulty is beyond common: it's usual.
 
-Semantic Frameworks
+Using Semantic Frameworks
 
  
 * Structure/Function/Behavior
