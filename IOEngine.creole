@@ -1,10 +1,14 @@
 == Under Construction
 
-This is a page for a new piece of functionality to drive the actions of the IOMapper ( in mid-alpha phase ).  It is something like a Event-Condition-Action ( ECA ) engine, which is a small implementation of a [[rule-based system| https://en.wikipedia.org/wiki/Rule-based_system]].  An ECA engine answers the question 'what do I need to do next' ? Actions and not knowledge assertions are the primary goal of ECA.  It's more like a process engine than a 'rule engine', which is a way overused term and, after four decades of 'rule-engines', virtually undefinable.   
-
+This is a page for a new piece of functionality to drive the actions of the IOMapper ( in mid-alpha phase ).  It is something like a Event-Condition-Action ( ECA ) engine, which is a small implementation of a [[rule-based system| https://en.wikipedia.org/wiki/Rule-based_system]].  An ECA engine answers the question 'what do I need to do next' ? Actions and not knowledge assertions are the primary goal of ECA.  It's more like a process engine than a 'rule engine', which is a way overused term and, after four decades of 'rule-engines', virtually undefinable.
+ 
 Limiting the scope of questions allows for optimizations using bitwise operations for pattern match rather than navigating a complex structure of interlocking nodes.  In fact, bitwise 'binary indexing' is often used to optimize the general-purpose reasoners - the difference in this approach and node-based implementations is that bitwise operations are used as the fundamental driver of pattern matching and logical deduction, albeit within limited domains.
 
-And, not least, it runs reasonably well on a Raspberry Pi Pico with 256K of memory ... no expensive nodes to maintain, only interlocking structures of bit integers. IOEngine is a node-free zone !
+Many full-feature rule engine implementations can boast decent performance with several thousand rules, usually modeling complex business processes in one massive rule base and requiring powerful hardware and business rule management software to run well. The IOEngine can support about 100 rules in a rule set, that is per rule set - there can be an unlimited number of rule sets in a rule base.  
+
+The basic algorithmic characteristic of a full-featured rule engine is something like log N, which is good.  The IOEngine is something like N**2, which is bad, but the bitwise part of the performance equation is something like N/100, so the total is N**2/100 which shifts the entire exponential curve to the right, sufficient to allow for a higher level of performance than the basic N**N would suggest.  Brute force can work as well as sophisticated algorithms ... up to somewhere in the range of 100 rules.          
+
+Given the limitations of IOEngine, it can run a set of 100 rules reasonably well on a Raspberry Pi Pico with 256K of memory ... no expensive nodes to maintain, only interlocking structures of bit integers. IOEngine is a node-free zone !
 
 === First the Worst: Rule Base Normalization
 
