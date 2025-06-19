@@ -109,7 +109,7 @@ Note that the query might return Socrates.species = 'human', which would fail th
 
 A good 'Pythonic' reference model is [[PyRete|https://github.com/eshandas/pyrete]] ( last update 7 years ago ), much more concrete and informative than pages of Rete Design Principles, although the [[IBM RetePlus Overview|https://www.ibm.com/docs/en/odmoc?topic=mode-reteplus-algorithm.]] is also a good place to start.
 
-If you are really hardcore, there's the [[Drool Rules|https://docs.drools.org/5.2.0.M2/drools-expert-docs/html/index.html]] documentation. 
+For the really hardcore, there's the [[Drool Rules|https://docs.drools.org/5.2.0.M2/drools-expert-docs/html/index.html]] documentation. 
 
 === Using Semantic Frameworks
 
