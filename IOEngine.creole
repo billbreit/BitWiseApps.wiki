@@ -6,7 +6,7 @@ Limiting the scope of questions allows for optimizations using bitwise operation
 
 Many full-feature rule engine implementations can boast decent performance with several thousand rules, usually modeling complex business processes in one massive rule base and requiring powerful hardware and business rule management software to run well. The IOEngine can support about 100 rules in a rule set, that is per rule set - there can be an unlimited number of rule sets in a rule base.  
 
-The basic algorithmic characteristic of a full-featured rule engine is something like log N, which is good.  The IOEngine is something like N**2, which is bad, but the bitwise part of the performance equation is something like N/100, so the total is N**2/100 which shifts the entire exponential curve to the right, sufficient to allow for a higher level of performance than the basic N**N would suggest.  Brute force can work as well as sophisticated algorithms ... up to somewhere in the range of 100 rules.          
+The basic algorithmic characteristic of a full-featured rule engine is something like log N, which is good.  The IOEngine is something like N^2, which is bad, but the bitwise part of the performance equation is something like N/100, so the total is N^2/100 which shifts the entire exponential curve to the right, sufficient to allow for a higher level of performance than the basic N^N would suggest.  Brute force can work as well as sophisticated algorithms ... up to somewhere in the range of 100 rules.          
 
 Given the limitations of IOEngine, it can run a set of 100 rules reasonably well on a Raspberry Pi Pico with 256K of memory ... no expensive nodes to maintain, only interlocking structures of bit integers. IOEngine is a node-free zone !
 
