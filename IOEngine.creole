@@ -107,7 +107,9 @@ Not shown in the diagram are embedded queries and computations in beta nodes, su
 
 Note that the query might return Socrates.species = 'human', which would fail the "Socrates is a man" test.  What if Socrates were a woman, how would that work ? For example, a rule such as {{{IF X.species == 'human' => X.man = True}}} would work for both a man or a woman, although X.gender might be 'man' or 'woman'.  In practice, this kind of semantic jostling is beyond common: it's usual. 
 
-A good 'Pythonic' reference model is [[PyRete|https://github.com/eshandas/pyrete]] ( last update 7 years ago ), much more concrete and informative than pages of Rete Design Principles, although the [[IBM RetePlus Overview|https://www.ibm.com/docs/en/odmoc?topic=mode-reteplus-algorithm.]] is also a good place to start.   
+A good 'Pythonic' reference model is [[PyRete|https://github.com/eshandas/pyrete]] ( last update 7 years ago ), much more concrete and informative than pages of Rete Design Principles, although the [[IBM RetePlus Overview|https://www.ibm.com/docs/en/odmoc?topic=mode-reteplus-algorithm.]] is also a good place to start.
+
+If you are really hardcore, there's the [[Drool Rules|https://docs.drools.org/5.2.0.M2/drools-expert-docs/html/index.html]] documentation. 
 
 === Using Semantic Frameworks
 
