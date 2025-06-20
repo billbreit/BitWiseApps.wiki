@@ -1,10 +1,12 @@
 == Under Construction
 
-This is a page for a new piece of functionality to drive the actions of the IOMapper ( in mid-alpha phase ).  It is something like a Event-Condition-Action ( ECA ) engine, which is a small implementation of a [[rule-based system| https://en.wikipedia.org/wiki/Rule-based_system]].  An ECA engine answers the question 'what do I need to do next' ? 
+This is a page for a new piece of functionality to drive the actions of the IOMapper ( maybe in mid-alpha phase ).  
+
+IOMapper is something like a Event-Condition-Action ( ECA ) engine, which is a small implementation of a [[rule-based system| https://en.wikipedia.org/wiki/Rule-based_system]].  An ECA engine answers the question 'what do I need to do next' ? 
 
 Actions and not knowledge assertions are the primary goal of ECA.  It's more like a process engine than a 'rule engine', which is a way overused term and, after four decades of 'rule-engines', virtually undefinable.
  
-Limiting the scope of questions allows for optimizations using bitwise operations for pattern match rather than navigating a complex structure of interlocking nodes.  In fact, bitwise 'binary indexing' is often used to optimize the general-purpose reasoners - the difference in this approach and node-based implementations is that bitwise operations are used as the fundamental driver of pattern matching and logical deduction, albeit within limited domains.
+Limiting the the computational demands made on IOMapper allows for optimizations using bitwise operations for pattern matching rather than navigating a complex network structure of interlocking nodes.  In fact, bitwise 'binary indexing' is often used to optimize the general-purpose reasoners - the difference in this approach and node-based implementations is that bitwise operations are used as the fundamental driver of pattern matching and logical deduction, albeit within limited domains.
 
 ==== Limitations
 
@@ -12,7 +14,7 @@ Many full-feature rule engine implementations can boast decent performance with 
 
 The basic algorithmic characteristic of a full-featured rule engine is something like log N ( where N = number of rules ), which is good.  The IOEngine is something like N^2, which is bad, but the bitwise part of the performance equation is about N/100, so the total is N^2/100 which shifts the entire exponential curve to the right, sufficient to allow for a higher level of performance than the basic N^N would suggest.  
 
-Brute force can work as well as sophisticated algorithms ... up to about 100 rules in most environments.  In practice, a rule base of several hundred rules can quickly become intractable without a sophisticated rule management software.  Proper rule base design can help simplify the task of navigating through a giant morass of thousands of cross-references: by combining repetitive sequences of conditions between rules into 'definitional' rules or by using a rules 'table' to represent the logic, something like insurance tables.
+Brute force can work as well as sophisticated algorithms ... up to about 100 rules in most environments.  In practice, a rule base of several hundred rules can quickly become intractable without a sophisticated rule management software.  Proper rule base design can help simplify the task of navigating through a giant morass of thousands of cross-references: by combining repetitive sequences of conditions between rules into 'definitional' rules or by using a rules table/tableau to represent tightly structured logic, something like insurance tables or schedules.
 
 [[Drools|https://www.drools.org]] is a great open-source, open-licence 'big ticket' solution, has a long track record, huge user base etc.  It's very big: needs 4GB of memory to run a demo, 8 GB to run well.             
 
@@ -117,9 +119,11 @@ Returning to the the normalized form {{{ B != C OR B != D }}} ( common B value )
 || 0 || 0 || 0 || 1 || 0 || 
    
 
-Only the combinations (0, 0, 0) and (1, 1, 1) conditions produce a final evaluation of False, the rest are all True.    
+Only the combinations (0, 0, 0) and (1, 1, 1) conditions produce a final evaluation of False, the rest are all True.
 
-|| B || C || D || B notin [ C, D ) ||
+Compare to the {{{B notin [ C, D ]}}} table.    
+
+|| B || C || D || B notin [ C, D ] ||
 || 1 || 1 || 1 || 0 ||
 || 1 || 1 || 0 || 0 ||
 ... whoops ... already a problem ...
