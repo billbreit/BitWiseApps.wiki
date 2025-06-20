@@ -30,6 +30,10 @@ If the values were intensity=14.6 and duration=33.1, the conditions would 1000, 
 This mechanism of using integers to map into a list can provide the foundation of something like a minimal logic engine, in this case inferring density from intensity and duration.  In the late 70s, applications like this ran reasonably well on machines that would hardly be called computers or even micro-controllers today.
 
 The example is highly flawed geologically, but it illustrates the basic idea. 
+
+See:
+* [[IOEngine Overview| https://github.com/billbreit/BitWiseApps/wiki/IOEngineOverview]]
+* [[Water For Wildflife|https://github.com/billbreit/BitWiseApps/wiki/WaterForWildlife]]
    
 
 ----
