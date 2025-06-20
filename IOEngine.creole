@@ -98,7 +98,7 @@ THEN
 
 It looks OK on the face of it, but what's variable {{{B}}} doing in there ?  If {{{A == B}}}, then why not just test {{{NOT ( A == C AND A == D )}}}. Sometimes, an anomalous rule structure of this sort is required for document generation, functioning as a formal definition of legal or business terms. The point is that there may be a significant amount of rule analysis work to be done before even attempting to do 'rule normalization'.  Maybe look at rule analysis as a database-like normalization phase before generating a performance-enhanced, rule-normalized form of the rule base that can be actually be deployed on small platforms.              
 
-Returning to the the normalized form {{{ B != C OR B = D }}} ( common B value ), it might have been expressed within a single lookup with a rule, that is {{{B not_in [ C, D ]}}}, but that would be **incorrect**, although it's difficult to see.  Sometimes a small truth table can solve the logical mystery.   
+Returning to the the normalized form {{{ B != C OR B != D }}} ( common B value ), it might have been expressed within a single lookup with a rule, that is {{{B not_in [ C, D ]}}}, but that would be **incorrect**, although it's difficult to see.  Sometimes a small truth table can solve the logical mystery.   
 
 || B || C || D || ( B == C AND B == D ) || NOT ( B == C AND B == D ) || 
 || 1 || 1 || 1 || 1 || 0 ||
@@ -125,7 +125,7 @@ Only the combinations ( 1, 0, 0 ) and ( 0, 1, 1 ) produce boolean value of True,
 
 From this we can conclude that {{{B in [ C, D ]}}} is not the same as {{{ NOT ( B notin [ C, D ] )}}}. The relation 'notin' needs to produce an AND and all we are getting is an OR.   Reverting to the split, two rule form is an option, but there needs to an explicit {{{B not_any [ C, D, E ]}}} relationship, or more Pythonically {{{~any( C, D, E)}}}.              
 
-This is similar to the match/nomatch logic of an XOR expression ( which can be read as 'one of' ), which often presents unique problems for rule analysis.
+This is similar to the 'nomatch' logic of an XOR expression ( which can be read as 'one of' ), which often presents unique problems for rule analysis.
 
 {{{XOR(B, C) ==> ( B OR C ) AND NOT ( B AND C )}}}
 
@@ -162,7 +162,9 @@ Note that the query might return Socrates.species = 'human', which would fail th
 
 A good 'Pythonic' reference model is [[PyRete|https://github.com/eshandas/pyrete]] ( last update 7 years ago ), much more concrete and informative than pages of Rete Design Principles, although the [[IBM RetePlus Overview|https://www.ibm.com/docs/en/odmoc?topic=mode-reteplus-algorithm.]] is also a good place to start.
 
-For the really hardcore, there's the [[Drool Rules|https://docs.drools.org/5.2.0.M2/drools-expert-docs/html/index.html]] documentation. 
+For the really hardcore, there's the [[Drool Rules|https://docs.drools.org/5.2.0.M2/drools-expert-docs/html/index.html]] documentation.
+
+Some implementations of Prolog do something like 'rule normalization', like [[Amzi Prolog|https://www.amzi.com/AdventureInProlog/advtop.php]] for instance.      
 
 === Using Semantic Frameworks
 
