@@ -98,7 +98,7 @@ THEN
 
 It looks OK on the face of it, but what's variable {{{B}}} doing in there ?  If {{{A == B}}}, then why not just test {{{NOT ( A == C AND A == D )}}}. Sometimes, an anomalous rule structure of this sort is required for document generation, functioning as a formal definition of legal or business terms. The point is that there may be a significant amount of rule analysis work to be done before even attempting to do 'rule normalization'.  Maybe look at rule analysis as a database-like normalization phase before generating a performance-enhanced, rule-normalized form of the rule base that can be actually be deployed on small platforms.              
 
-Returning to the the normalized form {{{ B != C OR B != D }}} ( common B value ), it might have been expressed within a single lookup with a rule, that is {{{B not_in [ C, D ]}}}, but that would be **incorrect**, although it's difficult to see.  Sometimes a small truth table can solve the logical mystery.   
+Returning to the the normalized form {{{ B != C OR B != D }}} ( common B value ), it might have been expressed within a single lookup with a rule, that is {{{B not_in [ C, D ]}}}, but that would be **incorrect**, although it's difficult to see.  Sometimes a small truth table can solve the logical mystery. [ Note the mixing of values with booleans - values are just sets of generated match conditions. ]   
 
 || B || C || D || ( B == C AND B == D ) || NOT ( B == C AND B == D ) || 
 || 1 || 1 || 1 || 1 || 0 ||
