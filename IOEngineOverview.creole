@@ -133,9 +133,9 @@ Compare to the {{{B notin [ C, D ]}}} table.
 
 Only the combinations ( 1, 0, 0 ) and ( 0, 1, 1 ) produce boolean value of True, the rest are False. Not what we want. 
 
-From this we can conclude that {{{B in [ C, D ]}}} is not the same as {{{ NOT ( B notin [ C, D ] )}}}. The relation 'notin' needs to produce an AND and all we are getting is an OR.   Reverting to the split, two rule form is an option, but there needs to an explicit {{{B not_any [ C, D, E ]}}} relationship.              
+From this we can conclude that {{{B in [ C, D ]}}} is not the same as {{{ NOT ( B notin [ C, D ] )}}}. The relation 'notin' needs to produce an AND and all we are getting is an OR.   Reverting to the split two-rule form is an option, but there needs to an explicit {{{B not_any [ C, D, E ]}}} relationship to implement {{{ B != C OR B != D }}} expressions.              
 
-This is similar to the 'nomatch' logic of an XOR expression ( which can be read as 'one of' ), which often presents unique problems for rule analysis.
+This is similar to the 'nomatch' logic of an XOR expression ( which can be read as 'one of' ), which often presents unique problems for rule analysis and design.
 
 {{{XOR(B, C) ==> ( B OR C ) AND NOT ( B AND C )}}}
 
