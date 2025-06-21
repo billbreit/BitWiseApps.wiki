@@ -6,7 +6,7 @@ IOMapper is something like a Event-Condition-Action ( ECA ) engine, which is a s
 
 Actions and not knowledge assertions are the primary goal of ECA.  It's more like a process engine than a 'rule engine', which is a way overused term and, after four decades of 'rule-engines', virtually undefinable.
  
-The design of the IOEngine class limits computational burden by shifting all state-changing actions to on IOMapper.  This allows for optimizations using fast bitwise operations for pattern matching rather than navigating through a complex network structure of interlocking nodes.  IOEngine doesn't do anything other apply logic rules: it makes assertions about relationships, such as {{{X == Y}}}. Things that get 'done' like action {{{X.update( Y )}}} are delegated to IOMapper.
+The design of the IOEngine class limits computational burden by shifting all state-changing actions to IOMapper.  This allows for optimizations using fast bitwise operations for pattern matching rather than navigating through a complex network structure of interlocking nodes.  IOEngine doesn't do anything other apply logic rules: it makes assertions about relationships, such as {{{X == Y}}}. Things that get 'done' like action {{{X.update( Y )}}} are delegated to IOMapper.
 
 In fact, bitwise 'binary indexing' is often used to optimize the general-purpose reasoners - the difference in this approach and node-based implementations is that bitwise operations are used as the fundamental driver of pattern matching and logical deduction, albeit within limited domains.
 
