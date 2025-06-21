@@ -104,7 +104,9 @@ THEN
    X == Y
 }}}
 
-It looks OK on the face of it, but what's variable {{{B}}} doing in there ?  If {{{A == B}}}, then why not just test {{{NOT ( A == C AND A == D )}}}. Sometimes, an anomalous rule structure of this sort is required for document generation, functioning as a formal definition of legal or business terms. The point is that there may be a significant amount of rule analysis work to be done before even attempting to do 'rule normalization'.  Maybe look at rule analysis as a database-like normalization phase before generating a performance-enhanced, rule-normalized form of the rule base that can be actually be deployed on small platforms.              
+It looks OK on the face of it, but what's variable {{{B}}} doing in there ?  If {{{A == B}}}, then why not just test {{{NOT ( A == C AND A == D )}}}. And why must B equal to ( or not equal to ) two numbers at the same time. Even without knowing what A, B, C and D mean, the way the rule is constructed makes it difficult to see what it's trying to say.  On the other hand, sometimes, an anomalous rule structure of this sort functions as a formal definition of a legal or business term.  But even then, when the form of a rule looks this strange, the entire definition may need rethinking. 
+
+In fact, there may be a significant amount of rule analysis work to be done before even attempting to do 'rule normalization'.  Maybe look at rule analysis as a database-like normalization phase before generating a performance-enhanced, rule-normalized form of the rule base that can be actually be deployed on small platforms.              
 
 Returning to the the normalized form {{{ B != C OR B != D }}} ( common B value ), it might have been expressed within a single lookup with a rule, that is {{{B not_in [ C, D ]}}}, but that would be **incorrect**, although it's difficult to see.  Sometimes a small truth table can solve the logical mystery. [ Note the mixing of values with booleans - values are just sets of generated match conditions. ]   
 
@@ -133,7 +135,7 @@ Compare to the {{{B notin [ C, D ]}}} table.
 
 Only the combinations ( 1, 0, 0 ) and ( 0, 1, 1 ) produce boolean value of True, the rest are False. Not what we want. 
 
-From this we can conclude that {{{B in [ C, D ]}}} is not the same as {{{ NOT ( B notin [ C, D ] )}}}. The relation 'notin' needs to produce an AND and all we are getting is an OR.   Reverting to the split two-rule form is an option, but there needs to an explicit {{{B not_any [ C, D, E ]}}} relationship to implement {{{ B != C OR B != D OR B!= E}}} expressions.              
+From this we can conclude that {{{B in [ C, D ]}}} is not the same as {{{ NOT ( B notin [ C, D ] )}}}. The relation 'notin' needs to produce an AND and all we are getting is an OR.   Reverting to the split two-rule form is an option, but there needs to be an explicit {{{B not_any [ C, D, E ]}}} relationship to implement {{{ B != C OR B != D OR B!= E}}} expressions.              
 
 This is similar to the 'nomatch' logic of an XOR expression ( which can be read as 'one of' ), which often presents unique problems for rule analysis and design.
 
