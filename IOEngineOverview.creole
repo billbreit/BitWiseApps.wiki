@@ -6,13 +6,15 @@ IOMapper is something like a Event-Condition-Action ( ECA ) engine, which is a s
 
 Actions and not knowledge assertions are the primary goal of ECA.  It's more like a process engine than a 'rule engine', which is a way overused term and, after four decades of 'rule-engines', virtually undefinable.
  
-Limiting the the computational demands made on IOMapper allows for optimizations using bitwise operations for pattern matching rather than navigating a complex network structure of interlocking nodes.  In fact, bitwise 'binary indexing' is often used to optimize the general-purpose reasoners - the difference in this approach and node-based implementations is that bitwise operations are used as the fundamental driver of pattern matching and logical deduction, albeit within limited domains.
+The design of the IOEngine class limits computational burden by shifting all state-changing actions to on IOMapper, which allows for optimizations using fast bitwise operations for pattern matching rather than navigating through a complex network structure of interlocking nodes.  IOEngine doesn't do anything other apply logic rules - anything that get 'done' is delegated to IOMapper.
+
+In fact, bitwise 'binary indexing' is often used to optimize the general-purpose reasoners - the difference in this approach and node-based implementations is that bitwise operations are used as the fundamental driver of pattern matching and logical deduction, albeit within limited domains.
 
 ==== Limitations
 
 Many full-feature rule engine implementations can boast decent performance with several thousand rules, usually modeling complex business processes in one massive rule base and requiring powerful hardware and business rule management software to run well. The IOEngine can support about 100 rules in a rule set, that is per rule set - there can be an unlimited number of rule sets in a rule base.  
 
-The basic algorithmic characteristic of a full-featured rule engine is something like log N ( where N = number of rules ), which is good.  The IOEngine is something like N^2, which is bad, but the bitwise part of the performance equation is about N/100, so the total is N^2/100 which shifts the entire exponential curve to the right, sufficient to allow for a higher level of performance than the basic N^N would suggest.  
+The basic algorithmic characteristic of a full-featured rule engine is something like log N ( where N = number of rules ), which is good.  The IOEngine is something like N^2, which is bad, but the bitwise matching part of the performance equation is about N/100, so the total is N^2/100 which shifts the entire exponential curve to the right, sufficient to allow for a higher level of performance than the basic N^N would suggest.  
 
 Brute force can work as well as sophisticated algorithms ... up to about 100 rules in most environments.  In practice, a rule base of several hundred rules can quickly become intractable without a sophisticated rule management software.  Proper rule base design can help simplify the task of navigating through a giant morass of thousands of cross-references: by combining repetitive sequences of conditions between rules into 'definitional' rules or by using a rules table/tableau to represent tightly structured logic, something like insurance tables or schedules.
 
@@ -26,7 +28,7 @@ At this point one might say, "wow, small, fast, what else could I ask for ?" ...
 
 IOEngine rule encoding requires what I call 'rule base normalization' although various search engines don't seem to have heard of it ... seems pretty clear to me ... the closest reference I've found is Wikipedia's article on [[Rule of Replacement|https://en.wikipedia.org/wiki/Rule_of_replacement]].
 
-The normalized rule form is simply a list of conditions expressing relations between things that must be true in order to assert that another relationship between things must also be true, expressed in a form that makes it easier to evaluate and run quickly.
+The normalized rule form is simply a list of conditions expressing relations between things that must be true in order to assert that some other relationship between things must also be true, expressed in a form that makes it easier to evaluate and run quickly.
 
 The steps for normalization of a rule set consists of:
 
@@ -104,7 +106,7 @@ THEN
    X == Y
 }}}
 
-It looks OK on the face of it, but what's variable {{{B}}} doing in there ?  If {{{A == B}}}, then why not just test {{{NOT ( A == C AND A == D )}}}. And why must B equal to ( or not equal to ) two numbers at the same time. Even without knowing what A, B, C and D mean, the way the rule is constructed makes it difficult to see what it's trying to say.  On the other hand, sometimes, an anomalous rule structure of this sort functions as a formal definition of a legal or business term.  But even then, when the form of a rule looks this strange, the entire definition may need rethinking. 
+It looks OK on the face of it, but what's variable {{{B}}} doing in there ?  If {{{A == B}}}, then why not just test {{{NOT ( A == C AND A == D )}}}. And why must B equal to ( or not equal to ) two numbers at the same time. Even without knowing what A, B, C and D mean, the way the rule is constructed makes it difficult to see what it's trying to say.  On the other hand, sometimes an anomalous rule structure of this sort functions as a formal definition of a legal or business term.  But even then, when the form of a rule looks this strange, the entire definition may need rethinking. 
 
 In fact, there may be a significant amount of rule analysis work to be done before even attempting to do 'rule normalization'.  Maybe look at rule analysis as a database-like normalization phase before generating a performance-enhanced, rule-normalized form of the rule base that can be actually be deployed on small platforms.              
 
@@ -128,7 +130,7 @@ Compare to the {{{B notin [ C, D ]}}} table.
 || B || C || D || B notin [ C, D ] ||
 || 1 || 1 || 1 || 0 ||
 || 1 || 1 || 0 || 0 ||
-... whoops ... already a problem ...
+... whoops ... already in trouble ...
 || 1 || 0 || 0 || 1 ||
 || 0 || 0 || 0 || 0 ||
 
@@ -148,7 +150,9 @@ This is similar to the 'nomatch' logic of an XOR expression ( which can be read 
 || 1 || 1 || 0 ||
 
 
-Only  ( 1, 0 ) and ( 0, 1 ) result in a evaluation of True.  The 'one of' reading allows a simple extension XOR( B, C, D ) to knowing that only values ( 1, 0, 0 ), ( 0, 1, 0 ) and ( 0, 0, 1 ) are True, the rest are False. In fact, XOR is not really a relationship in itself; it's a rule governing other relationships, either one xor the other.  It often appears in the 'conflict detection' phase of the rule engine cycle ( see following ).   
+Only  ( 1, 0 ) and ( 0, 1 ) result in a evaluation of True.  The 'one of' reading allows a simple extension XOR( B, C, D ) to knowing that only values ( 1, 0, 0 ), ( 0, 1, 0 ) and ( 0, 0, 1 ) are True, the rest are False. In fact, XOR is not really a relationship in itself; it's a rule governing other relationships, either one xor the other.  It often appears in the 'conflict detection' phase of the rule engine cycle ( see following ).
+
+==== Conflict Detection and Resolution   
 
 In the rules above, we asserted that {{{X == Y}}} is True.  But what if {{{X == Y}}} is False in the outside world ?  What happens then ?
 
