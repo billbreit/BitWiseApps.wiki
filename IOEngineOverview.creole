@@ -20,7 +20,7 @@ Brute force can work as well as sophisticated algorithms ... up to about 100 rul
 
 [[Drools|https://www.drools.org]] is a great open-source, open-licence 'big ticket' solution, has a long track record, huge user base etc.  It's very big: needs 4GB of memory to run a demo, 8 GB to run well.             
 
-Given the limitations of IOEngine, it can run a set of 100 rules reasonably well on a Raspberry Pi Pico with 256K of memory ... no expensive nodes to maintain, only interlocking structures of bit integers. IOEngine is a node-free zone !
+Given the limitations of IOEngine, a small set of 20-30 rules ( plus a few device imports, etc. ) can run reasonably well on a Raspberry Pi Pico with 256K of memory ... no expensive nodes to maintain, only interlocking structures of bit integers. IOEngine is a node-free zone !
 
 === First the Worst: Rule Base Normalization
 
