@@ -30,7 +30,7 @@ IOEngine rule encoding requires what I call 'rule base normalization' although v
 
 The normalized rule form is simply a list of conditions expressing relations between things that must be true in order to assert that some other relationship between things must also be true, expressed in a form that makes it easier to evaluate and run quickly.
 
-The steps for normalization of a rule set consists of:
+To do so, one must maniupate the logic of the rule form to produce a list of AND conditions ( no ORs or NOTs), of the general form {{{A AND B AND C}}}, etc.  The steps for normalization of a rule set consists of:
 
 * NOT Elimination: Invert to negative relationship 
 {{{
