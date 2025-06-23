@@ -141,14 +141,15 @@ From this one might conclude that {{{B in [ C, D ]}}} is not the same as {{{ NOT
 
 This is similar to the 'nomatch' logic of an XOR expression ( which can be read as 'one of' ), which often presents unique problems for rule analysis and design.
 
+In general form ( not match patterns, all boolean evals ):
+
 {{{XOR(B, C) ==> ( B OR C ) AND NOT ( B AND C )}}}
 
-|| B || C || XOR(B, C) ||
+|| B || C || XOR(B, C) || 
 || 0 || 0 || 0 ||
 || 0 || 1 || 1 ||
 || 1 || 0 || 1 ||
 || 1 || 1 || 0 ||
-
 
 Only  ( 1, 0 ) and ( 0, 1 ) result in a evaluation of True.  The 'one of' reading allows a simple extension XOR( B, C, D ) to knowing that only values ( 1, 0, 0 ), ( 0, 1, 0 ) and ( 0, 0, 1 ) are True, the rest are False. In fact, XOR is not really a relationship in itself; it's a rule governing other relationships, either one xor the other.  It often appears in the 'conflict detection' phase of the rule engine cycle ( see following ).
 
