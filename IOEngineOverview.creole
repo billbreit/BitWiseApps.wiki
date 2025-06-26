@@ -2,7 +2,7 @@
 
 This is a page for a new piece of functionality to drive the actions of the IOMapper ( maybe in mid-alpha phase ).  
 
-IOMapper is something like a Event-Condition-Action ( ECA ) engine, which is a small implementation of a [[rule-based system| https://en.wikipedia.org/wiki/Rule-based_system]] ( RBS ).  An ECA engine answers the question 'what do I need to do next' ? 
+IOEngine is something like a Event-Condition-Action ( ECA ) engine, which is a small implementation of a [[rule-based system| https://en.wikipedia.org/wiki/Rule-based_system]] ( RBS ).  An ECA engine answers the question 'what do I need to do next' ? 
 
 Actions and not knowledge assertions are the primary goal of ECA.  It's more like a process engine than a 'rule engine', which is a way overused term and, after four decades of 'rule-engines', virtually undefinable.
  
@@ -171,7 +171,7 @@ In general form ( not match patterns, all boolean evals ):
 || 1 || 0 || 1 ||
 || 1 || 1 || 0 ||
 
-Only  ( 1, 0 ) and ( 0, 1 ) result in a evaluation of True.  The 'one of' reading allows a simple extension XOR( B, C, D ) to knowing that only values ( 1, 0, 0 ), ( 0, 1, 0 ) and ( 0, 0, 1 ) are True, the rest are False. In fact, XOR is not really a relationship in itself; it's a rule governing other relationships, either one xor the other.  It often appears in the 'conflict detection' phase of the rule engine cycle ( see following ).
+Only  ( 1, 0 ) and ( 0, 1 ) result in a evaluation of True.  The 'one of' reading allows a simple extension XOR( B, C, D ) to knowing that only values ( 1, 0, 0 ), ( 0, 1, 0 ) and ( 0, 0, 1 ) are True, the rest are False. In fact, XOR is not really a relationship in itself; it's a rule governing other relationships, either one xor the other.  It often appears in the 'conflict detection' phase of the rule engine cycle.
 
 ==== Conflict Detection and Resolution   
 
