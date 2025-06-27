@@ -203,11 +203,13 @@ THEN
 and the example 'Fido' has only 3 legs.  A Big Rete implementation with 'truth maintenance' functionality could dynamically create a new rule for Fido:
 {{{
 IF legs = 3 AND
-   dog_name in known_dogs     # where known_dogs = ['Fido']
+   dog_name in known_3_legged_dogs     # where known_dogs = ['Fido']
 THEN
   animal_type = 'dog'
 }}}
-The big implementations will often be able to 'backtrack' into a prompt, asking the user if the unknown animal with 3 legs is named Fido.  It's all very dynamic and computationally expensive.  IOEngine essentially retains the alpha/beta structure on the left, representing the network as a structure of bit integers and pre-computes the entire right hand side of the diagram.  Using 'bind-first' rather than 'bind-on-demand is inherently less efficient, but for an limited domain ECA-type process engine, it doesn't really matter that much.  Most source values are probably going to change anyway.      
+The big implementations will often be able to 'backtrack' into a prompt, asking the user if the unknown animal with 3 legs is named 'Fido'.  It's all very dynamic and computationally expensive.  
+
+IOEngine essentially retains the alpha/beta structure on the left, representing the network as a structure of bit integers.  The IOMapper  'read' functions effectively pre-compute all queries, formulas etc. on the right hand side of the diagram on the first pass and then only pre-compute net changes on subsequent passes.  Using 'bind-first' rather than 'bind-on-demand is inherently less efficient, but for a limited ECA-type process engine with 100 rules and maybe 20-40 values to bind, it doesn't seem to  matter that much.  Most source values are probably going to change anyway, certainly they will in a transaction-type application.  [ Needs testing. ]       
 
 Not shown in the diagram are embedded queries and computations in beta nodes, such as Socrates.species = ?, and other functions needed to evaluate and bind values in logical expressions.  Rete engines often embed database-like SELECT and JOIN queries directly into the network.  The IOEngine may need to do a limited 'bind-on-demand' for computationally and IO expensive queries.
 
