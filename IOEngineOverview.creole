@@ -34,24 +34,24 @@ To do so, one must manipulate the logic of the rule form to produce a list of AN
 
 * NOT Elimination: Invert to negative relationship 
 {{{
-NOT A == B                ==> A != B  THEN assert E  
-NOT ( A == B OR B == D )  ==> A != B AND B != D  THEN assert E   # DeMorgan  
-NOT ( A == B AND B == D ) ==> A != B OR B !=D THEN assert E      # DeMorgan  
+NOT A == B                ==> A != B  THEN assert X  
+NOT ( A == B OR C == D )  ==> A != B AND C != D  THEN assert X   # DeMorgan  
+NOT ( A == B AND C == D ) ==> A != B OR C != D THEN assert X      # DeMorgan  
 }}}
 
 * OR Elimination: Split Rule or Lookup
 {{{
 A == B OR C == D         ==> split rule, two ways to solve:
-                             IF A == B THEN assert E
-                             IF C == D THEN assert E
+                             IF A == B THEN assert X
+                             IF C == D THEN assert X
 
 A == B OR A == C         ==> lookup in value list   # common A variable
-                             IF A in [ B, C ] THEN assert E
+                             IF A in [ B, C ] THEN assert X
 }}}
 
 * Parenthesis Elimination ( get for free by NOT and OR elimination )
 
-The ELSE construct is not supported by rule-based systems in general.  Create an explicit ELSE rule with negated conditions.
+The ELSE construct is not supported by rule-based systems in general.  Create an explicit ELSE rule with //normalized// negated conditions.
 
 One winds up with a simplified list containing AND conditions. Each item in the list is a test of a conjunctive AND.  
 
@@ -60,7 +60,7 @@ For example:
 'Human Readable' Rule 1:
 {{{
 IF A == B AND
-   NOT ( B == C OR C == D )
+   NOT ( B == C OR D == E )
 THEN
    X == Y
 }}}
@@ -68,19 +68,19 @@ Normalized:
 {{{
 IF A == B AND
    B != C AND
-   C != D
+   D != E
 THEN
    X == Y
 }}}
 'Human Readable' Rule 2:
 {{{
 IF A == B AND
-   NOT ( B == C AND C == D )
+   NOT ( B == C AND D == E )
 THEN
    X == Y
 }}}
 Normalized:
-Slightly tricky.  The Demorgan form generates B != C OR C != D, so must
+Slightly tricky.  The Demorgan form generates B != C OR D != E, so must
 split rule into two normalized rules. 
 
 {{{
@@ -90,7 +90,7 @@ THEN
    X == Y
 
 IF A == B AND
-   C != D
+   D != E
 THEN
    X == Y
 }}}
@@ -137,9 +137,9 @@ Compare to the {{{B not_in [ C, D ]}}} relationship, that is {{{not ( B in [ C, 
 
 Only the combinations ( 1, 0, 0 ) and ( 0, 1, 1 ) produce boolean value of True, the rest are False. Not what we want. 
 
-From this one might conclude that {{{B in [ C, D ]}}} is not the same as {{{ NOT ( B notin [ C, D ] )}}}, but in fact they are the same. The logical mode of the relation 'notin' is incorrect: it needs to produce an AND and all we are getting is an OR.   Reverting to the split two-rule form is an option, but there needs to be an explicit {{{B not_all [ C, D, E ]}}} relationship to implement {{{ B != C OR B != D OR B!= E}}} expressions, which after all is only asserting the negation of "all values are the same". 
+From this one might conclude that {{{B in [ C, D ]}}} is not the same as {{{ NOT ( B notin [ C, D ] )}}}, but in fact they are the same. The logical mode of the relation 'notin' is incorrect: it needs to produce an AND and all we are getting is an OR.   Reverting to the split two-rule form is an option, but there needs to be an explicit {{{B notall_eq [ C, D, E ]}}} relationship to implement {{{ B != C OR B != D OR B!= E}}} lookup expressions, which after all is only asserting the negation of "all values are the same". 
 
-So a rule of form:
+So a rule of form using the notall_eq relatioship:
 
 {{{
 IF A == B AND
@@ -152,12 +152,14 @@ would be expressed as:
 
 {{{
 IF A == B AND
-   B notall [C, D ])  
+   B notall_eq [C, D ])  
 THEN
    X == Y
 }}}
 
 rather than splitting the rule implementation into two normalized rules.
+
+Other specialized relationships may need to be created to make rule normalization a little bit easier.
 
 The NOT ( B == C AND B == D ) exclusion pattern is similar to the 'nomatch' logic of an XOR expression ( which can be read as 'one of' ), which often presents unique problems for rule analysis and design.
 
