@@ -139,7 +139,7 @@ Only the combinations ( 1, 0, 0 ) and ( 0, 1, 1 ) produce boolean value of True,
 
 From this one might conclude that {{{B in [ C, D ]}}} is not the same as {{{ NOT ( B notin [ C, D ] )}}}, but in fact they are the same. The logical mode of the relation 'notin' is incorrect: it needs to produce an AND and all we are getting is an OR.   Reverting to the split two-rule form is an option, but there needs to be an explicit {{{B notall_eq [ C, D, E ]}}} relationship to implement {{{ B != C OR B != D OR B!= E}}} lookup expressions, which after all is only asserting the negation of "all values are the same". 
 
-So a rule of form using the notall_eq relatioship:
+So a rule of form using the notall_eq relationship:
 
 {{{
 IF A == B AND
@@ -211,7 +211,7 @@ THEN
 }}}
 The big implementations will often be able to 'backtrack' into a prompt, asking the user if the unknown animal with 3 legs is named 'Fido'.  It's all very dynamic and computationally expensive.  
 
-IOEngine essentially retains the alpha/beta structure on the left, representing the network as a structure of bit integers.  The IOMapper  'read' functions effectively pre-compute all queries, formulas etc. on the right hand side of the diagram on the first pass and then only pre-compute net changes on subsequent passes.  Using 'bind-first' rather than 'bind-on-demand is inherently less efficient, but for a limited ECA-type process engine with 100 rules and maybe 20-40 values to bind, it doesn't seem to  matter that much.  Most source values are probably going to change anyway, certainly they will in a transaction-type application.  [ Needs testing. ]       
+IOEngine essentially retains the alpha/beta structure on the left, representing the network as a structure of bit integers.  The IOMapper  'read' functions effectively pre-compute all queries, formulas etc. on the right hand side of the diagram on the first pass and then only pre-compute net changes on subsequent passes.  Using 'bind-first' rather than 'bind-on-demand is inherently less efficient, but for a limited ECA-type process engine with 100 rules and maybe 30-40 values to bind, it doesn't seem to  matter that much.  Most source values are probably going to change anyway, certainly they will in a transaction-type application.  [ Needs testing. ]       
 
 Not shown in the diagram are embedded queries and computations in beta nodes, such as Socrates.species = ?, and other functions needed to evaluate and bind values in logical expressions.  Rete engines often embed database-like SELECT and JOIN queries directly into the network.  The IOEngine may need to do a limited 'bind-on-demand' for computationally and IO expensive queries.
 
