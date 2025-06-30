@@ -223,6 +223,8 @@ The IOEngine class will ( or should at this point in the project ) be able to im
 
 A good 'Pythonic' reference model is [[PyRete|https://github.com/eshandas/pyrete]] ( last update 7 years ago ), much more concrete and informative than pages of Rete Design Principles, although the IBM RetePlus Overview and various other 'big ticket' systems are also good places to start.  All these companies are big and very market-driven so, to avoid layers ( and minutes ) of marketing re-routing, just google with "ibm rete algorithm" or whatever.
 
+Another good source is [[SparlingLogic's Rete documents| https://www.sparklinglogic.com/tag/rete-algorithm/]], with no marketing hype.  The article [[How the Rete Algorithm Works| https://www.sparklinglogic.com/rete-algorithm-demystified-part-2/]] has an excellent example. 
+
 For the really hardcore, there's the [[Drool Rules|https://docs.drools.org/5.2.0.M2/drools-expert-docs/html/index.html]] documentation.
 
 Some implementations of Prolog do something like 'rule normalization', [[Amzi Prolog|https://www.amzi.com/AdventureInProlog/advtop.php]] for instance.      
