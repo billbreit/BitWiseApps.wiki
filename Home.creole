@@ -12,10 +12,6 @@ New Components:
 
 Existing Components:
 
-* bitlogic.py - development/debugging tools and bit logic idioms.
-
-* bitslice.py - manipulation of binary integers, performing 'bit surgery'.
-
 * tuplestore.py - a column-oriented data store with:
 ** a generalized structure for csv style lists
 ** an indexing store for lists and tuples
@@ -29,7 +25,9 @@ Existing Components:
 ** when used as part of a DataStore, maintain parent/child key relations between tables.
 ** persistent storage using JSON, restoring lost tuple and namedtuple types.
 
-* A collection of tools and utilities, such as ( mostly ) optimized bitwise utilities, gentools ( derived from itertools ) and other modules to fill in for Python modules missing in MicoPython.  
+* A collection of tools and utilities, such as ( mostly ) optimized bitwise utilities, gentools ( derived from itertools ) and other modules to fill in for Python modules missing in MicoPython.
+** bitlogic.py - development/debugging tools and bit logic idioms.
+** bitslice.py - manipulation of binary integers, performing 'bit surgery'.  
 
 Future Directions
 
