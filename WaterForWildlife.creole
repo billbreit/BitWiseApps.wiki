@@ -47,7 +47,12 @@ There are many usage scenarios.
 
 An attractive preliminary approach is tapping into the existing home/garden automation infrastructure.  It's surprising how many species ( even threatened species ) appear in suburban or semi-rural habitats, hellbender salamanders for instance.  I think once people begin to understand the impact of climate 'crisis' on wildlife, they will want to do something to help.  How to deliver effective help is the purpose of this project.                       
 
-==== Short List of Components ====
+=== Overview ===
+
+{{https://github.com/billbreit/BitWise/blob/main/docs/wfw111.jpg|Water for Wild Life Overview}}
+
+
+=== Short List of Components ====
 
 * A well of a depth roughly 100 feet below the current water table, 200 ft. max.
 
