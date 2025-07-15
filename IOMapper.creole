@@ -27,7 +27,7 @@ IOMapper being driven by a controller.
 
 A more detailed view:
 
-Note that there is an 'undefined' transitional state in the values dict, which can be in a mixed state reflecting both old and new values.  
+Note that there is an 'undefined' transitional state in the values dict, which can be in a mixed state reflecting both old and new values.  Using action 'set_a' would require updating the value of a, which would be inconsistent until set_a is executed and the update chain synchronizes the dependent values.       
 
 {{https://github.com/billbreit/BitWise/blob/main/docs/iomapper111.jpg|IOMapper Detail}}
 
