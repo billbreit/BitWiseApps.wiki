@@ -34,6 +34,10 @@ The example is highly flawed geologically, but it illustrates the basic idea.
 See:
 * [[IOEngine Overview| https://github.com/billbreit/BitWiseApps/wiki/IOEngineOverview]]
 * [[Water For Wildflife|https://github.com/billbreit/BitWiseApps/wiki/WaterForWildlife]]
+
+Also see:
+
+* [[AussieAI - Bitwise Operations|https://www.aussieai.com/book/ch8-bitwise]]
    
 
 ----
