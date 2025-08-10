@@ -18,7 +18,7 @@ The basic algorithmic characteristic of a full-featured rule engine is something
 
 Brute force can work as well as sophisticated algorithms ... up to about 100 rules in most environments.  In practice, a rule base of several hundred rules can quickly become intractable without a sophisticated rule management software.  Proper rule base design can help simplify the task of navigating through a giant morass of thousands of cross-references: by combining repetitive sequences of conditions between rules into 'definitional' rules or by using a rules table/tableau to represent tightly structured logic, something like insurance tables or schedules.
 
-[[Drools|https://www.drools.org]] is a great open-source, open-licence 'big ticket' solution, has a long track record, huge user base etc.  It's very big: needs 4GB of memory to run a demo, 8 GB to run well.             
+[[Drools|https://www.drools.org]] is a great open-source, open-licence 'big ticket' solution, has a long track record, huge user base etc.  It's very big: needs 4GB of memory to run a demo ( on Linux ), 8 GB to run well.             
 
 Given the limitations of IOEngine, a small set of 20-30 rules ( plus a few device imports, etc. ) can run reasonably well on a Raspberry Pi Pico with 256K of memory ... no expensive nodes to maintain, only interlocking structures of bit integers. IOEngine is a node-free zone !
 
