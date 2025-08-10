@@ -22,11 +22,11 @@ Brute force can work as well as sophisticated algorithms ... up to about 100 rul
 
 Given the limitations of IOEngine, a small set of 20-30 rules ( plus a few device imports, etc. ) can run reasonably well on a Raspberry Pi Pico with 256K of memory ... no expensive nodes to maintain, only interlocking structures of bit integers. IOEngine is a node-free zone !
 
-=== First the Worst: Rule Base Normalization
+=== First the Worst: Rule Normalization
 
 At this point one might say, "wow, small, fast, what else could I ask for ?" ... maybe ease of use ?
 
-IOEngine rule encoding requires what I call 'rule base normalization' although various search engines don't seem to have heard of it ... seems pretty clear to me ... the closest reference I've found is Wikipedia's article on [[Rule of Replacement|https://en.wikipedia.org/wiki/Rule_of_replacement]].
+IOEngine rule encoding requires what I call 'rule normalization' although various search engines don't seem to have heard of it ... seems pretty clear to me ... the closest reference I've found is Wikipedia's article on [[Rule of Replacement|https://en.wikipedia.org/wiki/Rule_of_replacement]].
 
 The normalized rule form is simply a list of conditions expressing relations between things that must be true in order to assert that some other relationship between things must also be true, expressed in a form that makes it easier to evaluate and run quickly.
 
