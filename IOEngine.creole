@@ -13,29 +13,39 @@ changed conditions to their their changed values.  Backward mapping:
 
 {{{Keys in values dict  <-- use --  Conditions  <-- use --  Action Triggers}}}
 
+Below is the basic interaction between the IOEngine and IOMapper.
+
+
 {{https://github.com/billbreit/BitWise/blob/main/docs/ioengine222.jpg|IOEngine Overview}}
 
 The two types of engines and usage scenarios:
 
-* Monitor type, loading and then operating continuosly for perhaps many thousand of cycles.  It detects changed values and only tests action triggers that may be effected by the change.  
+==== Monitor Type 
+
+Monitor type loads and then operates continuously for many thousand of cycles.  It detects changed values and only tests action triggers that may be effected by the change.  
 
 Monitors are used for situations where only a few of many values change from one binding cycle to the next.   The fan examples are a monitor type application.    
 
-* Transactor type, loading and running for a few cycles and then terminating.   The Transactor doesn't detect changes - it recomputes everything from scratch.
+==== Transactor Type 
+
+Transactor type loads and runs for a few cycles and then terminating.  The Transactor doesn't detect changes - it recomputes everything from scratch.
 
 An instance the engine may be retained over many cycles and reused with multiple IOMapper instances.  In fact, the same instances of IOEngine and IOMapper can be reused with a series different values dict.  Most values in the values dictionary will change between one invocation and the next - a simple iomapper.read_into_values should synchronize values in the dictionary.     
 
 An example might be an Order Entry system.  Most Customer Order data in the values dict will change between load_new_order / initialize sequences, so the upfront synchronization cost is the same as a monitor type.
 
-The ECA-driven Order system loads the next order, initializes.  Then the engine trundles along for several cycles until {{{customer_credit == 'OK'}}} or {{{product.unallocated_inventory < order.product.required_units} for all order line items.  In any case, the ruleset reaches some sort of conclusion ( or not ! ) and then ends.
+The ECA-driven Order system loads the next order and initializes.  Then the engine trundles along for several cycles until {{{customer_credit == 'OK'}}} or {{{product.unallocated_inventory < order.product.required_units} for all order line items.  In any case, the ruleset reaches some sort of conclusion ( or not ! ) and then ends.
 
 Another scenario is a chain of Transactor engines, one for each step of a given Customer Order.  There might be a Customer Order:
 
 {{{Financial ruleset  -->  Inventory ruleset  -->  Shipping ruleset  -->  etc.}}}
 
-Different engines, one iomapper for each engine, many different values dicts, something like above, but end state of the previous cycle can reliably be forwarded to the next cycle.  The upshot is that the all-important order.status doesn't necessary has to be trusted - it can be derived by running the engine for a sequence of rules sets          
+Different engines, one iomapper for each engine, many different values dicts.  This is something like above, but the end state of the previous cycle can reliably be forwarded to the next cycle and taken from there.  One consequence is that the all-important order.status or any other 'derived' value doesn't necessary has to be trusted - it can be determined  by running the process engine for a sequence of rules sets. 
 
-* Messaging engine types, There seem to be classes of applications that don't fit the Monitor/Transactor model, messaging for instance.  THe engine might be a more analytic 'policy engine' coordinating multiple ECA engines/  Maybe IO queues driving the whole thing.  TBD.
+The major benefit is consistency and flexibility in the order process logic, which can be loaded from a 'compiled' ruleset file, potentially a customized ruleset for each customer or type of customer.            
+
+==== Messaging engine types
+There seem to be classes of applications that don't fit the Monitor/Transactor model, messaging for instance.  THe engine might be a more analytic 'policy engine' coordinating multiple ECA engines/  Maybe IO queues driving the whole thing.  TBD.
 
 
 {{https://github.com/billbreit/BitWise/blob/main/docs/ioengine111.jpg|Monitor Mode}}
