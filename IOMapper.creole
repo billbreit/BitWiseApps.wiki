@@ -40,10 +40,11 @@ asyncio dir from MicroPython, implementing maybe one third of Python 3.9 methods
 {{{
 >>> import asyncio as a
 >>> dir(a)
-[  '__class__', '__getattr__', '__name__', '__dict__', '__file__', '__path__', '__version__', '_attrs',  
-   'CancelledError', 'Task', 'TaskQueue',    'Event', 'IOQueue', 'Lock', 'Loop', 'SingletonGenerator', 
-   'StreamReader', 'StreamWriter', 'ThreadSafeFlag', 'TimeoutError',
-   'run', 'select', 'sleep', 'sleep_ms', 'sys', 'ticks_add', 'ticks_diff',  'core', 'create_task', 'current_task',
-   'event', 'gather', 'get_event_loop', 'new_event_loop', 'open_connection', 'run_until_complete', 'start_server',
-   'stream', 'ticks', 'wait_for', 'wait_for_ms']
+[  '__class__', '__getattr__', '__name__', '__dict__', '__file__', '__path__', 
+   '__version__', '_attrs', 'CancelledError', 'Task', 'TaskQueue',  'Event',
+   'IOQueue', 'Lock', 'Loop', 'SingletonGenerator',   'StreamReader', 'StreamWriter',
+   'ThreadSafeFlag', 'TimeoutError', 'run', 'select', 'sleep', 'sleep_ms', 'sys',
+   'ticks_add', 'ticks_diff',  'core', 'create_task', 'current_task', 'event',
+   'gather', 'get_event_loop', 'new_event_loop', 'open_connection', 'run_until_complete',
+   'start_server', 'stream', 'ticks', 'wait_for', 'wait_for_ms']
 }}}
