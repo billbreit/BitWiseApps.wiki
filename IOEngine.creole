@@ -1,10 +1,9 @@
 === Under Construction ===
 
-IOEngine is an Event_Condition-Action engine driving state transitions by triggering action defined in
-an IOMap.  IOEngine drives an IOMap, like a multi-step process engine.
+IOEngine is an Event-Condition-Action logic engine driving state transitions by triggering state-changing actions defined in an IOMap.  IOEngine drives an IOMap, similar to a multi-step process engine.
 
-THe basic flow is from a values dictionary binding to evaluaions of conditions using
-the values to actions using the condtions as triggers to perfrom the action.  Forward mapping:
+The basic flow is from a values dictionary binding values to boolean evaluations of conditions using
+the values and then to actions using the conditions as triggers to perform the action.  Forward mapping:
 
 {{{Keys in values dict  -- used in -->  Conditions  -- used in -->  Action Triggers}}}
 
