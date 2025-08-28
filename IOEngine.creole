@@ -37,8 +37,13 @@ The ECA-driven Order system first loads the next order and initializes the value
 
 An issue that arises in a 'bind-first' engine rather than 'bind-on-demand' is big, expensive queries.  Across several IOEngine bind cycles, the need for a large query can detected with conditions that fire an action to execute the query,  sort of like a side process of minor binding cycles between major cycles.
 
-For example, IF {{{order.priority==='high'}}} AND {{{east_coast.inventory.product.available_units < order.product.required_units}}}
-THEN {{{run.west_coast_product_inventory_query}}}.
+For example,
+{{{
+ IF   order.priority==='high' AND
+      east_coast.inventory.product.available_units < order.product.required_units
+ THEN
+      run.west_coast_product_inventory_query   # big and expensive, wait around for it to run
+}}}
 
 Another scenario is a chain of Transactor engines, one for each step of a given Customer Order.  There might be a Customer Order process:
 
