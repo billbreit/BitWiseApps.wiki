@@ -93,22 +93,6 @@ cond_macros:dict[str,list] - macros for sets of conditions for replacement
 conflicts_sets: list[set[str]] - a list of sets of conflicting actions,  
         such as { 'turn_device_off', 'turn_device_on' }
 
-        In principle, action conflicts should be resolved during a conflict resolution
-        phase, such as using simple preferences like:
-            device_action_preference_order = [ 'turn_device_on', 'turn_device_off' ]
-        to resolve the conflict, or any number of other strategies.
-
-        In practice, all action conflicts should be eliminated with filtering conditions.
-        If an implementation controlled several independent devices no two of which can
-        be 'on' at the same time, then that is a genuine conflict.  But still, make life
-        easier, not more difficult, filter them out.  Conflict resolution should be more 
-        like exception handling, it likely to be a process exception.
-
-        On the other hand, as the engine is set up 'condition conflicts' are nearly
-        impossible without egregious specification error.  Since all values come
-        from the values dictionary and the dictionary is internally consistent, that
-        is no iomapper spec error, all will be well, at least at the 'visible engine'
-        stage of development. 
 
 from_dict: dict - a dump of IOEngine external and internal structures store-able to and 
           restore-able from a json file.
@@ -152,6 +136,14 @@ cond_trigger_xref: list[int] - mapping to -> action_triggers,
           detect potentially changed triggers to test, if match, add action to agenda.
 
 }}}
+
+=== Handling Conflicts
+
+In principle, action conflicts should be resolved during a conflict resolution  phase, such as using simple preferences like {{{device_action_preference_order = [ 'turn_device_on', 'turn_device_off' ]}}} to resolve the conflict, or any number of other strategies.
+
+In practice, all action conflicts should be eliminated with filtering conditions.  If an implementation needed to control several independent devices //no two of which can be 'on' at the same time//, then that is a genuine conflict.  But still, make life easier, not more difficult, filter them out.  Conflict resolution should be more like exception handling - it likely to be a process exception.
+
+On the other hand, as the engine is set up 'condition conflicts' are nearly  impossible without egregious specification error.  Since all values come from the values dictionary and the dictionary is internally consistent, that is no iomapper spec error, all will be well, at least at the 'visible engine' stage of development. 
 
 
 
