@@ -2,6 +2,9 @@
 
 IOEngine is an Event-Condition-Action logic engine driving state transitions by triggering state-changing actions defined in an IOMap.  IOEngine drives an IOMap, similar to a multi-step process engine.
 
+Currently, the IOEngine is set up as a 'visible logic engine' demo.  Running 'python fan_engine.py' will generate
+several thousand line of print output.  Setting EDEBUG to False will generate less the 1/10th of the output, but also be about 1/20th as interesting to the logic engine enthusiast.      
+
 The basic flow is from a values dictionary binding values to boolean evaluations of conditions using
 the values and then to actions using the conditions as triggers to perform the action.  Forward mapping:
 
@@ -65,47 +68,56 @@ The diagram shows the basic interaction between internal structures for a Montio
 === Engine Definitions ( External Structures )
 
 {{{
-       mapper: IOMapper  - mapping external functions calls, either afferent or efferent.
+mapper: IOMapper  - mapping external functions calls, either afferent or efferent.
 
-       mapper.values:  VolitaleDict - source of all values for IOEngine and mapper.
- -
-       conditions: dict[str,list['Conditions']]
-          action keys with either List[Condition] - simple AND list
-                           or     List[List[Condition]] - OR list of embedded AND lists
+mapper.values:  VolitaleDict - source of all values for IOEngine and mapper.
 
-       read_keys: list[str] - list of action keys in IOMapper for read_into_values,
-           can read a subset of source values into the values dict rather than using
+conditions: dict[str,list['Conditions']]
+        action keys with either List[Condition] - simple AND list
+                         or     List[List[Condition]] - OR list of embedded AND lists
+
+read_keys: list[str] - list of action keys in IOMapper for read_into_values,
+          can read a subset of source values into the values dict rather than using
            the default read_keys defined in the  IOMapper.  
 
-       evaluator: Evaluator - evaluates a condition and returns True/False.  Can be
-                              sub-classed for custom validations.
+evaluator: Evaluator - evaluates a condition and returns True/False.  Can be
+                       subclassed for custom validations.
 
-       cond_macros:dict[str,list] - macros for sets of conditions for replacement
-                             insertion into action triggers at *build time*.
-                             Example: CMacro('name') ->{'name': [Condition*('a', 'eq', 'b'),
-                                                                 Condition*('b', 'eq', 'c')],
-                                                        etc....
+cond_macros:dict[str,list] - macros for sets of conditions for replacement
+                       insertion into action triggers at *build time*.
+                       Example: CMacro('name') ->{'name': [Condition*('a', 'eq', 'b'),
+                                                           Condition*('b', 'eq', 'c')],
+                                                  etc....
                                                       }
 
-       conflicts_sets: list[set[str]] - a list of sets of conflicting actions,
-          such as { 'turn_device_off', 'turn_device_on' }
+conflicts_sets: list[set[str]] - a list of sets of conflicting actions,  
+        such as { 'turn_device_off', 'turn_device_on' }
 
-          In principle, action conflicts should be resolved during a conflict resolution phase,
-          such as using device_action_preference = [ 'turn_device_on', 'turn_device_off' ] to
-          resolve the conflict.
+        In principle, action conflicts should be resolved during a conflict resolution
+        phase, such as using simple preferences like:
+            device_action_preference_order = [ 'turn_device_on', 'turn_device_off' ]
+        to resolve the conflict, or any number of other strategies.
 
-          In practice, all action conflicts should be eliminated with filtering conditions.
-          Since all values come from the values dictionary, condition conflicts are nearly impossible,
-          at least at this stage of engine development. 
+        In practice, all action conflicts should be eliminated with filtering conditions.
+        If an implementation controlled several independent devices no two of which can
+        be 'on' at the same time, then that is a genuine conflict.  But still, make life
+        easier, not more difficult, filter them out.  Conflict resolution should be more 
+        like exception handling, it likely to be a process exception.
 
-       from_dict: dict - a dump of IOEngine external and internal structures store-able to and 
+        On the other hand, as the engine is set up 'condition conflicts' are nearly
+        impossible without egregious specification error.  Since all values come
+        from the values dictionary and the dictionary is internally consistent, that
+        is no iomapper spec error, all will be well, at least at the 'visible engine'
+        stage of development. 
+
+from_dict: dict - a dump of IOEngine external and internal structures store-able to and 
           restore-able from a json file.
 
-          On a RP Pico, the IOEngine __init__ was taking close to two Mississippi seconds to build
-          internal structures.  The from_dict mechanism is much faster, while also allowing for 
-          persistence and import-ability without dynamic importing.    
+        On a RP Pico, the IOEngine __init__ was taking close to two Mississippi seconds
+        to build internal structures.  The from_dict mechanism is much faster, while
+        also allowing for persistence and import-ability without dynamic importing.    
 
-        debugging:bool - not implemented yet. This will be the main tool for //ruleset// debugging.
+debugging:bool - not implemented yet. This will be the main tool for *ruleset* debugging.
 
 }}}
 
@@ -113,30 +125,30 @@ The diagram shows the basic interaction between internal structures for a Montio
 
 
 {{{
-        key_used: int -  a bit mask keys used in conditions mapped to vdict.vkeys
-                         in order to AND with vdict.changed, keys changed and used.
+key_used: int -  a bit mask keys used in conditions mapped to vdict.vkeys
+                 in order to AND with vdict.changed, keys changed and used.
 
-        cond_evals: int - representing the evaluated state of the condition set ( and
-                            FAPP, the state of the system ).
-                            ex. 1110111011  - mapped to -> cond_set
+cond_evals: int - representing the evaluated state of the condition set ( and
+                  FAPP, the state of the system ).
+                  ex. 1110111011  - mapped to -> cond_set
 
-        cond_keys: list - simple list of all occurrences of keys in the values dict used in a condition.
+cond_keys: list - simple list of all occurrences of keys in the values dict used in a condition.
 
-        condition_set: list[Condition] - calling this a set, but it is an sorted list of unique
-             conditions in an indexible list form.  This is the central structure for the engine -
-             all xrefs map either to or from the condition set. 
+condition_set: list[Condition] - calling this a set, but it is an sorted list of unique
+             conditions in an indexable list form.  This is the central structure for
+             the engine - all xrefs map either to or from the condition set. 
 
-        action_trigger_xref: list[tuple] - indexed to cond_set [('action', 0b00101), etc.].
+action_trigger_xref: list[tuple] - indexed to cond_set [('action', 0b00101), etc.].
              An action, trigger pair will appear for each OR construction defined
              in the conditions dictionary.
 
-        key_conds_xref: dict - action, integer index to key usage in cond_set.
+key_conds_xref: dict - action, integer index to key usage in cond_set.
             Mainly for detecting conflicts in relations using 'eq', ex. device
             can not be both ON and OFF.  It represents XOR relational 'meta-rules'
             about condition/rule conflicts. There can be strategies for resolution
             of conflicts, ex. simple order of preference in a list, e.g. prefer ON to OFF.
 
-        cond_trigger_xref: list[int] - mapping to -> action_triggers,
+cond_trigger_xref: list[int] - mapping to -> action_triggers,
           detect potentially changed triggers to test, if match, add action to agenda.
 
 }}}
