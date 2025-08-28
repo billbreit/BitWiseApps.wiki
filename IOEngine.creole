@@ -107,6 +107,8 @@ debugging:bool - not implemented yet. This will be the main tool for *ruleset* d
 
 === Internal Structures
 
+Built from definitions in __init__.
+
 {{{
 key_used: int -  a bit mask keys used in conditions mapped to vdict.vkeys
                  in order to AND with vdict.changed, keys changed and used.
