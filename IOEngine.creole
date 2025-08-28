@@ -105,7 +105,7 @@ The diagram shows the basic interaction between internal structures for a Montio
           internal structures.  The from_dict mechanism is much faster, while also allowing for 
           persistence and import-ability without dynamic importing.    
 
-        debugging:bool - not implemented yet. This will be the main tool for ruleset debugging.
+        debugging:bool - not implemented yet. This will be the main tool for //ruleset// debugging.
 
 }}}
 
@@ -113,21 +113,22 @@ The diagram shows the basic interaction between internal structures for a Montio
 
 
 {{{
-        key_used: int -  a bit mask keys used in condtions mapped to vdict.vkeys
+        key_used: int -  a bit mask keys used in conditions mapped to vdict.vkeys
                          in order to AND with vdict.changed, keys changed and used.
 
         cond_evals: int - representing the evaluated state of the condition set ( and
-                         FAPP, the state of the system ).
-                         ex. 1110111011  - mapped to -> cond_set
+                            FAPP, the state of the system ).
+                            ex. 1110111011  - mapped to -> cond_set
 
-        cond_keys: list - simple list of all occurances keys in the values dict used in a condition.
+        cond_keys: list - simple list of all occurrences of keys in the values dict used in a condition.
 
         condition_set: list[Condition] - calling this a set, but it is an sorted list of unique
-                        conditions in an indexable list form.
+             conditions in an indexible list form.  This is the central structure for the engine -
+             all xrefs map either to or from the condition set. 
 
         action_trigger_xref: list[tuple] - indexed to cond_set [('action', 0b00101), etc.].
              An action, trigger pair will appear for each OR construction defined
-             in the condtions dictionary.
+             in the conditions dictionary.
 
         key_conds_xref: dict - action, integer index to key usage in cond_set.
             Mainly for detecting conflicts in relations using 'eq', ex. device
@@ -137,9 +138,6 @@ The diagram shows the basic interaction between internal structures for a Montio
 
         cond_trigger_xref: list[int] - mapping to -> action_triggers,
           detect potentially changed triggers to test, if match, add action to agenda.
-
-
-
 
 }}}
 
