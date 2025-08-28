@@ -107,24 +107,29 @@ debugging:bool - not implemented yet. This will be the main tool for *ruleset* d
 
 === Internal Structures
 
-
 {{{
 key_used: int -  a bit mask keys used in conditions mapped to vdict.vkeys
                  in order to AND with vdict.changed, keys changed and used.
 
-cond_evals: int - representing the evaluated state of the condition set ( and
-                  FAPP, the state of the system ).
+cond_evals: int - representing the evaluated state of the condition set and
+                  (FAPP) the state of the system ).
                   ex. 1110111011  - mapped to -> cond_set
 
-cond_keys: list - simple list of all occurrences of keys in the values dict used in a condition.
+cond_keys: list - simple list of all occurrences of keys in the values dict
+                  used in a condition.
 
-condition_set: list[Condition] - calling this a set, but it is an sorted list of unique
-             conditions in an indexable list form.  This is the central structure for
-             the engine - all xrefs map either to or from the condition set. 
+condition_set: list[Condition] - calling this a set, but it is an sorted list
+              of unique conditions in an indexable list form, that is, 
+              list.index(Condition) -> slot.  This is the central structure for
+              the engine - all xrefs map either to or from the condition set. 
 
 action_trigger_xref: list[tuple] - indexed to cond_set [('action', 0b00101), etc.].
              An action, trigger pair will appear for each OR construction defined
              in the conditions dictionary.
+
+cond_trigger_xref: list[int] Condition set slot - mapping to -> action_triggers,
+          Can detect potentially changed triggers to test, if match, add action to
+          agenda.  Is inverse of action_trigger_xref.
 
 key_conds_xref: dict - action, integer index to key usage in cond_set.
             Mainly for detecting conflicts in relations using 'eq', ex. device
@@ -132,8 +137,10 @@ key_conds_xref: dict - action, integer index to key usage in cond_set.
             about condition/rule conflicts. There can be strategies for resolution
             of conflicts, ex. simple order of preference in a list, e.g. prefer ON to OFF.
 
-cond_trigger_xref: list[int] - mapping to -> action_triggers,
-          detect potentially changed triggers to test, if match, add action to agenda.
+cond_keys_xref:list   Value Keys <-- Condition, map to values.vkeys.
+            Will be two references for lhs and rhs, unless rhs is Python type,
+            then only 1 bit set.  Inverse of key_conds_xref.  Not used yet,
+            mostly for condition conflict detection.
 
 }}}
 
