@@ -42,7 +42,7 @@ For example,
  IF   order.priority==='high' AND
       east_coast.inventory.product.available_units < order.product.required_units
  THEN
-      run.west_coast_product_inventory_query   # big and expensive, wait around for it to run
+      run.west_coast_product_inventory_query   # big and expensive, wait for it.
 }}}
 
 Another scenario is a chain of Transactor engines, one for each step of a given Customer Order.  There might be a Customer Order process:
