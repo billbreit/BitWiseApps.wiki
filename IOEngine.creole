@@ -85,13 +85,7 @@ The IOEngine constructor is very flexible, but has a large number of parameters 
 ||from_dict: dict || a dump of IOEngine external and internal structures store-able to and restore-able from a json file. See note below.||
 ||debugging:bool  || not implemented yet. This will be the main tool for *ruleset* debugging. ||
 
-
 Note: On a RP Pico, the IOEngine __init__ was taking close to two Mississippi seconds to build internal structures.  The from_dict mechanism is much faster, while also allowing for persistence and import-ability without dynamic importing.   
-
-Example of CMacro: CMacro('name') ->{'name': [Condition*('a', 'eq', 'b'),
-                                              Condition*('c', 'eq', 'd')],
-                                                 etc....
-                                                 }
 
 === Internal Structures
 
@@ -108,7 +102,7 @@ Built from definitions in __init__.
 
 Note: The key_conds_xref is mainly for detecting conflicts in relations using 'eq', ex. device can not be both ON and OFF.  It represents XOR relational 'meta-rules' about condition/rule conflicts. There can be strategies for resolution of conflicts, ex. simple order of preference in a list, e.g. prefer ON to OFF.
 
-Note: The cond_keys_xref will contain two references for lhs and rhs, unless rhs is Python type, then only 1 bit set.    Not used yet, also used for condition conflict detection.
+Note: The cond_keys_xref will contain two references, one for lhs and rhs, unless rhs is Python type, then only 1 bit set.  Not used yet, also used for condition conflict detection.
 
 === Handling Conflicts
 
