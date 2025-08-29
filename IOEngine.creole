@@ -44,9 +44,9 @@ An instance of a Transactor engine may be retained over many cycles and reused w
 
 An example might be an Order Entry system.  Most Customer Order data in the values dict will change between load_new_order / initialize sequences, so the upfront synchronization cost is the same as a monitor type.
 
-The ECA-driven Order system first loads the next order and initializes the values dict.  Then the engine trundles along for several cycles until {{{customer_credit == 'OK'}}} or {{{order.product.required_units < product.unallocated_inventory }}}, etc.  In any case, the ruleset reaches some sort of conclusion in a few cycles ( or not ! ) and then ends.
+The ECA-driven Order system first loads the next order and initializes the values dict.  Then the engine trundles along for several cycles until {{{customer_credit == 'OK'}}} or {{{order.product.required_units < product.unallocated_inventory }}}, etc.  In any case, the ruleset reaches some sort of conclusion ( or not ! ) in a few cycles and then ends.
 
-An issue that arises in a 'bind-first' engine rather than 'bind-on-demand' is big, expensive queries.  Across several IOEngine bind cycles, the need for a large query can detected with conditions that fire an action to execute the query,  sort of like a side process of minor binding cycles between major cycles.
+An issue that arises in a 'bind-first' engine rather than 'bind-on-demand' is big, expensive queries.  Across several IOEngine bind cycles, the need to run a large query can detected with conditions that fire an action to execute the query, sort of like a side process of minor binding cycles between major cycles.
 
 For example,
 {{{
@@ -58,7 +58,7 @@ For example,
 
 Another scenario is a chain of Transactor engines, one for each step of a given Customer Order.  There might be a Customer Order process:
 
-{{{Financial ruleset  -->  Inventory ruleset  -->  Shipping ruleset  -->  etc.}}}
+{{{Customer Service Ruleset --> Financial Ruleset  -->  Inventory Ruleset  -->  Shipping Ruleset  -->  etc.}}}
 
 Different engines, one iomapper for each engine, over many different values dicts.  This is something like above, but the end state of the previous cycle can reliably be forwarded to the next cycle and taken from there.  One consequence is that the all-important order.status or any other 'derived' value doesn't necessary has to be trusted - it can be determined by running the process engine for a sequence of rules sets. 
 
