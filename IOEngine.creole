@@ -98,7 +98,7 @@ Built from definitions in __init__.
 ||action_trigger_xref: list[tuple[str,int]] || indexed to cond_set [('action', 0b00101), etc.]. An action, trigger pair will appear for each OR construction defined in the conditions dictionary.||
 ||cond_trigger_xref: list[int] || Condition set slot - mapping to -> action_triggers, Can detect potentially changed triggers to test, if match, add action to agenda.  Is inverse of action_trigger_xref.||
 ||key_conds_xref: dict[str.int] || action, integer index to key usage in cond_set.  See note below. || 
-||cond_keys_xref:list[int] ||  Value Keys <-- Condition, map to values.vkeys. Inverse of key_conds_xref.||
+||cond_keys_xref:list[int] || Condition --> Value Keys, map from slot to values.vkeys. Inverse of key_conds_xref.||
 
 Note: The key_conds_xref is mainly for detecting conflicts in relations using 'eq', ex. device can not be both ON and OFF.  It represents XOR relational 'meta-rules' about condition/rule conflicts. There can be strategies for resolution of conflicts, ex. simple order of preference in a list, e.g. prefer ON to OFF.
 
