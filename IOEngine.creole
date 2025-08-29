@@ -8,11 +8,15 @@ several thousand line of print output.  Setting EDEBUG to False will generate le
 The basic flow is from a values dictionary binding values to boolean evaluations of conditions using
 the values and then to actions using the conditions as triggers to perform the action.  The forward mapping 'event' is a change of a value in the values dicionary.
 
-Forward mapping:  {{{    Keys in values dict  -- used in -->  Conditions  -- used in -->  Action Triggers}}}
+Forward mapping: 
+
+{{{  Keys in values dict  -- used in -->  Conditions  -- used in -->  Action Triggers}}}
 
 Forward mapping also allows for backward mapping, such as when testing/binding changed conditions to their their changed values.  As this point, the main purpose of backward mapping is to build the forward mapping structures. 
 
-Backward mapping: {{{   Keys in values dict  <-- use --  Conditions  <-- use --  Action Triggers}}}
+Backward mapping:
+
+{{{   Action Triggers  -- use -->   Conditions  -- use -->  Keys in values dict}}}
 
 Below is the basic interaction between the IOEngine and IOMapper.
 
@@ -26,10 +30,11 @@ Monitor type loads and then operates continuously for many thousand of cycles.  
 
 Monitors are used for situations where only a few of many values change from one binding cycle to the next.   The fan examples are a monitor type application.
 
+The diagram shows the basic interaction between internal structures for a Montior engine using ioengine.run_cycle() command.
 
 {{https://github.com/billbreit/BitWise/blob/main/docs/ioengine111.jpg|Monitor Mode}}
 
-The diagram shows the basic interaction between internal structures for a Montior engine using ioengine.run_cycle() command.    
+    
 
 ==== Transactor Type 
 
@@ -60,11 +65,15 @@ Different engines, one iomapper for each engine, over many different values dict
 The major benefit is consistency and flexibility in the order process logic, which can be loaded from a 'compiled' ruleset file, or potentially a customized ruleset for each customer or type of customer.            
 
 ==== Message Engine and Other Types
-There seem to be classes of applications that don't fit the Monitor/Transactor model, messaging for instance.  The engine might be a more analytic 'policy engine' coordinating multiple ECA engines.  Possibly IO queues would be driving the whole thing and these engines would be able to interact with the queues in a flexible way.  #NeedsWork
+There seem to be classes of applications that don't fit the Monitor/Transactor model, messaging for instance.
 
+The other engine type might be more like an analytic 'policy engine' coordinating multiple ECA engines.  Possibly IO queues would be driving the whole thing and these engines would be able to interact with the queues in a flexible way.
 
+#NeedsWork
 
 === Engine Definitions ( External Structures )
+
+The IOEngine constructor is very flexible, but has a large number of parameters and can be a complicated beast to work with.  There needs to be some sort of factory class or function to help determine the usage scenario intended, perhaps with different sets of pre-configured defaults.  
 
 ||mapper: IOMapper  || mapping external functions calls, either afferent or efferent. ||
 ||mapper.values:  VolitaleDict || source of all values for IOEngine and mapper. ||
