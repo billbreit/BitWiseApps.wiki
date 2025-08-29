@@ -69,19 +69,19 @@ The diagram shows the basic interaction between internal structures for a Montio
 
 ||mapper: IOMapper  || mapping external functions calls, either afferent or efferent. ||
 ||mapper.values:  VolitaleDict || source of all values for IOEngine and mapper. ||
-||conditions: dict[str,list['Conditions']]  || action keys with either List[Condition] - simple AND list or List[List[Condition]] - OR list of embedded AND lists ||
+||conditions: dict[str,list['Conditions']]  || action keys with either List[Condition] ( an AND list of Conditions ) or List[List[Condition]] )( an OR list of AND lists of Conditions. ||
 ||read_keys: list[str] || list of action keys in IOMapper for read_into_values, can read a subset of source values into the values dict rather than using the default read_keys defined in the  IOMapper. || 
 ||evaluator: Evaluator || evaluates a condition and returns True/False.  Can be subclassed for custom validations.||
 ||cond_macros:dict[str,list] || macros for sets of conditions for replacement insertion into action triggers at *build time*.||
 ||conflicts_sets: list[set[str]] || a list of sets of conflicting actions, such as { 'turn_device_off', 'turn_device_on' }||
-||from_dict: dict || a dump of IOEngine external and internal structures store-able to and restore-able from a json file.
+||from_dict: dict || a dump of IOEngine external and internal structures store-able to and restore-able from a json file. See note below.||
 ||debugging:bool  || not implemented yet. This will be the main tool for *ruleset* debugging. ||
 
 
 Note: On a RP Pico, the IOEngine __init__ was taking close to two Mississippi seconds to build internal structures.  The from_dict mechanism is much faster, while also allowing for persistence and import-ability without dynamic importing.   
 
 Example of CMacro: CMacro('name') ->{'name': [Condition*('a', 'eq', 'b'),
-                                              Condition*('b', 'eq', 'c')],
+                                              Condition*('c', 'eq', 'd')],
                                                  etc....
                                                  }
 
