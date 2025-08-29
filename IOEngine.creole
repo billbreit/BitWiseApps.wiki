@@ -6,17 +6,15 @@ Currently, the IOEngine is set up as a 'visible logic engine' demo.  Running 'py
 several thousand line of print output.  Setting EDEBUG to False will generate less the 1/10th of the output, but also be about 1/20th as interesting to the logic engine enthusiast.      
 
 The basic flow is from a values dictionary binding values to boolean evaluations of conditions using
-the values and then to actions using the conditions as triggers to perform the action.  Forward mapping:
+the values and then to actions using the conditions as triggers to perform the action.  The forward mapping 'event' is a change of a value in the values dicionary.
 
-{{{Keys in values dict  -- used in -->  Conditions  -- used in -->  Action Triggers}}}
+Forward mapping:  {{{    Keys in values dict  -- used in -->  Conditions  -- used in -->  Action Triggers}}}
 
-Forward mapping also allows for backward mapping, such as when testing/binding
-changed conditions to their their changed values.  Backward mapping:
+Forward mapping also allows for backward mapping, such as when testing/binding changed conditions to their their changed values.  As this point, the main purpose of backward mapping is to build the forward mapping structures. 
 
-{{{Keys in values dict  <-- use --  Conditions  <-- use --  Action Triggers}}}
+Backward mapping: {{{   Keys in values dict  <-- use --  Conditions  <-- use --  Action Triggers}}}
 
 Below is the basic interaction between the IOEngine and IOMapper.
-
 
 {{https://github.com/billbreit/BitWise/blob/main/docs/ioengine222.jpg|IOEngine Overview}}
 
@@ -26,7 +24,12 @@ The two types of engines and usage scenarios:
 
 Monitor type loads and then operates continuously for many thousand of cycles.  It detects changed values and only tests action triggers that may be effected by the change.  
 
-Monitors are used for situations where only a few of many values change from one binding cycle to the next.   The fan examples are a monitor type application.    
+Monitors are used for situations where only a few of many values change from one binding cycle to the next.   The fan examples are a monitor type application.
+
+
+{{https://github.com/billbreit/BitWise/blob/main/docs/ioengine111.jpg|Monitor Mode}}
+
+The diagram shows the basic interaction between internal structures for a Montior engine using ioengine.run_cycle() command.    
 
 ==== Transactor Type 
 
@@ -60,10 +63,6 @@ The major benefit is consistency and flexibility in the order process logic, whi
 There seem to be classes of applications that don't fit the Monitor/Transactor model, messaging for instance.  The engine might be a more analytic 'policy engine' coordinating multiple ECA engines.  Possibly IO queues would be driving the whole thing and these engines would be able to interact with the queues in a flexible way.  #NeedsWork
 
 
-{{https://github.com/billbreit/BitWise/blob/main/docs/ioengine111.jpg|Monitor Mode}}
-
-The diagram shows the basic interaction between internal structures for a Montior engine using ioengine.run_cycle() command.
- 
 
 === Engine Definitions ( External Structures )
 
