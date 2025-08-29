@@ -114,9 +114,9 @@ Note: The cond_keys_xref will contain two references for lhs and rhs, unless rhs
 
 In principle, action conflicts should be resolved during a conflict resolution  phase, such as using simple preferences like {{{device_action_preference_order = [ 'turn_device_on', 'turn_device_off' ]}}} to resolve the conflict, or any number of other strategies.
 
-In practice, all action conflicts should be eliminated with filtering conditions.  If an implementation needed to control several independent devices //no two of which can be 'on' at the same time//, then that is a genuine conflict.  But still, make life easier, not more difficult, filter them out.  Conflict resolution should be more like exception handling - it likely to be a process exception.
+In practice, all action conflicts should be eliminated with filtering conditions.  If an implementation needed to control several independent devices //no two of which can be 'on' at the same time//, then that is a genuine conflict.  But still, make life easier, not more difficult, filter them out.  Conflict resolution should be more like exception handling - at the conflict level, the 'triggering event' is likely to be a process exception anyway.
 
-On the other hand, as the engine is set up 'condition conflicts' are nearly  impossible without egregious specification error.  Since all values come from the values dictionary and the dictionary is internally consistent, that is no iomapper spec error, all will be well, at least at the 'visible engine' stage of development. 
+On the other hand, as the engine is set up, 'condition conflicts' are nearly impossible without egregious specification error.  Since all values come from the values dictionary and the dictionary is internally consistent, that is no iomapper spec error, all will be well, at least at the 'visible engine' stage of development. 
 
 
 
