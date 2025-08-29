@@ -22,7 +22,7 @@ Below is the basic interaction between the IOEngine and IOMapper.
 
 {{https://github.com/billbreit/BitWise/blob/main/docs/ioengine222.jpg|IOEngine Overview}}
 
-The two types of engines and usage scenarios:
+There are two types of engines and usage scenarios: Monitor or Transactor type engines.  Note that a given ruleset can be run in either mode depending on how it will be used.  The internal mechanism and flow of control will be very different but the ruleset itself is the same.   
 
 ==== Monitor Type 
 
@@ -30,15 +30,15 @@ Monitor type loads and then operates continuously for many thousand of cycles.  
 
 Monitors are used for situations where only a few of many values change from one binding cycle to the next.   The fan examples are a monitor type application.
 
-The diagram shows the basic interaction between internal structures for a Montior engine using ioengine.run_cycle() command.
 
 {{https://github.com/billbreit/BitWise/blob/main/docs/ioengine111.jpg|Monitor Mode}}
 
-    
+The diagram shows the basic interaction between internal structures for a Montior engine using ioengine.run_cycle() command.
+  
 
 ==== Transactor Type 
 
-Transactor type loads and runs for a few cycles and then terminates.  The Transactor doesn't detect changes - it recomputes everything from scratch.  It less efficient than a monitor, but runs smaller and usually faster for small rulesets ( 10-20 rules over 6 cycles ? Need to test ).
+Transactor type loads and runs for a few cycles and then terminates.  The Transactor doesn't detect changes - it recomputes everything from scratch.  It less efficient than a monitor, but runs smaller in memory and is usually faster for small rulesets ( 10-20 rules over 6 cycles ? Need to test ).
 
 An instance of a Transactor engine may be retained over many cycles and reused with multiple IOMapper instances.  In fact, the same instances of IOEngine and IOMapper can be reused with a series different values dict.  Most values in the values dictionary will change between one invocation and the next - a simple iomapper.read_into_values should synchronize values in the dictionary.     
 
