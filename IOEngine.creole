@@ -64,21 +64,20 @@ Different engines, one iomapper for each engine, over many different values dict
 
 The major benefit is consistency and flexibility in the order process logic, which can be loaded from a 'compiled' ruleset file, or potentially a customized ruleset for each customer or type of customer.            
 
-==== Message Engine and Other Types
+==== Message Engines and Other Types
+
 There seem to be classes of applications that don't fit the Monitor/Transactor model, messaging for instance.
 
-The other engine type might be more like an analytic 'policy engine' coordinating multiple ECA engines.  Possibly IO queues would be driving the whole thing and these engines would be able to interact with the queues in a flexible way.
-
-#NeedsWork
+The other engine type might be more like an analytic 'policy engine' coordinating multiple ECA engines.  Possibly IO queues would be driving the whole thing and these separate engines would be able to interact with the queues in a flexible way.  Choreography ?  Needs work.
 
 === Engine Definitions ( External Structures )
 
 The IOEngine constructor is very flexible, but has a large number of parameters and can be a complicated beast to work with.  There needs to be some sort of factory class or function to help determine the usage scenario intended, perhaps with different sets of pre-configured defaults.  
 
 ||mapper: IOMapper  || mapping external functions calls, either afferent or efferent. ||
-||mapper.values:  VolitaleDict || source of all values for IOEngine and mapper. ||
+||mapper.values:  VolatileDict || source of all values for IOEngine and mapper. ||
 ||conditions: dict[str,list['Conditions']]  || action keys with either List[Condition] ( an AND list of Conditions ) or List[List[Condition]] )( an OR list of AND lists of Conditions. ||
-||read_keys: list[str] || list of action keys in IOMapper for read_into_values, can read a subset of source values into the values dict rather than using the default read_keys defined in the  IOMapper. || 
+||read_keys: list[str] || list of action keys in IOMapper for read_into_values, can read a subset or superset of source values into the values dict rather than using the default read_keys defined in the IOMapper.  Haven't needed at this point. It might be a dictionary of different 'routines' for reading IOMapper. || 
 ||evaluator: Evaluator || evaluates a condition and returns True/False.  Can be subclassed for custom validations.||
 ||cond_macros:dict[str,list] || macros for sets of conditions for replacement insertion into action triggers at *build time*.||
 ||conflicts_sets: list[set[str]] || a list of sets of conflicting actions, such as { 'turn_device_off', 'turn_device_on' }||
