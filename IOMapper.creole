@@ -4,7 +4,7 @@ IOMapper is a generalization of external bind requests, hiding details that the 
 
 Basic structures:
 
-|| values || VolatileDict ['indexable', 'Any'] || source of all values, very dynamic. Can be defined and owned externally to iomapper.
+|| values || VolatileDict ['indexable', 'Any'] || source of all values, very dynamic. Can be defined and owned externally to iomapper. ||
 || iomap || dict [str,Map] || key/value 'action key' / Map Definition ||
 || read_keys || list [str]     || action keys for read_cycle, to sync the values dict with state of external objects, can trigger a chain of actions ||
 || local_values || dict [str, 'ObjectRef'] || key names / references to objects local to IOMapper ||
