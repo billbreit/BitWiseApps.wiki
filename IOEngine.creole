@@ -58,9 +58,9 @@ For example,
 
 Another scenario is a chain of Transactor engines, one for each step of a given Customer Order.  There might be a Customer Order process:
 
-{{{Customer Service Ruleset --> Financial Ruleset  -->  Inventory Ruleset  -->  Shipping Ruleset  -->  etc.}}}
+{{{Customer Service Ruleset --> Financial Ruleset --> Inventory Ruleset --> Shipping Ruleset -->  etc.}}}
 
-Different engines, one iomapper for each engine, over many different values dicts.  This is something like above, but the end state of the previous cycle can reliably be forwarded to the next cycle and taken from there.  One consequence is that the all-important order.status or any other 'derived' value doesn't necessary has to be trusted - it can be determined by running the process engine for a sequence of rules sets. 
+Different engines, one iomapper for each engine, over many different values dicts.  This is something like above, but the end state of the previous cycle can reliably be forwarded to the next cycle and taken from there.  One consequence is that the all-important order.status or any other 'derived' value doesn't necessarily have to be trusted - it can be determined by running the process engine for a sequence of rules sets. 
 
 The major benefit is consistency and flexibility in the order process logic, which can be loaded from a 'compiled' ruleset file, or potentially a customized ruleset for each customer or type of customer.            
 
