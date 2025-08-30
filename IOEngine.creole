@@ -90,10 +90,10 @@ Note: On a RP Pico, the IOEngine __init__ was taking close to two Mississippi se
 
 Built from definitions in __init__.
 
-|| key_used: int ||  a bit mask keys used in conditions mapped to vdict.vkeys in order to AND with vdict.changed, keys changed and used.||
+||condition_set: list[Condition] || calling this a set, but it is an sorted list of unique conditions in an indexable list form, that is, list.index(Condition) -> slot.  This is the central structure for the engine - all xrefs map either to or from the condition set. ||
 ||cond_evals: int || representing the evaluated state of the condition set and, for all practical purposes, the state of the system.  ex. 1110111011  - mapped to -> cond_set||
 ||cond_keys: list || simple list of all occurrences of keys in the values dict used in a condition.||
-||condition_set: list[Condition] || calling this a set, but it is an sorted list of unique conditions in an indexable list form, that is, list.index(Condition) -> slot.  This is the central structure for the engine - all xrefs map either to or from the condition set. ||
+|| key_used: int ||  a bit mask keys used in conditions mapped to vdict.vkeys in order to AND with vdict.changed, keys changed and used.||
 ||action_trigger_xref: list[tuple[str,int]] || indexed to cond_set [('action', 0b00101), etc.]. An action, trigger pair will appear for each OR construction defined in the conditions dictionary.||
 ||cond_trigger_xref: list[int] || Condition set slot - mapping to -> action_triggers, Can detect potentially changed triggers to test, if match, add action to agenda.  Is inverse of action_trigger_xref.||
 ||key_conds_xref: dict[str.int] || action, integer index to key usage in cond_set.  See note below. || 
