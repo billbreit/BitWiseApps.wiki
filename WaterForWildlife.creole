@@ -27,7 +27,7 @@ Selecting the right place to set up the watering site is critical.  Geology and 
 
 The level of biological knowledge required to achieve a little Noah's Arc in the midst of a multi-year, perhaps multi-decade drought is difficult to grasp - it's difficult to imagine. Baring a few academic studies, almost every useful biological factor such as animal behavior in extreme drought is either vaguely known, unknown or nearly unknowable at this time.
 
-Consider [[phenology|https://en.wikipedia.org/wiki/Phenology]], which is the study of periodic events in biological life cycles, seasonal of course, but especially due to climate change.  There a few theses and studies about drought and animals ( and very useful they are ), but no one I have encountered claims to have a complete model to help predict the impact of massive climate disruptions on animal behavior, especially the interaction between different animal populations.  It's inherently unpredictable.  Polar Bears hunting Beluga Whales ... no way !
+Consider [[phenology|https://en.wikipedia.org/wiki/Phenology]], which is the study of periodic events in biological life cycles, seasonal of course, but especially due to climate change.  There a few theses and studies about drought and animals ( and very useful they are ), but no one I have encountered claims to have a complete model to help predict the impact of massive climate disruptions on animal behavior, especially the interaction between different animal populations.  It's inherently unpredictable.  Polar Bears actively hunting Beluga Whales ... no way !
 
 Even 'animal aesthetics' about what constitutes drinkable water is not well known.  Why do dogs walk through a water puddle several times before drinking from it ?  Must taste better. Dog coffee ?               
 
@@ -101,7 +101,9 @@ Probably a mix of pumping, catchment and containment would produce the best resu
 
 === Or Not ===
 
-There is also the nagging problem of the 'null hypothesis'.  Would the species attracted to an artificial habitat be better off moving to a more hospitable area ?  The question can never be answered entirely - trying to outguess Nature is tricky at best.  Useful metrics about species and habitat health should be the top priority for any 'eco-engineering' effort to mitigate the massive impact of impending climate catastrophe on animal populations.  The metrics might even start with bacterial and microbial health, and on up the food chain.
+There is also the nagging problem of the 'null hypothesis'.  Would the species attracted to an artificial habitat be better off moving to a more hospitable area ?  The question can never be answered entirely - trying to outguess Nature is tricky at best.  
+
+Useful metrics about species and habitat health should be the top priority for any 'eco-engineering' effort to mitigate the massive impact of impending climate catastrophe on animal populations.  The metrics might even start with bacterial and microbial health, and on up the food chain.
 
 The overall metric is to prevent extinction of known species, but the day-to-day working metric will probably be maintaining populations of less known or unknown prey species and leaving the final extinction metrics to Nature and posterity.              
 
