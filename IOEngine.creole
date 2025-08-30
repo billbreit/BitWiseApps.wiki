@@ -99,7 +99,7 @@ Built from definitions in __init__.
 ||key_conds_xref: dict[str.int] || action, integer index to key usage in cond_set.  See note below. || 
 ||cond_keys_xref:list[int] || Condition --> Value Keys, map from slot to values.vkeys. Inverse of key_conds_xref.||
 
-Note: The key_conds_xref is mainly for detecting conflicts in relations using 'eq', ex. device can not be both ON and OFF.  It represents XOR relational 'meta-rules' about condition/rule conflicts. There can be strategies for resolution of conflicts, ex. simple order of preference in a list, e.g. prefer ON to OFF.
+Note: The key_conds_xref is a forward mapping from values key to conditions, but can also beused to detect conflicts in relations using 'eq', ex. key 'device.state' can not be 'eq' both ON (1) and OFF (0).  It represents XOR relational 'meta-rules' about condition/rule conflicts. There can be strategies for resolution of conflicts, ex. simple order of preference in a list, e.g. prefer ON to OFF.
 
 Note: The cond_keys_xref will contain two references, one for lhs and rhs, unless rhs is Python type, then only 1 bit set.  Not used yet, also used for condition conflict detection.
 
