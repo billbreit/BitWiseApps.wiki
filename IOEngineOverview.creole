@@ -180,46 +180,10 @@ Only  ( 1, 0 ) and ( 0, 1 ) result in a evaluation of True.  The 'one of' readin
 In the rules above, we asserted that {{{X == Y}}} is True.  But what if {{{X == Y}}} is False in the outside world ?  What happens then ?
 
 In rule based systems, this is called "conflict detection and resolution" and it is a major feature of RBS that distinguishes it from other implementations of logic engines.  In fact, generating conflicts can be the trigger that causes an action to be performed: setting the value of X to Y is popular, but there may be others, such as generating a nasty message to accounting or whatever.
+ 
+The IOEngine class will ( or should at this point in the project ) be able to implement a //static// rule-based transaction engine in a smaller memory footprint than an equivalent node-based monitoring engine, for small rules sets, about 100 rules.  Even for monitoring applications, it should ( pretty sure will ) consume much less memory, at the cost of higher CPU load. 
 
-Many pithy issues of rule base design have been addressed and solved over the course of decades.  Much of this rule engine wisdom of the ages is preserved in the history of the 'Rete Algorithm', the mother of all rule engines.           
-
-=== What is Rete ?
-
-Many rule-based system are general-purpose reasoners, such as making deductions from a set of animal classification rules and the fact that X has 4 legs, a long tail, a coat of fur and likes to eat mice.  This process is called 'forward chaining' and is central to all rule-based systems.
-
-The Rete Algorithm is a design framework for efficient forward chaining through a network of logical expressions and dependencies on a set of data values ( 'facts' ).  It simulates deductive reason such as "Socrates is a man, all men are mortal therefore ...". 
-
-The main goal of Rete is //efficiency// and all that implies.  Never do anything until it is required, i.e. 'bind on demand'. In most implementations, successful tests on nodes are encoded by 'tokens' with propagate through the network of nodes and eventually result in 'activations' of actions or assertions, such as 'ship_customer_order' or X == 'mammal' is True.  This represents the state of the system carried forward from one iteration to the next.
-
-{{https://github.com/billbreit/BitWise/blob/main/docs/rete111.jpg|Rete Overview}}
-
-"Big Rete" implementations are very dynamic: alpha and beta nodes can be created and deleted or asserted and retracted at will, changing the configuration and state of the rule base.  Suppose a rule appears in the form:
-{{{
-IF legs = 4 AND
-   tails = 1 AND
-   sound = 'barks'
-   coat = 'furry'
-THEN
-  animal_type = 'dog'
-}}}
-and the example 'Fido' has only 3 legs.  A Big Rete implementation with 'truth maintenance' functionality could dynamically create a new rule for Fido:
-{{{
-IF legs = 3 AND
-   dog_name in known_3_legged_dogs     # where known_dogs = ['Fido']
-THEN
-  animal_type = 'dog'
-}}}
-The big implementations will often be able to 'backtrack' into a prompt, asking the user if the unknown animal with 3 legs is named 'Fido'.  It's all very dynamic and computationally expensive.  
-
-IOEngine essentially retains the alpha/beta structure on the left, representing the network as a structure of bit integers.  The IOMapper  'read' functions effectively pre-compute all queries, formulas etc. on the right hand side of the diagram on the first pass and then only pre-compute net changes on subsequent passes.  Using 'bind-first' rather than 'bind-on-demand is inherently less efficient, but for a limited ECA-type process engine with 100 rules and maybe 30-40 values to bind, it doesn't seem to  matter that much.  Most source values are probably going to change anyway, certainly they will in a transaction-type application.  [ Needs testing. ]       
-
-Not shown in the diagram are embedded queries and computations in beta nodes, such as Socrates.species = ?, and other functions needed to evaluate and bind values in logical expressions.  Rete engines often embed database-like SELECT and JOIN queries directly into the network.  The IOEngine may need to do a limited 'bind-on-demand' for computationally and IO expensive queries.
-
-Note that the query might return Socrates.species = 'human', which would fail the "Socrates is a man" test.  What if Socrates were a woman, how would that work ? For example, a 'definitional' rule such as {{{IF X.species == 'human' => X.man = True}}} would work for both a man or a woman, although X.gender might be 'man' or 'woman'.  In practice, this kind of semantic jostling is beyond common: it's usual.  Even an ECA engine as primitive as IOEngine may need to account for the phenomena with 'definitional' rules.  
-
-Many of the challenges addressed by Rete are the same problems facing the IOEngine or any other logic engine - how to keep the computational burden of syncing data values and their evaluations to a minimum.  Rete is particularly efficient where few data values change between one cycle and the next, more like monitoring scenarios than transaction scenarios, such as order entry where where every transaction is a different customer and the node network has to be updated or recreated from scratch.
-
-The IOEngine class will ( or should at this point in the project ) be able to implement a //static// rule-based transaction engine more efficiently than an equivalent node-based monitoring engine, for small rules sets, about 100 rules.  Even for monitoring applications, it should ( pretty sure will ) consume much less memory.   
+Many pithy issues of rule base design have been addressed and solved over the course of decades.  Each implementation of a 'rule engine' must solve essentially the same set of design challenges.  
 
 A good 'Pythonic' reference model is [[PyRete|https://github.com/eshandas/pyrete]] ( last update 7 years ago ), much more concrete and informative than pages of Rete Design Principles, although the IBM RetePlus Overview and various other 'big ticket' systems are also good places to start.  All these companies are big and very market-driven so, to avoid layers ( and minutes ) of marketing re-routing, just google with "ibm rete algorithm" or whatever.
 
