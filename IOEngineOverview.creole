@@ -193,7 +193,9 @@ Another good source is [[SparlingLogic's Rete documents| https://www.sparklinglo
 
 For the really hardcore, there's the [[Drool Rules|https://docs.drools.org/5.2.0.M2/drools-expert-docs/html/index.html]] documentation.
 
-Some implementations of Prolog do something like 'rule normalization', [[Amzi Prolog|https://www.amzi.com/AdventureInProlog/advtop.php]] for instance.      
+Some implementations of Prolog do something like 'rule normalization', the soon-to-be-extinct [[Amzi Prolog|https://amzi.com/]] for instance. [ Amzi creator Dennis Merritt is a great guy, always creative, but he's not as young as he used to be.  Happy retirement ! ]   
+
+https://amzi.com/    
 
 === Using Semantic Frameworks
 
