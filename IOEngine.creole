@@ -1,6 +1,6 @@
 === Under Construction ===
 
-IOEngine is an Event-Condition-Action logic engine driving state transitions by triggering state-changing actions defined in an IOMap.  IOEngine drives an IOMap, similar to a multi-step process engine.
+IOEngine is a minimal Event-Condition-Action logic engine driving state transitions by triggering state-changing actions defined in an IOMap.  IOEngine drives an IOMap, similar to a multi-step process engine. In this incarnation, the engine is not only minimal but also minimalistic - it will intentionally remain as minimal as possible, that is able to run on a Raspberry Pi Pico with 256K of memory.
 
 Currently, the IOEngine is set up as a 'visible logic engine' demo.  Running 'python fan_engine.py' will generate
 several thousand line of print output.  Setting EDEBUG to False will generate 1/10th of the output, but also be about 1/20th as interesting to the logic engine enthusiast.      
@@ -78,8 +78,7 @@ The IOEngine constructor is very flexible, but has a large number of parameters 
 ||from_dict: dict || a dump of IOEngine external and internal structures store-able to and restore-able from a json file. See note below.||
 ||debugging:bool  || not implemented yet. This will be the main tool for *ruleset* debugging. ||
 
-Note: On a RP Pico, the IOEngine __init__ was taking close to two Mississippi seconds to build internal structures.  The from_dict mechanism is much faster, while also allowing for persistence and import-ability without dynamic importing.   
-
+Note: On a RP Pico, the IOEngine __init__ was taking close to two Mississippi seconds to build internal structures for a monitor type engine.  Loading a saved ruleset from a json file and using the from_dict mechanism to build the engine is faster, while also allowing for persistence and import-ability without dynamic importing.   
 
 === Handling Conflicts
 
