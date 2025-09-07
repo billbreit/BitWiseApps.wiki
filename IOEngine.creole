@@ -3,7 +3,7 @@
 IOEngine is a minimal Event-Condition-Action logic engine driving state transitions by triggering state-changing actions defined in an IOMap.  IOEngine drives an IOMap, similar to a multi-step process engine. In this incarnation, the engine is not only minimal but also minimalistic - it will intentionally remain as minimal as possible, that is able to run on a Raspberry Pi Pico with 256K of memory.
 
 Currently, the IOEngine is set up as a 'visible logic engine' demo.  Running 'python fan_engine.py' will generate
-several thousand line of print output.  Setting EDEBUG to False will generate 1/10th of the output, but also be about 1/20th as interesting to the logic engine enthusiast.      
+several hundred lines of print output.  Setting EDEBUG to False will generate 1/10th of the output, but also be about 1/20th as interesting to the logic engine enthusiast.      
 
 The basic flow is from a values dictionary binding values to boolean evaluations of conditions using
 the values and then to actions using the conditions as triggers to perform the action.  The forward mapping 'event' is a change of a value in the values dicionary.
