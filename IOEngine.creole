@@ -28,11 +28,11 @@ There are two types of engines and usage scenarios: Monitor or Transactor type e
 
 Monitor type loads and then operates continuously for many thousand of cycles.  It detects changed values and only tests action triggers that may be effected by the change.  
 
-Monitors are used for situations where only a few of many values change from one binding cycle to the next.   The fan examples are a monitor type application.
+Monitors are used for situations where only a few of many values change from one binding cycle to the next.   The two fan examples are a monitor type application, implemented with a transaction type engine. For a ruleset of say 20-30 rules, the loop latency should be very close.  [ Need to test ] 
 
 ==== Transaction Engine 
 
-A transaction engine loads and runs for a few cycles and then terminates.  The transaction engine doesn't detect changes - it recomputes everything from scratch.  It less efficient than a monitor, but runs smaller in memory and is usually faster for small rulesets ( 10-20 rules over 6 cycles ? Need to test ).
+A transaction engine loads and runs for a few cycles and then terminates.  The transaction engine doesn't detect changed values that might effect the action triggers  - it retests all action triggers from scratch.  It is inherently less efficient than a monitor, but runs smaller in memory [ almost certainly ] and is usually faster for small rulesets ( 10-20 rules over 6 cycles ?  ) [ need to test ].
 
 An instance of a Transaction engine may be retained over many cycles and reused with multiple IOMapper instances.  In fact, the same instances of IOEngine and IOMapper can be reused with a series different values dict.  Most values in the values dictionary will change between one invocation and the next - a simple iomapper.read_into_values should synchronize values in the dictionary.     
 
