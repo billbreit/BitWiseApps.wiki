@@ -28,7 +28,7 @@ There are two types of engines and usage scenarios: Monitor or Transactor type e
 
 Monitor type loads and then operates continuously for many thousand of cycles.  It detects changed values and only tests action triggers that may be effected by the change.  
 
-Monitors are used for situations where only a few of many values change from one binding cycle to the next.   The two fan examples are a monitor type application, implemented with a transaction type engine. For a ruleset of say 20-30 rules, the loop latency should be very close.  [ Need to test ] 
+Monitors are used for situations where only a few of many values change from one binding cycle to the next.   The two fan examples are a monitor type application, implemented with a transaction type engine. For a ruleset of say 20-30 rules, the loop latency should be very close.  Loop effects seem to predominate over the bitwise operations in general.  [ Need to test ] 
 
 ==== Transaction Engine 
 
