@@ -1,6 +1,6 @@
 === Under Construction  ===
 
-MicroPython ( 'mpy' ) considerations, actually __many__ considerations ...
+MicroPython ( 'mpy' ) considerations, actually **many** considerations ...
 
 I wish people would stop saying that MicroPython is a "full implementation" of Python or even a "full implementation" of Python builtin functions ( not imported ).  I'm sure they mean well but it ain't so, for example no str.zfill and many more.  It's a "very fast and very small implementation" of Python builtin functions - else it wouldn't be able to flash into about a megabyte ( now 1.6 Meg in 'full build' of mpy version 1.26 ).  In any case, many mpy applications will run in 256K of memory. It's great and well worth the effort for a Python programmer to learn ... but it takes a small learning curve to get there.  Forewarned.
 
@@ -33,7 +33,7 @@ Of the 256K, the memory budget breaks down as:
 || Reserve Free Mem || - 30K ||
 || Actual Usable Mem || 150K ||
 
-The small demos of BitWiseApps will run hypothetically in the 150K actually availible on a RP Pico, however, subtract  another couple dozen K for device imports and supporting code, plus a DataStore instance with a 15K import + maybe 40K of data and indexes and then add another 40K+ for IOMapper/IOEngine instances and xrefs, memory gets rather tight.
+The small demos of BitWiseApps will run hypothetically in the 150K actually availible on a RP Pico, however, subtract  another couple dozen K for device imports and supporting code, plus a DataStore instance with a 15K import + maybe 40K of data and indexes and then add another 40K+ for IOMapper/IOEngine import, instances and xrefs - memory gets rather tight.
 
 The minimum platform for an actual working IOEngine app may need to be be a Pico 2 ( with a **staggering** 512K of memory ! ).  It reports 420K free memory, maybe equivalent to 380K usable, also allowing for the lazy gc / heap creep strategies employed in more memory-blessed platforms.  On the other hand, there will be opportunities to decrease memory footprint, so we'll see.  
 
