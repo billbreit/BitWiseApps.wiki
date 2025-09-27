@@ -24,7 +24,7 @@ I'm still unclear why, but I've had problems with os.chdir which always defaults
 
 So far, the minimal platform for running BitWiseApp demos is a Raspberry Pi Pico with a ( theoretical ) 256K of memory.
 
-The internal structures of interlocking integers necessary for implementing consume a significant amount of memory,  The Indexer class associated with TupleStore are implemented as a dictionary of columns with an embedded dictionary of values keys and an integer representing values in rows of the TupleStore.  The IOEngine class implements cross-references for forward/backward mapping between Keys-Conditions-Actions ( 'xrefs' ) - this consumes a significant amount of memory.  The phrase "significant amount of memory" is defined as about 40K and up.
+The internal structures of interlocking integers necessary for implementing cross-references can consume a significant amount of memory.  The Indexer class associated with TupleStore are implemented as a dictionary of columns with an embedded dictionary of values keys and an integer representing values in rows of the TupleStore.  The IOEngine class implements cross-references for forward/backward mapping between Keys-Conditions-Actions ( 'xrefs' ) - this consumes a significant amount of memory.  The phrase "significant amount of memory" is defined as about 40K and up.
 
 But how much of the 256K is actually available for user applications ?
 
@@ -37,6 +37,6 @@ Of the 256K, the memory budget breaks down as:
 
 The small demos of BitWiseApps will run hypothetically in the 150K actually availible on a RP Pico, however, subtract  another couple dozen K for device imports and supporting code, plus a DataStore instance with a 15K import + maybe 40K of data and indexes and then add another 40K+ for IOMapper/IOEngine import, instances and xrefs - memory gets rather tight.
 
-The minimum platform for an actual working IOEngine app may need to be be a Pico 2 ( with a **staggering** 512K of memory ! ).  It reports 420K free memory, maybe equivalent to 380K usable, also allowing for the lazy gc / heap creep strategies employed in more memory-blessed platforms.  On the other hand, there will be opportunities to decrease memory footprint, so we'll see.  
+The minimum platform for an actual working IOEngine app may need to be be a Pico 2 ( with a **staggering** 512K of memory ! ).  It reports 420K free memory, maybe equivalent to 380K usable, also allowing for the lazy gc / heap creep strategies employed in more memory-blessed platforms.  On the other hand, there will be opportunities to decrease memory footprint.  We'll see.  
 
 
