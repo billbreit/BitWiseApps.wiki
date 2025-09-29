@@ -56,13 +56,70 @@ Another scenario is a chain of Transactor engines, one for each step of a given 
 
 Different engines, one iomapper for each engine, over many different values dicts.  This is something like above, but the end state of the previous cycle can reliably be forwarded to the next cycle and taken from there.  One consequence is that the all-important order.status or any other 'derived' value doesn't necessarily have to be trusted - it can be determined by running the process engine for a sequence of rules sets. 
 
-The major benefit is consistency and flexibility in the order process logic, which can be loaded from a 'compiled' ruleset file, or potentially a customized ruleset for each customer or type of customer.            
+The major benefit is consistency and flexibility in the order process logic, which can be loaded from a 'compiled' ruleset file, or potentially a customized ruleset for each customer or type of customer.  
+
+Another topic that needs to be developed is 'exit conditions'.  There are several types:
+
+* some goal value is known or a condition is true
+* loop limited exceeded
+* nothing changed between one binding cycle and the next.
+* an exception, possibly intentionally raised
+          
 
 ==== Message Engines and Other Types
 
 There seem to be classes of applications that don't fit the Monitor/Transactor model, messaging for instance.
 
 The other engine type might be more like an analytic 'policy engine' coordinating multiple ECA engines.  Possibly IO queues would be driving the whole thing and these separate engines would be able to interact with the queues in a flexible way.  Choreography ?  Needs work.
+
+There may be engine customizations based on use-case senarios:
+
+* ECA Type - monitor type or transactional type,
+* Messaging Type - With various types of IO queues driven by different ruleset, like advanced routing.
+* Constraint Engine Type - something like conflict detection and exception handling/logging capability.
+
+These engines might be configurable build parameters.
+
+The IO Engine factory may be invoked by a 'Process Engine'.  The Process Engine might be mediating/juggling between different ioengines.
+
+The IO Engine factory might have multipe iomappers in a NamedDict namespace, ex:
+
+{{{
+IF 's1.temp' > 's1.temp_max' AND
+    's2.temp' > 's2.temp_max'
+THEN 'this_is_bad_do_something'
+
+s1 = {'temp':123,
+      'temp_max': 100 } in namespace 's1'
+
+s2 = {'temp':94,
+      'temp_max': 95 } in namespace 's2'
+
+}}}
+
+Probably needs a local namespace, for ex. 'loc.number_of_fans_overheating'
+
+Ways to build:
+
+*  python defined iomapper, conditions, etc defs passed as params to class at _build time.
+
+*  python defined IOEngineDef passed as params to class ( *IOEngineDef ).
+
+* Take output of ioeng.to_dict and create a python dict def, such as {{{rs1_dict = { result from print(rs1.to_dict }}}}.  Switch between multiple ruleset dictionaries. 
+
+*  json file definition of IOEngine rule set, with new instances of IOMapper and Evaluator, something like {{{ IOEngine( from_dict =  ioeng.from_dict( json_file_loader.load ))}}}.
+
+*  json file definition of IOEngine  rule, with existing instances of IOMapper and Evaluator that is ((( IOEngine( iomap, evaluator, from_dict = ioeng.from_dict( json_file_loader.load ))}}}.
+
+Note that the iom.values_dict will have state, whatever values it last had at the end of the last ruleset load/run.  This might be a ruleset sequence, like:
+{{{
+    Order_validate        ->
+    Order_checkstock      ->
+    Order_checkcredit     ->
+    Order_apply_discounts ->
+    etc.
+}}}
+
 
 === Engine Definitions ( External Structures )
 
