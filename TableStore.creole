@@ -1,19 +1,59 @@
-New page ... under construction.
+=== New page ... under construction. ===
+
+The TableStore class is a small table store with relational-like functions based on the TupleStore class.  It implements the basic column name with defaults structure and accepting and emitting namedtuple types of TupleStore, plus:
+
+* Column Types - python types plus user defined-types
+* Unique Keys - multi-column list of column name, the 'name' of the row other than row[22] or whatever the slot number.
+* Persistence ( on demand ) using JSON.
+* and, using the DataStore class as a database of tables, maintain parent/child references between tables.
+
+The TableStore and DataStore classes are suitable for a //small// dataset, maybe a few hundred rows on limited-memory micro-controllers (  200 rows X 200B/row ~= 40K, depending on qstr, etc. ).  On a modern desktop/laptop, a thousand rows might be supported, maybe more depending use of Indexer class for rapid access. 
+
+An example of use ( to be expanded ):
+
+{{{
+tdef = TableDef(tname = 'People', filename = 'people', unique=['name'],
+                     col_defs = [ColDef(cname='name', default=None, ptype=str),
+                                 ColDef(cname='address', default='<unknown>', ptype=str),
+                                 ColDef(cname='phone', default='<unknown>' ptype=str),
+ts = TableStore(tdef)
+}}}
+
+For example, a list of list for ['name', 'address', 'phone']:
+
+{{{
+people = [[ 'Bob', '733 Main Street', '123-456-7890' ],
+          [ 'Mary', '22 Any Avenue', '123-456-2222' ],
+          [ 'Sue', '11 My Way', '123-456-2222' ]]
+          
+ts.extend(people)
+}}}
+
+Getting/Setting:
+
+{{{
+ts.get(['Mary'], 'address' ) would return '22 Any Avenue'              
+ts.set(['Mary'], 'address', '444 Peyton Place' ) 
+ts.get(['Mary'], 'address' ) would return '444 Peyton Place'                 
+          
+ts.get_key(['Bob']) would return ['Bob', '733 Main Street', '123-456-7890']
+}}}
+
+The ListStore and TupleStore base classes provide lower-level storage, access and list indexing, such as:
+
+{{{ts.find('name','Mary')}}}
+
+would return 1, the slot number for the 'Mary' row. 
+
+{{{ts.find_all('address','123-456-2222')}}}
+
+would return [ 1, 2 ], the slot numbers for 'Mary' and 'Sue'.
+       
+The Indexer class is a much faster indexing store for tuples. Note that indexer can consume large amounts of memory and is probably too memory-intensive for a 256K class platform.
+   
+The ListStore and TupleStore classes can provide something like a cross-platform version of {{{namedlist.py}}} in micropython environments, when Python dataclass is not available.  
+ 
 
 
-=== A GC Mystery === 
 
 
-THe RPZeroClub demo consumes about 50K ( after many rounds of forced gc collection ) on RP Pico and about 54K on the ESP32.
-
-In a db test script importing the RPZeroClub DB class, creating an instance and doing a db.load_all, the memory runs at 60K on the Pico and 132K on the ESP32 ????
-
-Garbage collection ( gc ) is a mysterious beast.
-
-After dumping all the tables to lists of namedtuples and deleting the original database and the DataStore class, the difference was reported at somewhere around 3-5K.  The low number is hard to believe, the high may be too low, but apparently an instance of DataStore and seven TableStores ( class hierarchy ListStore->TupleStore->TableStore ) is consuming less than 6K (8K?) of memory - that is, 6K more than the same data in lists of named tuples, which I take to be fairly optimal.
-
-Looked at from the another direction, a non-trivial collection of data in a DataStore structure consumes about 90% of total memory used.  Good news for the original project objectives. :-)
-
-The ESP32 has a 'bdev' object that represents the storage device, optimized apparently ( with a 60K buffer ? ). The load part of the timeline is noticeably faster than the RP Pico.            
-
-I still can't explain the 10K creep on the Pico.  Heap allocation ?    
