@@ -22,15 +22,17 @@ Below is the basic interaction between the IOEngine and IOMapper.
 
 {{https://github.com/billbreit/BitWise/blob/main/docs/ioengine222.jpg|IOEngine Overview}}
 
-There are two types of engines and usage scenarios: Monitor or Transactor type engines.  Note that a given ruleset can be run in either mode depending on how it will be used.  The internal mechanism and flow of control will be very different but the ruleset itself is the same.   
+There are two types usage scenarios with an associated engine type: Monitor or Transactor type applications and engines.  For either type of engine, a given ruleset can be run in either mode depending on how it will be used.  The internal mechanism and flow of control will be very different but the ruleset itself is the same.
 
-==== Monitor Type 
+At this point, only the Transaction Engine is implemented.  For small rulesets ( 20-30 rules ), the results should be identical - not nearly identical, //identical//.  If performance scale-up is needed, the bridge is there.
+
+==== Monitor Type Applications 
 
 Monitor type loads and then operates continuously for many thousand of cycles.  It detects changed values and only tests action triggers that may be effected by the change.  
 
-Monitors are used for situations where only a few of many values change from one binding cycle to the next.   The two fan examples are a monitor type application, implemented with a transaction type engine. For a ruleset of say 20-30 rules, the loop latency should be very close.  Loop effects seem to predominate over the bitwise operations in general.  [ Need to test ] 
+Monitors are used for situations where only a few of many values change from one binding cycle to the next.   The two fan examples are a monitor type application, implemented with a //transaction type// engine. For a ruleset of say 20-30 rules, the loop latency should be very close.  Loop effects seem to predominate over the bitwise operations in general.  [ Need to test ] 
 
-==== Transaction Engine 
+==== Transaction Engine Applications
 
 A transaction engine loads and runs for a few cycles and then terminates.  The transaction engine doesn't detect changed values that might effect the action triggers  - it retests all action triggers from scratch.  It is inherently less efficient than a monitor, but runs smaller in memory [ almost certainly ] and is usually faster for small rulesets ( 10-20 rules over 6 cycles ?  ) [ need to test ].
 
