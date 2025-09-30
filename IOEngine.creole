@@ -109,9 +109,9 @@ Ways to build:
 
 * Take output of ioeng.to_dict and create a python dict def, such as {{{rs1_dict = { result from print(rs1.to_dict }}}}.  Switch between multiple ruleset dictionaries. 
 
-*  json file definition of IOEngine rule set, with new instances of IOMapper and Evaluator, something like {{{ IOEngine( from_dict =  ioeng.from_dict( json_file_loader.load ))}}}.
+*  A JSON file definition of IOEngine rule set, with //new// instances of IOMapper and Evaluator, something like {{{ IOEngine( from_dict ) ==>  ioeng.from_dict( json_file_loader.load ()) }}}.
 
-*  json file definition of IOEngine  rule, with existing instances of IOMapper and Evaluator that is ((( IOEngine( iomap, evaluator, from_dict = ioeng.from_dict( json_file_loader.load ))}}}.
+*  JSON file definition of IOEngine  rule, using //existing// instances of IOMapper and Evaluator that is {{{ IOEngine( iomapper, evaluator, from_dict = json_file_loader.load() )}}}.
 
 Note that the iom.values_dict will have state, whatever values it last had at the end of the last ruleset load/run.  This might be a ruleset sequence, like:
 {{{
