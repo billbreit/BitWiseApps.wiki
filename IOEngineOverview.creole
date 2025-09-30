@@ -1,6 +1,6 @@
 == Under Construction
 
-This is a page for a new piece of functionality to drive the actions of the IOMapper ( maybe in mid-alpha phase ).  
+This is a page for a new piece of functionality to drive the actions of the IOMapper ( maybe in late-alpha phase ).  
 
 IOEngine is something like a Event-Condition-Action ( ECA ) engine, which is a small implementation of a [[rule-based system| https://en.wikipedia.org/wiki/Rule-based_system]] ( RBS ).  An ECA engine answers the question 'what do I need to do next' ? 
 
