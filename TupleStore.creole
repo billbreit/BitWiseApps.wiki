@@ -10,4 +10,11 @@ The indexing is functional but primitive.  Many changes to come ... maybe even a
 
 ** TupleStore Class **
 
-Subclass of ListStore but has tuple_factory and emits a namedtuple or list of namedtuples.  Base class for TableStore.
+Subclass of ListStore but has tuple_factory and emits a namedtuple or list of namedtuples.  This is the base class for TableStore.
+
+{{https://github.com/billbreit/BitWise/blob/main/docs/tuplestore111.jpg|TupleStore Diagram}}
+
+TupleStore is largely the same as ListStore, but emits namedtuples.  
+
+
+
