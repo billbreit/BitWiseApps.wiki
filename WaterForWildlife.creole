@@ -11,6 +11,8 @@ Much of the the climate debate is so far from reality that I'm starting to call 
 
 In fact, I worry that much of the the climate debate as of year 2025 may be irrelevant - it will certainly be irrelevant to the estimated 2 million species that are predicted to become extinct by the end of the century, and that's an optimistic scenario !
 
+Note that a useful planning horizon for this project is something like 100 years and that implies a large, sustained, funded organizational effort.  This project is intended as a preliminary first cut at supporting that larger effort.  
+
 A final piece of climate advise: Don't listen to what their mouths say, watch what their hands do.  That will tell you what's really going on inside their heads ...  
 
 ==== Objectives ====
@@ -30,8 +32,6 @@ The level of biological knowledge required to achieve a little Noah's Arc in the
 Consider [[phenology|https://en.wikipedia.org/wiki/Phenology]], which is the study of periodic events in biological life cycles, seasonal of course, but especially due to climate change.  There a few theses and studies about drought and animals ( and very useful they are ), but no one I have encountered claims to have a complete model to help predict the impact of massive climate disruptions on animal behavior, especially the interaction between different animal populations.  It's inherently unpredictable.  Polar Bears actively hunting Beluga Whales off the ice floe during summer ... no way !
 
 Even 'animal aesthetics' about what constitutes drinkable water is not well known.  Why do dogs walk through a water puddle several times before drinking from it ?  Must taste better. Dog coffee ?               
-
-Note that a useful planning horizon for this project is something like 100 years and that implies a large, sustained, funded organizational effort.  This project is intended as a preliminary first cut at supporting that larger effort.  
 
 === Basic Requirements for a Watering Site ===
 
