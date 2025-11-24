@@ -62,7 +62,7 @@ An attractive preliminary approach is tapping into the existing home/garden auto
 
 * A fairly sophisticated smart power control unit and batteries, 24 volt.
 
-* One Raspberry Pi Zero W ( < 200 ma, 5V ) and at least one Raspberry Pi Pico ( < 100ma, 3.3V ).  Or equivalent, a current-hardened Arduino, ESP32, etc.
+* One Raspberry Pi Zero W ( < 200 ma, 5V ) probably running Ubuntu Core ( 64-bit ) and a selection of Raspberry Pi Picos ( < 100ma, 3.3V ).  Or equivalent, a current-hardened Arduino, ESP32, all good. 
 
 * A Large Collection of Sensors
 ** //Control Parameters// , such as voltage from solar panel, battery level, pump pressure/flow meter, well head depth ... etc.
