@@ -1,4 +1,4 @@
-**Background or Breaking the 640K Barrier ... Again **
+## Background or Breaking the 640K Barrier ... Again 
 
 As I labored for three decades in the salt mines of American corporate IT ( when there was an American corporate IT ), I was mostly ignored on the subject of using binary logic to improve efficiency and run in a smaller memory footprint. Why bother improving efficiency when the next generation of computers will have blazing 133 MHz CPUs and and fabulous 96 Megabytes of memory ?  Why invest in expensive software when cheap hardware could do the same job, processing customer invoices or whatever it was.  And I have to admit they had a point ... to a point.
 
