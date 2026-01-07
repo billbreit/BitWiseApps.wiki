@@ -1,4 +1,4 @@
-=== Welcome to the BitWiseApps wiki ===
+### Welcome to the BitWiseApps wiki 
 
 What This Site Is About
 
@@ -6,7 +6,7 @@ This site is something like a personal quest to implement and perhaps popularize
 
 These techniques can seem very strange at first, maybe working around ones elbow to get to ones thumb, but they can produce very small, quick and, after some fairly tortuous debugging, very stable applications.
 
-===New Components===
+### New Components
 
 **IOEngine**
 
@@ -22,7 +22,7 @@ The basic flow is from:
 
 The forward mapping 'event' is a change of a value in the values dictionary.
 
-See the [[IOEngine|https://github.com/billbreit/BitWiseApps/wiki/IOEngine]] page.  
+See the [IOEngine](https://github.com/billbreit/BitWiseApps/wiki/IOEngine) page.  
 
 **IOMapper**
 
@@ -30,7 +30,7 @@ A module for generalizing external bind requests, saving a lot of gory details a
 
 See the [[IOMapper|https://github.com/billbreit/BitWiseApps/wiki/IOMapper]] page.
 
-===Existing Components===
+### Existing Components
 
 * vdict.py - VolatileDict class for tracking rapid changes to a dictionary.  Can also declared read-only keys, write once only.
 
@@ -50,10 +50,10 @@ See the [[IOMapper|https://github.com/billbreit/BitWiseApps/wiki/IOMapper]] page
 ** bitlogic.py - development/debugging tools and bit logic idioms.
 ** bitslice.py - manipulation of binary integers, performing 'bit surgery'.  
 
-===Future Directions===
+### Future Directions
 
 * major improvements to IOEngine and IOMapper, such as exception handling and more powerful wrappers.  Extension to handle async calls ??? 
 
 * major improvements to ListStore and TableStore, including better APIs, queries and indexing ... and debugging, they are in there, I can smell them.
  
-* Applications and examples of small, quick applications, primarily for limited resource micro-controllers such as the Raspberry Pi Pico and the ESP32 but runnable on full Python (3.9+).  A good example of of another "One Python" project is [[microdot|https://github.com/miguelgrinberg/microdot]].  They have some good solutions for Python/MicroPython compatibility issues, 'print_exception" for instance.
+* Applications and examples of small, quick applications, primarily for limited resource micro-controllers such as the Raspberry Pi Pico and the ESP32 but runnable on full Python (3.9+).  A good example of of another "One Python" project is [microdot](https://github.com/miguelgrinberg/microdot).  They have some good solutions for Python/MicroPython compatibility issues, 'print_exception" for instance.
