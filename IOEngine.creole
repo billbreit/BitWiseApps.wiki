@@ -152,7 +152,7 @@ For example, say a loan application has the condition set:
 
 Note that the 'name' of Condition('age' , 'lt', 30) is 'Condition 0' - it has no other id.  The same applies to rules,  The 'name' of the rules in the action_trigger_xref are Action 0, Action 1 , etc.       
 
-An action trigger of {{{( 'approve_loan', 0b01101 )}}}, that is condition set slots (0, 2, 4), would indicate conditions:
+An action trigger of {{{( 'approve_loan', 0b01101 )}}}, that is condition set slots (0, 2, 3), would indicate conditions:
 
 {{{
 Condition('age' , 'lt', 30) AND
