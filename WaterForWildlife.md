@@ -1,9 +1,9 @@
 
-//For every action, there is an opposite and greater reaction.//
+_For every action, there is an opposite and greater reaction._
 
-// - The Third Law of Political Physics//
+_- The Third Law of Political Physics_
 
-=== The Climate of Reality ===
+### A Climate of Reality 
 
 The Water For Wildlife project is a sort of scouting mission.  As the new reality of climate crisis is hurdling toward us,  I wish I could say that the climate of reality is also hurdling toward us, but such is not the case.
 
@@ -15,27 +15,27 @@ Note that a useful planning horizon for this project is something like 100 years
 
 A final piece of climate advise: Don't listen to what their mouths say, watch what their hands do.  That will tell you what's really going on inside their heads ...  
 
-==== Objectives ====
+### Objectives
 
 The overall objective is to 'save' 1% of the 2,000,000 species scheduled for extinction by the actions of our species, or about 20,000 species.  Certainly, strenuous efforts will be made to save 'poster child' species, mostly large mammals but with a few amphibians and invertebrates thrown in for balance.  However, the less flashy species will probably get less public support and the 'invisible' species probably none at all.  They tend to be smaller and less mobile, more likely to be eaten and therefore less visible than flashier species.  In fact, the invisible species are usually critical to the survival of the visible species.    
 
 The basic strategy is to pick winning habitats rather than winning species ... and almost all winning habitats have one thing in common. Water.
 
-==== Site Selection ====
+### Site Selection
 
-Selecting the right place to set up the watering site is critical.  Geology and detailed climate forecasts would help guide the process.  New technology such as TDEM ( [[Time Domain Electromagnetic Pulse| https://en.wikipedia.org/wiki/Transient_electromagnetics]] ) can help to see existing aquifer structures to a sufficient depth, in this case about 200 feet ( 67 meters ).  Then comes drilling the well, installing the solar panels and all the sensing, actuating and control equipment, maybe with drip irrigation lines to sunny spots supporting vegetation, and hundreds of other details ... but that's just the geology and technology side of the project, that's the easy bit.
+Selecting the right place to set up the watering site is critical.  Geology and detailed climate forecasts would help guide the process.  New technology such as TDEM ( [Time Domain Electromagnetic Pulse]( https://en.wikipedia.org/wiki/Transient_electromagnetics) ) can help to see existing aquifer structures to a sufficient depth, in this case about 200 feet ( 67 meters ).  Then comes drilling the well, installing the solar panels and all the sensing, actuating and control equipment, maybe with drip irrigation lines to sunny spots supporting vegetation, and hundreds of other details ... but that's just the geology and technology side of the project, that's the easy bit.
 
-==== The Challenge ====              
+### The Challenge          
 
 The level of biological knowledge required to achieve a little Noah's Arc in the midst of a multi-year, perhaps multi-decade drought is difficult to grasp - it's difficult to imagine. Baring a few academic studies, almost every useful biological factor such as animal behavior in extreme drought is either vaguely known, unknown or nearly unknowable at this time.
 
-Consider [[phenology|https://en.wikipedia.org/wiki/Phenology]], which is the study of periodic events in biological life cycles, seasonal of course, but especially due to climate change.  There a few theses and studies about drought and animals ( and very useful they are ), but no one I have encountered claims to have a complete model to help predict the impact of massive climate disruptions on animal behavior, especially the interaction between different animal populations.  It's inherently unpredictable.  Polar Bears actively hunting Beluga Whales off the ice floe during summer ... no way !
+Consider [phenology](https://en.wikipedia.org/wiki/Phenology), which is the study of periodic events in biological life cycles, seasonal of course, but especially due to climate change.  There a few theses and studies about drought and animals ( and very useful they are ), but no one I have encountered claims to have a complete model to help predict the impact of massive climate disruptions on animal behavior, especially the interaction between different animal populations.  It's inherently unpredictable.  Polar Bears actively hunting Beluga Whales off the ice floe during summer ... no way !
 
 Even 'animal aesthetics' about what constitutes drinkable water is not well known.  Why do dogs walk through a water puddle several times before drinking from it ?  Must taste better. Dog coffee ?               
 
-=== Basic Requirements for a Watering Site ===
+### Basic Requirements for a Watering Site
 
-The payload of this project is providing water to wildlife ( mainly small, sedentary animals ) in remote areas during extreme drought conditions or after destructive wildfires.  A watering site would consist of a solar-powered water pump supporting a small, self-contained [[micro-habitat|https://en.wikipedia.org/wiki/Habitat#Microhabitat_types]], mainly bugs, frogs, reptiles and rodents, but with visits from more mobile and even migrating species.
+The payload of this project is providing water to wildlife ( mainly small, sedentary animals ) in remote areas during extreme drought conditions or after destructive wildfires.  A watering site would consist of a solar-powered water pump supporting a small, self-contained [micro-habitat](https://en.wikipedia.org/wiki/Habitat#Microhabitat_types), mainly bugs, frogs, reptiles and rodents, but with visits from more mobile and even migrating species.
 
 Ideally, a site would be hardened and reliable, receiving perhaps one maintenance visit per year and be able to act autonomously for a full year at a time.  The site of the installation would provide data collection about animal populations along with some level of automated decision-making about watering policies ( i.e. if you hear frogs, it's probably a good idea to start pumping ).
 
@@ -47,13 +47,13 @@ There are many usage scenarios.
 
 An attractive preliminary approach is tapping into the existing home/garden automation infrastructure.  It's surprising how many species ( even threatened species ) appear in suburban or semi-rural habitats, hellbender salamanders for instance.  I think once people begin to understand the impact of climate 'crisis' on wildlife, they will want to do something to help.  How to deliver effective help is the purpose of this project.                       
 
-=== Overview ===
+### Overview
 
-{{https://github.com/billbreit/BitWise/blob/main/docs/wfw111.jpg|Water for Wild Life Overview}}
+![Water for Wild Life Overview](https://github.com/billbreit/BitWise/blob/main/docs/wfw111.jpg)
 
+### Short List of Components
 
-=== Short List of Components ====
-
+Basic
 * A well of a depth roughly 100 feet below the current water table, 200 ft. max.
 
 * A solar-power water pump, 24 volt, 6 amps, and maybe auxiliary pumps.
@@ -62,22 +62,22 @@ An attractive preliminary approach is tapping into the existing home/garden auto
 
 * A fairly sophisticated smart power control unit and batteries, 24 volt.
 
-* One Raspberry Pi Zero W ( < 200 ma, 5V ) probably running Ubuntu Core ( 64-bit ) and a selection of Raspberry Pi Picos ( < 100ma, 3.3V ).  Or equivalent, a current-hardened Arduino, ESP32, all good. 
+* One Raspberry Pi Zero W ( < 200 ma, 5V ) probably running Ubuntu Core 64-bit ( without bugs ) and a selection of Raspberry Pi Picos ( < 100ma, 3.3V ).  Or equivalent, a current-hardened Arduino, ESP32.  Or any microi-controller - it's all good. 
 
-* A Large Collection of Sensors
-** //Control Parameters// , such as voltage from solar panel, battery level, pump pressure/flow meter, well head depth ... etc.
-** //Environment Sensors// , such as temp, humidity, barometric pressure, soil moisture ( both shallow and deep ), motion detectors ... etc.
-** //Vision System// , differentiate between species in order to enforce watering policies ( for example, 'deer and coyotes can go find water elsewhere' ), and provide a reality check on site status.
-** //Acoustic System// , detect amphibians and other species, loud noises, remarkable events.
-** //BioMetric System//, capturing data about habitat health: bacterial, microbial, species usage, preliminary analysis, etc.  Much of this technology is in development, not yet deployable as cost-effective environmental sensing solution.    
+* Optionally, a thousand gallon ( or so ) water tank capable of flash flooding the watering area to purge out potential contaminates, or to augment 200 gallon/day pumping capacity.  Might useful for wildfire suppression, an important requirement.  Or used in an auxiliary rainwater catchment system ( $? ). 
 
-* A thousand gallon ( or so ) water tank capable of flash flooding the watering area to purge out potential contaminates, or to augment 200 gallon/day pumping capacity.  Might useful for wildfire suppression, an important requirement.  Or used in an auxiliary rainwater catchment system ( $? ). 
+A Large Collection of Sensors
+* _Control Parameters_ , such as voltage from solar panel, battery level, pump pressure/flow meter, well head depth ... etc.
+* _Environment Sensors_ , such as temp, humidity, barometric pressure, soil moisture ( both shallow and deep ), motion detectors ... etc.
+* _Vision System_, differentiate between species in order to enforce watering policies ( for example, 'deer and coyotes can go find water elsewhere' ), and provide a reality check on site status.
+* _Acoustic System_ , detect amphibians and other species, loud noises, remarkable events.
+* _BioMetric System_, capturing data about habitat health: bacterial, microbial, species usage, preliminary analysis, etc.  Much of this technology is in development, not yet deployable as cost-effective environmental sensing solution.    
 
-* And, not least, extremely quick, compact and stable software to run it all, ideally with a common core of libraries for both Python and MicroPython.  That's where I hope to help smooth the way ( probably in conjunction with [[HomeAssistant|https://www.home-assistant.io/]] or some other 'standard' ).
+And, not least, extremely quick, compact and stable software to run it all, ideally with a common core of libraries for both Python and MicroPython.  That's where I hope to help smooth the way ( probably in conjunction with [HomeAssistant](https://www.home-assistant.io/) or some other 'standard', possibly Ubuntu Core ).
 
 One of the major features of the software would be to limit the number of pump on-off cycles from variable cloud cover, something like power-assisted pedaling on an e-bike.  This can double or triple the life span of a water pump, and probably other solar powered components as well.
 
-==== The Challenge Revisited ====
+### The Challenge Revisited
 
 The technology and geology parts of the project are challenging, but the biology is staggeringly complex, probably requiring a massive AI-scale modeling project in itself.  Bioethics is also a major consideration, although managed relocation of species seems to be emerging as a pragmatic alternative to extinction.
 
@@ -88,11 +88,11 @@ As if all that were not enough ... I saved the best bit for last, the total cost
 Impossible ?  It may be.
 
 As a more achievable interim objective:
-* Something like [[FarmBot | https://farm.bot/]].  Also note their open-source [[Farmduino | https://genesis.farm.bot/v1.6/bom/electronics-and-wiring/farmduino.html]] micro-controller.
+* Something like [FarmBot](https://farm.bot/).  Also note their open-source [Farmduino]( https://genesis.farm.bot/v1.6/bom/electronics-and-wiring/farmduino.html) micro-controller.
 
-* Home garden automation based on [[Home Assistant | https://community.home-assistant.io/t/my-garden-irrigation/ ]] might be more achievable within a few years.
+* Home garden automation based on [Home Assistant](https://community.home-assistant.io/t/my-garden-irrigation/) might be more achievable within a few years.
 
-=== Other Approaches ===
+### Other Approaches
 
 With the understanding that an inexpensive solar-power pump might produce 200-400 gallons a day ( not much ), there are also entirely different alternatives to support wildlife in extreme drought, such as rain-water catchment and ground-water containment.  In fact, improved methods for ground water containment might be more cost ( and wildlife ) effective in supporting populations of animals in drying wetlands ( using blue water or 'light grey', mostly clean ).  There is already an existing network of organizations devoted to preserving wetlands, which might extend to establishing new wetlands as well.
 
@@ -100,7 +100,7 @@ One idea is the design of a very slow but persistent solar-powered robot to buil
 
 Probably a mix of pumping, catchment and containment would produce the best results for a given site.  Selecting sites 'where two worlds meet' might be a good overall strategy. 
 
-=== Or Not ===
+### Or Not
 
 There is also the nagging problem of the 'null hypothesis'.  Would the species attracted to an artificial habitat be better off moving to a more hospitable area ?  The question can never be answered entirely - trying to outguess Nature is tricky at best.  
 
@@ -110,7 +110,7 @@ The overall metric is to prevent extinction of known species, but the day-to-day
 
 ----
 
-=== Google AI ===
+### Google AI
 
 According to Google AI for query "design a watering station for animals during extreme drought"
 including both livestock and wildlife. 
@@ -165,5 +165,7 @@ General Tips for Drought Resilience:
 *  Conserve water: Implement water-conserving practices in your garden and landscape. 
 *  Monitor water levels: Regularly check water sources and adjust water allocation as needed.
 *  Be prepared for water scarcity: Have backup water sources or plans in place if drought conditions worsen. 
+
+_Lots of good ideas in here.  Multiple waterer types, raised bird bath, multiple muddy areas, etc.  TBD_  
 
 ----
