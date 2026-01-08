@@ -45,7 +45,7 @@ The ListStore and TupleStore base classes provide lower-level storage, access an
 
 would return 1, the slot number for the 'Mary' row. 
 
-```ts.find_all('address','123-456-2222')```
+```ts.find_all('phone','123-456-2222')```
 
 would return [ 1, 2 ], the slot numbers for 'Mary' and 'Sue'.
        
