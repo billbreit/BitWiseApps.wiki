@@ -9,7 +9,7 @@ The much-simplified diagram above shows the basic structures and a few features 
 
 The usual list-like methods are supported: append, extend, pop, etc. ( except for list method remove, which makes no sense in this usage ).  There are also additional get/set methods plus get_column, get_row, get_rows.  To some extent, ListStore will support both primitive list operations.  
 
-For instance, row 0/column 3 could be accessed by either '''ls._store[2,0]''' or '''ls.get(0, 'Col Name 3')'''.  
+For instance, row 0/column 3 could be accessed by either ```ls._store[2,0]``` or ```ls.get(0, 'Col Name 3')```.  
 
 ### Indexer Class 
 
@@ -26,6 +26,8 @@ In MicroPython, the namedtuple class is very primitive, no defaults, no namedtup
 
 ![TupleStore Diagram](https://github.com/billbreit/BitWise/blob/main/docs/tuplestore111.jpg)
 
-The diagram shows the same basic structure as ListStore and examples of the list-like methods common to both. 
+The diagram shows the same basic structure as ListStore and examples of the list-like methods common to both.
+
+A new feature will provide JSON file storage for the ListStore base class using the new JSONFileLoader class, which can prepare and restore non-JSONable python types to/from a stored file.  Examples are tuple and namedtuple, fairly minor ```list-> tuple``` type conversions or ```bytes->str``` / ```str->bytes``` to allow for storage of bytes. Dynamic objects might be saved/restored via a dictionary ( within the attribute dictionary ) of value tuples for recreating the object, if it's worth the effort.     
 
 Many changes to come ... maybe even a demo of a ChangeManager or ChangeAgent wrapper around ListStore for notification of changes ( for the Raspberry Pi Zero Owners Club ! ) 
