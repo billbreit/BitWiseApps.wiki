@@ -34,21 +34,21 @@ See the [[IOMapper|https://github.com/billbreit/BitWiseApps/wiki/IOMapper]] page
 
 * vdict.py - VolatileDict class for tracking rapid changes to a dictionary.  Can also declared read-only keys, write once only.
 
-* tuplestore.py - a column-oriented data store with:
-** a generalized structure for csv style lists
-** column name and default values
-** an indexing store for lists and tuples
-** can emit tuples from list structures
+- tuplestore.py - a column-oriented data store with:
+  - a generalized structure for csv style lists
+  - column name and default values
+  - an indexing store for lists and tuples
+  - can emit tuples from list structures
 
-* tablestore.py - TableStore is a column-oriented relational data store based on TupleStore with:
-** validation of Python types.
-** unique key constraints allowing access by name key rather than list-like slot access.
-** when used as part of a DataStore, maintain parent/child key relations between tables.
-** persistent storage using JSON, restoring lost tuple and namedtuple types.
+- tablestore.py - TableStore is a column-oriented relational data store based on TupleStore with:
+  - validation of Python types.
+  - unique key constraints allowing access by name key rather than list-like slot access.
+  - when used as part of a DataStore, maintain parent/child key relations between tables.
+  - persistent storage using JSON, restoring lost tuple and namedtuple types.
 
-* A collection of tools and utilities, such as ( mostly ) optimized bitwise utilities, gentools ( derived from itertools ) and other modules to fill in for Python modules missing in MicoPython.
-** bitlogic.py - development/debugging tools and bit logic idioms.
-** bitslice.py - manipulation of binary integers, performing 'bit surgery'.  
+- A collection of tools and utilities, such as ( mostly ) optimized bitwise utilities, gentools ( derived from itertools ) and other modules to fill in for Python modules missing in MicoPython.
+  - bitlogic.py - development/debugging tools and bit logic idioms.
+  - bitslice.py - manipulation of binary integers, performing 'bit surgery'.  
 
 ### Future Directions
 
