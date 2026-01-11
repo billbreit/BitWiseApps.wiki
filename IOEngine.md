@@ -174,9 +174,9 @@ In practice, all action conflicts should be eliminated with filtering conditions
 
 On the other hand, as the engine is set up, 'condition conflicts' are nearly impossible without egregious specification error.  Since all values come from the values dictionary and the dictionary is internally consistent, that is no iomapper spec error, all will be well, at least at the 'visible engine' stage of development. 
 
-### Deployment Option B
+## Deployment Option B: Hardcoded Action Rules
 
-The fan_example.py version of the Cheap Fan demo shows how the basic logic of the action trigger definitions can be directly mapped into  conventional Python {{{if <condition> <and/or>:}}} type structures using IOMapper directly, saving about 10K and running much faster on a Pico.
+The fan_example.py version of the Cheap Fan demo shows how the basic logic of the action trigger definitions can be directly mapped into conventional Python ```if <condition> <and/or>:``` type structures using IOMapper directly, saving about 10K and running much faster on a Pico.
 
 Maybe develop/debug the logic of a ruleset with the IOEngine and deploy a 'controller' implementation in Python/MicroPython ?         
 
