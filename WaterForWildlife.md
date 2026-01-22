@@ -166,6 +166,7 @@ General Tips for Drought Resilience:
 *  Monitor water levels: Regularly check water sources and adjust water allocation as needed.
 *  Be prepared for water scarcity: Have backup water sources or plans in place if drought conditions worsen. 
 
-_Lots of good ideas in here.  Multiple waterer types, raised bird bath, multiple muddy areas, etc.  TBD_  
-
 ----
+
+Lots of good ideas in here.  Multiple waterer types, raised bird bath, multiple muddy areas, etc.  Plus an area of stagnant water where mosquitoes can breed.  **Mosquitoes welcome !** 
+
