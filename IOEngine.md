@@ -30,15 +30,15 @@ At this point, only the Transaction Engine is implemented.  For small rulesets (
 
 Monitor type loads and then operates continuously for many thousand of cycles.  It detects changed values and only tests action triggers that may be effected by the change.  
 
-Monitors are used for situations where only a few of many values change from one binding cycle to the next.   The two of the three fan examples are a monitor type application, implemented with a *transaction type* engine.  The fan_monitor.py example uses a Monitor engine for a monitor type application, that is running a low-quality fan without a DEADFAN exception.  For a ruleset of say 20-30 rules, the loop latency should be very close.  Loop effects seem to predominate over the bitwise operations in general.  [ Need to test ] 
+Monitors are used for situations where only a few of many values change from one binding cycle to the next.   One of the three fan examples ( fan_engine.py ) is monitor-type application implemented with a *transaction type* engine.  The fan_monitor.py example uses a Monitor engine for a monitor type application, that is running a low-quality fan without a DEADFAN exception.  For a ruleset of say 20-30 rules, the loop latency should be very close.  Loop effects seem to predominate over the bitwise operations in general.  [ Need to test ] 
 
 ### Transaction Engine Applications
 
 A transaction engine loads and runs for a few cycles and then terminates.  The transaction engine doesn't detect changed values that might effect the action triggers  - it retests all action triggers from scratch.  It is inherently less efficient than a monitor, but runs smaller in memory [ almost certainly ] and is usually faster for small rulesets ( 10-20 rules over 6 cycles ?  ) [ need to test ].
 
-An instance of a Transaction engine may be retained over many cycles and reused with multiple IOMapper instances.  In fact, the same instances of IOEngine and IOMapper can be reused with a series different values dict.  Most values in the values dictionary will change between one invocation and the next - a simple iomapper.read_into_values should synchronize values in the dictionary.     
+An instance of a Transaction engine may be retained over many cycles and reused with multiple IOMapper instances.  In fact, the same instances of IOEngine and IOMapper can be reused with a series different value dictionaries.  Most values in the values dictionary will change between one invocation and the next - a simple iomapper.read_into_values should synchronize values in the dictionary.     
 
-An example might be an Order Entry system.  Most Customer Order data in the values dict will change between load_new_order / initialize sequences, so the upfront synchronization cost is the same as a monitor type.
+An example might be an Order Entry system.  Most Customer Order data in the values dict will change between load_new_order / initialize sequences, so the upfront synchronization cost is essentially the same as a monitor type.
 
 The ECA-driven Order system first loads the next order and initializes the values dict.  Then the engine trundles along for several cycles until ```customer_credit == 'OK'``` or ```order.product.required_units < product.unallocated_inventory```, etc.  In any case, the ruleset reaches some sort of conclusion ( or not ! ) in a few cycles and then ends.
 
