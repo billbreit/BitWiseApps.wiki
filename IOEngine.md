@@ -182,4 +182,10 @@ Maybe develop/debug the logic of a ruleset with the IOEngine and deploy a 'contr
 
 ----
 
+## About the Cheap Fan Examples
+
+A series of non-trivial examples using IOEngine and IOMapper are product design simulation for a cheap and outrageously unreliable fan, made with the cheapest parts available ( with a one week money-back guarantee, which is slightly shorter than the expected life-time of the fan ).  Be prepared for the dreaded DEADFAN exception !  Hey, I had to do the grind for multiple decades, so have some fun in my declining years.
+
+====
+
 See (https://en.wikipedia.org/wiki/Rule-based_system)
