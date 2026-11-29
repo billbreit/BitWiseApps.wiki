@@ -90,7 +90,7 @@ Impossible ?  It may be.
 As a more achievable interim objective:
 * Something like [FarmBot](https://farm.bot/).  Also note their open-source [Farmduino]( https://genesis.farm.bot/v1.6/bom/electronics-and-wiring/farmduino.html) micro-controller.
 
-* Home garden automation based on [Home Assistant](https://community.home-assistant.io/t/my-garden-irrigation/) might be more achievable within a few years.
+* Home garden automation based on [Home Assistant](https://www.home-assistant.io/) might be more achievable within a few years.
 
 ### Other Approaches
 
