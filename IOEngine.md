@@ -30,7 +30,13 @@ At this point, only the Transaction Engine is implemented.  For small rulesets (
 
 Monitor type loads and then operates continuously for many thousand of cycles.  It detects changed values and only tests action triggers that may be effected by the change.  
 
-Monitors are used for situations where only a few of many values change from one binding cycle to the next.   One of the three fan examples ( fan_engine.py ) is monitor-type application implemented with a *transaction type* engine.  The fan_monitor.py example uses a Monitor engine for a monitor type application, that is running a low-quality fan without a DEADFAN exception.  For a ruleset of say 20-30 rules, the loop latency should be very close.  Loop effects seem to predominate over the bitwise operations in general.  [ Need to test ] 
+Monitors are used for situations where only a few of many values change from one binding cycle to the next.   One of the three fan examples ( fan_engine.py ) is monitor-type application implemented with a *transaction type* engine.  The fan_monitor.py example uses a Monitor engine for a monitor type application, that is running a low-quality fan without a DEADFAN exception.  For a ruleset of say 20-30 rules, the loop latency should be very close.  Loop effects seem to predominate over the bitwise operations in general.  [ Need to test ]
+
+In fact, designing the Monitor engine has taken some care.  At the center is the `_find_actions_to_test` function.  The Transactor engine returns a naive `range(len(self.action_trigger_xref))`, that is `[ 0, 1, 2, 3, ... ]`.
+
+The Monitor engine tracks changes of data to potentially changed conditions which may activate the triggers of potentially changed rules.  As a heuristic, only conditions that have changed from false to true are added to the `actions_to_test`.  Conditions that have changed from true to false are filtered out with the `diffTrue` function.  This leads to a second situation where an action is running but no data values have changed.  The `diffFalse` function is used to detect running functions that need to be included in `actions_to_test`, that is if the triggers of an action are NOT in `diffFalse`, append the action to `actions_to_test`.
+
+The order of actions to run in the `agenda` for the Monitor engine will probably not be in the same order as the Transactor engine.  Any sequencing dependencies should be implemented in the IOMapper and not the IOEngine.  In many 'rule engine' applications, much effort is expended to achieve a certain sequence of actions in the agenda.  Implementing synchronization logic outside the logic engine saves many complexities and many lines of code that can be specialized in IOMapper.             
 
 ### Transaction Engine Applications
 
