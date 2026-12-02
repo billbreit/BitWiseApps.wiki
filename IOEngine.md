@@ -24,7 +24,9 @@ Below is the basic interaction between the IOEngine and IOMapper.
 
 There are two types usage scenarios with an associated engine type: Monitor or Transactor type applications and engines.  For either type of engine, a given ruleset can be run in either mode depending on how it will be used.  The internal mechanism and flow of control will be very different but the ruleset itself is the same.
 
-At this point, only the Transaction Engine is implemented.  For small rulesets ( 20-30 rules ), the results should be identical - not nearly identical, **identical**.  If performance scale-up is needed, the bridge is there.
+At this point, only the Transaction Engine is implemented.  For small rulesets ( 20-30 rules ), the results of running triggered actions should be identical - not nearly identical, **identical** ( excepting the order of actions in the agenda, the result should be the same ).  
+
+The IOEngine runs reasonably well on a Pico ( 256k/512k ) and much faster on an ESP32 ( 512k SRAM + several megs of slow memory ).  The performance scale-up from a ESP32 to a Raspberry Pi Zero is something like 10x CPU ( and 50x memory ! ).   How would an ordinary 8GB laptop run ?  I've actually had difficulty getting reliable numbers for a i3-12gen laptop with 8GB DDR4 memory.  If performance scale-up is needed, the bridge is there, granting that with a ruleset of several hundred rules, 100x of hardware speed will drive maybe 6x as many rules ( the dreaded N^2 ).   
 
 ### Monitor Type Applications 
 
