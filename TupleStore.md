@@ -9,7 +9,7 @@ The much-simplified diagram above shows the basic structures and a few features 
 
 The usual list-like methods are supported: append, extend, pop, etc. ( except for list method remove, which makes no sense in this usage ).  There are also additional get/set methods plus get_column, get_row, get_rows.  To some extent, ListStore will support both primitive list operations.  
 
-For instance, row 0/column 3 could be accessed by either ```ls._store[2,0]``` or ```ls.get(0, 'Col Name 3')```.  
+For instance, row 0/column 3 could be accessed by either ```ls._store[2][0]``` or ```ls.get(0, 'Col Name 3')```.  
 
 ### Indexer Class 
 
